@@ -31,6 +31,10 @@ book:
         - ed_reliability.qmd
         - ed_types.qmd
         - ed_causal_inference.qmd
+    - part: mvm_title.qmd
+      chapters:
+        - mvm_factor_analysis.qmd
+        - mvm_cluster_analysis.qmd
   appendices:
     - references.qmd
 

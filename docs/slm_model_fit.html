@@ -298,13 +298,36 @@ window.Quarto = {
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
+            <a href="./mvm_title.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text">Multivariate Methoden</span></a>
           <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
             <i class="bi bi-chevron-right ms-2"></i>
           </a> 
       </div>
       <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mvm_factor_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Faktorenanalyse</span></span></a>
+  </div>
+</li>
+          <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./mvm_cluster_analysis.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Clusteranalyse</span></span></a>
+  </div>
+</li>
+      </ul>
+  </li>
+        <li class="sidebar-item sidebar-item-section">
+      <div class="sidebar-item-container"> 
+            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
+ <span class="menu-text">Appendices</span></a>
+          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
+            <i class="bi bi-chevron-right ms-2"></i>
+          </a> 
+      </div>
+      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
@@ -1080,18 +1103,18 @@ Tabelle&nbsp;5.6: Modellparameter und Standardfehler
 </figure>
 </div>
 </div>
-<p>Der vorhergesagte Wert <span class="math inline">\(\hat{y}\)</span> ist daher für sich alleine ist noch nicht brauchbar, da auch Informationen über dessen Unsicherheit notwendig sind um die Ergebnisse korrekt zu interpretieren. Wenn die Unsicherheit groß ist, dann ist die Interpretation eher schwierig, als wenn die Untersicherheit klein ist. Die Größe der Unsicherheit wird mittels eines Konfidenzintervalls kommuniziert. Wenn das Intervall sehr breit ist, ist die Unsicherheit entsprechend geringer, wenn das Intervall eng ist, ist die mit der Vorhersage verbundene Unsicherheit geringer. Es können hier zwei unterschiedliche Anwendungsfälle voneinander unterschieden werden.</p>
+<p>Der vorhergesagte Wert <span class="math inline">\(\hat{y}\)</span> ist daher für sich alleine ist noch nicht brauchbar, da auch Informationen über dessen Unsicherheit notwendig sind um die Ergebnisse korrekt interpretieren zu können. Wenn die Unsicherheit groß ist, dann ist die Interpretation eher schwieriger, als wenn die Untersicherheit klein ist. Die Größe der Unsicherheit wird mittels eines Konfidenzintervalls kommuniziert. Wenn das Intervall sehr breit ist, ist die Unsicherheit entsprechend größer, wenn das Intervall eng ist, ist die mit der Vorhersage verbundene Unsicherheit geringer. Es können hier zwei unterschiedliche Anwendungsfälle voneinander unterschieden werden.</p>
 <ol type="1">
-<li>Der mittlere, erwartete Wert <span class="math inline">\(\hat{\bar{y}}_{neu}\)</span> (auch <span class="math inline">\(\hat{E}[y|x]\)</span>)</li>
+<li>Die Vorhersage des Mittelwerts <span class="math inline">\(\hat{\bar{y}}_{neu}\)</span> (auch <span class="math inline">\(\hat{E}[y|x]\)</span>)</li>
 <li>Die Vorhersage eines einzelnen Wertes <span class="math inline">\(\bar{y}_{neu}\)</span></li>
 </ol>
-<p>Im konkreten Fall werden damit zwei unterschiedliche Fragestellungen beantwortet. Im 1. Fall lautet die Frage, ich habe eine Trainingsgruppe und möchte wissen was der mittlere Wert der Gruppe anhand des Modells ist, wenn alle eine bestimmte Anlaufgeschwindigkeit <span class="math inline">\(v_{neu}\)</span> haben. Im 2. Fall lautet die Frage welche Weite eine einzelne Athletin für die Anlaufgeschwindigkeit <span class="math inline">\(v_{neu}\)</span> springen sollte. In beiden Fällen werden die Athleten nicht genau den Wert des Regressionsmodells treffen. Heuristisch sollte aber einleuchtend sein, dass im 1. Fall der Gruppenvorhersage die auftretenden Streuungen nach oben bzw. nach unten sich gegenseitig im Schnitt ausbalancieren sollten. Im 2. Fall der einzelnen Athletin ist dies nicht der Fall. Daher ist die Vorhersage im 2. Fall mit einer höhere Unsicherheit behaftet als im 1. Fall. Dieser Unterschied sollte sich dementsprechend in den Streuungen bzw. den entsprechenden Varianzen der beiden Vorhersagen wiederspiegeln.</p>
+<p>Im konkreten Fall werden damit zwei unterschiedliche Fragestellungen beantwortet. Im 1. Fall lautet die Frage: “<em>Ich habe eine Trainingsgruppe und möchte wissen was der mittlere Wert der Gruppe anhand des Modells ist, wenn alle eine bestimmte Anlaufgeschwindigkeit <span class="math inline">\(v_{neu}\)</span> haben</em>.” Im 2. Fall lautet die Frage: “<em>Welche Weite eine einzelne Athletin für die Anlaufgeschwindigkeit <span class="math inline">\(v_{neu}\)</span> springen sollte</em>.” In beiden Fällen werden die Athleten nicht genau den Wert des Regressionsmodells treffen. Heuristisch sollte aber einleuchtend sein, dass im 1. Fall der Gruppenvorhersage die auftretenden Streuungen nach oben bzw. nach unten sich gegenseitig im Schnitt ausbalancieren sollten. Im 2. Fall der einzelnen Athletin ist dies nicht der Fall. Daher ist die Vorhersage im 2. Fall mit einer höhere Unsicherheit behaftet als im 1. Fall. Dieser Unterschied sollte sich dementsprechend in den Streuungen bzw. den entsprechenden Varianzen der beiden Vorhersagen widerspiegeln.</p>
 <p>In beiden Fällen ist der vorhergesagte Wert <span class="math inline">\(\hat{y}_{neu}\)</span> jedoch gleich und entspricht der oben beschriebenen Methode anhand des Modell <span class="math inline">\(y_{\text{neu}} = \hat{\beta}_0 + \hat{\beta}_1 \cdot x_{\text{neu}}\)</span>. D.h. es wird der zu <span class="math inline">\(x_{\text{neu}}\)</span> entsprechende Wert <span class="math inline">\(y_{\text{neu}}\)</span> auf der Gerade berechnet.</p>
 <p>Die Varianz für den ersten Fall, für den erwarteten Mittelwert errechnet sich nach:</p>
 <p><span id="eq-slm-pred-hatbary"><span class="math display">\[
 Var(\hat{\bar{y}}_{\text{neu}}) = \hat{\sigma}^2 \left[\frac{1}{n} + \frac{(x_{\text{neu}} - \bar{x})^2}{\sum(x_i - \bar{x})^2}\right] = \hat{\sigma}_{\hat{\bar{y}}_{\text{neu}}}^2
 \tag{5.7}\]</span></span></p>
-<p>Die Wurzel der Varianz ist stellt wie immer den Standardfehler von <span class="math inline">\(\hat{\bar{y}}_{\text{neu}}\)</span> dar. Das dazugehörige Konfidenzintervall errechnet sich wie immer mittels dem Muster Statistik <span class="math inline">\(\pm\)</span> Quantile der theoretischen Verteilung multipliziert mit dem Standardfehler mittels:</p>
+<p>Die Wurzel der Varianz stellt wie immer den Standardfehler von <span class="math inline">\(\hat{\bar{y}}_{\text{neu}}\)</span> dar. Das dazugehörige Konfidenzintervall errechnet sich wie immer mittels dem Muster Punktschätzer <span class="math inline">\(\pm\)</span> Quantile der theoretischen Verteilung multipliziert mit dem Standardfehler mittels:</p>
 <p><span class="math display">\[
 \hat{\bar{y}}_{\text{neu}} \pm q_{t(1-\alpha/2;n-2)} \cdot \hat{\sigma}_{\hat{\bar{y}}_{\text{neu}}}
 \]</span></p>
@@ -1108,7 +1131,7 @@ Var(\hat{y}_{\text{neu}}) = \hat{\sigma}^2 \left[1 + \frac{1}{n} + \frac{(x_{\te
 <p><span class="math display">\[
 \frac{(x_{\text{neu}} - \bar{x})^2}{\sum(x_i - \bar{x})^2}
 \]</span></p>
-<p>enthalten. Anhand des Zählers kann abgeleitet werden, dass die Unsicherheit der Vorhersage mit dem Abstand vom Mittelwert der <span class="math inline">\(x\)</span>-Werte zunimmt. Rein heuristisch macht dies Sinn, da davon ausgegangen werden kann, dass um den Mittelwert der <span class="math inline">\(x\)</span>-Werte auch die meiste Information über <span class="math inline">\(y\)</span> vorhanden ist und dementsprechend umso weiter die Werte sich vom <span class="math inline">\(\bar{x}\)</span> entfernen die Information abnimmt. Im Nenner ist wiederum wie auch beim Standardfehler <span class="math inline">\(\sigma_{\beta_1}\)</span> des Steigungskoeffizienten <span class="math inline">\(\beta_1\)</span> zu sehen, dass die Varianz abnimmt mit der Streuung der <span class="math inline">\(x\)</span>-Werte. Daher, wenn eine Vorhersage in einem bestimmten Bereich von <span class="math inline">\(x\)</span>-Werten durchgeführt werden soll, dann sollte darauf geachtet werden möglichst diesen Bereich auch zu samplen um die Unsicherheit so klein wie möglich zu halten.</p>
+<p>Anhand des Zählers kann abgeleitet werden, dass die Unsicherheit der Vorhersage mit dem Abstand vom Mittelwert der <span class="math inline">\(x\)</span>-Werte zunimmt. Rein heuristisch macht dies insofern Sinn, da davon ausgegangen werden kann, dass um den Mittelwert der <span class="math inline">\(x\)</span>-Werte auch die meiste Information über <span class="math inline">\(y\)</span> vorhanden ist und dementsprechend umso weiter die Werte sich vom <span class="math inline">\(\bar{x}\)</span> entfernen die Information abnimmt. Im Nenner ist wiederum wie auch beim Standardfehler <span class="math inline">\(\sigma_{\beta_1}\)</span> des Steigungskoeffizienten <span class="math inline">\(\beta_1\)</span> zu sehen, dass die Varianz abnimmt mit der Streuung der <span class="math inline">\(x\)</span>-Werte. Daher, wenn eine Vorhersage in einem bestimmten Bereich von <span class="math inline">\(x\)</span>-Werten durchgeführt werden soll, dann sollte darauf geachtet werden möglichst diesen Bereich auch zu samplen um die Unsicherheit so klein wie möglich zu halten.</p>
 </section>
 <section id="die-modellgüte-beurteilen" class="level2" data-number="5.5">
 <h2 data-number="5.5" class="anchored" data-anchor-id="die-modellgüte-beurteilen"><span class="header-section-number">5.5</span> Die Modellgüte beurteilen</h2>
@@ -1243,8 +1266,8 @@ Abbildung&nbsp;5.22: Beispiel für keinen linearen Zusammenhang zwischen <span c
 <p><span id="eq-slm-pred-rsquared"><span class="math display">\[
 R^2 = \frac{SSR}{SSTO} = 1 - \frac{SSE}{SSTO} \in [0,1]
 \tag{5.12}\]</span></span></p>
-<p>Es besteht auch ein enger Zusammenhang zwischen dem Determinationskoeffizienten <span class="math inline">\(R^2\)</span> und dem Korrelationskoeffizienten <span class="math inline">\(r_{xy} = \pm\sqrt{R^2}\)</span>. Dieser Zusammenhang gilt allerdings nur für die einfache lineare Regression und gilt nicht mehr bei der multiplen Regression die wir später kennenlernen werden.</p>
-<p>Im Zusammenhang mit dem Determinationskoeffizienten <span class="math inline">\(R^2\)</span> gilt es auf ein Missverständnis hinzuweisen. Ein hoher <span class="math inline">\(R^2\)</span> zeigt unglücklicherweise nicht an, dass präzise Vorhersagen mittels des Modells getroffen werden. Der Determinationskoeffzient bestimmt nur die <strong>relative Reduktion</strong> der Varianz an nicht die Absolute. Ob ein Modell nützlich zur Prädiktion ist, hängt wie oben besprochen sehr eng mit dem absoluten Höhe der Residualvarianz zusammen.</p>
+<p>Es besteht ein enger Zusammenhang zwischen dem Determinationskoeffizienten <span class="math inline">\(R^2\)</span> und dem Korrelationskoeffizienten <span class="math inline">\(r_{xy}\)</span> der einfachen Korrelation, <span class="math inline">\(r_{xy} = \pm\sqrt{R^2}\)</span>. Dieser Zusammenhang gilt allerdings nur für die einfache lineare Regression und nicht mehr für die multiple Regression die wir später kennenlernen werden.</p>
+<p>Im Zusammenhang mit dem Determinationskoeffizienten <span class="math inline">\(R^2\)</span> gilt es auf ein Missverständnis hinzuweisen. Ein hoher <span class="math inline">\(R^2\)</span> zeigt unglücklicherweise nicht unbedingt an, dass präzise Vorhersagen mittels des Modells getroffen werden können. Der Determinationskoeffzient bestimmt nur die <strong>relative Reduktion</strong> der Varianz an nicht die Absolute. Ob ein Modell nützlich zur Prädiktion ist, hängt wie oben besprochen sehr eng mit der absoluten Höhe der Residualvarianz zusammen.</p>
 <div class="callout callout-style-default callout-warning callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
@@ -1256,9 +1279,9 @@ Warnung
 </div>
 <div class="callout-body-container callout-body">
 <p>Trotzdem der Determinationskoeffizient <span class="math inline">\(R^2\)</span> oft verwendet wird sollte nicht verschwiegen werden, dass <span class="math inline">\(R^2\)</span> zur Beurteilung der Modellgüte nicht sonderlich gut geeignet ist. Die folgenden Ausführung beruhen weitestgehend auf <span class="citation" data-cites="shalizi2015">Shalizi (<a href="references.html#ref-shalizi2015" role="doc-biblioref">2015</a>)</span>. Es lässt sich zeigen, dass <span class="math inline">\(R^2\)</span> der auch folgendermaßen hergeleitet werden kann:</p>
-<p><span class="math display">\[\begin{equation}
+<p><span class="math display">\[
 R^2 = \frac{\beta_1^2Var(X)}{\beta_1^2Var(X)+\sigma^2}
-\end{equation}\]</span></p>
+\]</span></p>
 <p>Daraus folgt, das wenn die Varianz von <span class="math inline">\(X\)</span> vergrößert wird <span class="math inline">\(R^2\)</span> beliebig nahe an <span class="math inline">\(1\)</span> gebracht werden kann. Genauso, indem die Varianz von <span class="math inline">\(X\)</span> verkleinert wird, kann <span class="math inline">\(R^2\)</span> beliebig nahe an <span class="math inline">\(0\)</span> gebracht werden. Weiterhin ist <span class="math inline">\(R^2\)</span> auch nicht wirklich hilfreich um die Vorhersagegüte des Modells zu beurteilen, da wenn die Residualvarianz <span class="math inline">\(\sigma^2\)</span> konstant gehalten wird, nur durch Veränderung der Varianz <span class="math inline">\(X\)</span> <span class="math inline">\(R^2\)</span> vergrößert wie auch verkleinert werden kann. Da wie schon erwähnt ein direkter Zusammenhang zwischen dem Korrelationskoeffizienten <span class="math inline">\(\rho_{XY}\)</span> und <span class="math inline">\(R^2\)</span> besteht, ist auch die oft verwendete Interpretation von <span class="math inline">\(R^2\)</span> als der Anteil der durch <span class="math inline">\(X\)</span> aufgeklärten Varianz von <span class="math inline">\(Y\)</span> irreführend, da die Korrelation symmetrisch in beiden Variablen ist. Durch die Abhängigkeit von der Varianz von <span class="math inline">\(X\)</span> kann <span class="math inline">\(R^2\)</span> auch nicht direkt über Datensätze hinweg verglichen werden, da sich üblicherweise <span class="math inline">\(Var(X)\)</span> zwischen Datensätzen unterscheiden wird <span class="citation" data-cites="shalizi2015">(<a href="references.html#ref-shalizi2015" role="doc-biblioref">Shalizi 2015</a>)</span>. Für eine umfangreiche Diskussion zu den Problem sei auch die Diskussion auf <span class="citation" data-cites="gelman2024">Gelman (<a href="references.html#ref-gelman2024" role="doc-biblioref">2024</a>)</span> empfohlen.</p>
 </div>
 </div>
@@ -1266,7 +1289,7 @@ R^2 = \frac{\beta_1^2Var(X)}{\beta_1^2Var(X)+\sigma^2}
 <p><span id="eq-slm-pres-rsquaredadj"><span class="math display">\[
 R_a^2 = 1 - \frac{\frac{SSE}{n-p}}{\frac{SSTO}{n-1}} = 1 - \frac{n-1}{n-p}\frac{SSE}{SSTO}
 \tag{5.13}\]</span></span></p>
-<p>Damit sind nun mittlerweile auch fast alle Ausgabeinformationen der <code>summary()</code>-Funktion erarbeitet worden. Es fehlt noch die letzte Zeile die im Zusammenhang mit der multiplen linearen Regression betrachtet wird. Insgesamt sollte der Determinationskoeffizient <span class="math inline">\(R^2\)</span> eher seltener eingesetzt werden und insbesondere wenn es um Modellgüte eigentlich auf Grund der Limitationen eher nicht (siehe auch <span class="citation" data-cites="schemper2003">Schemper (<a href="references.html#ref-schemper2003" role="doc-biblioref">2003</a>)</span>).</p>
+<p>Insgesamt sollte der Determinationskoeffizient <span class="math inline">\(R^2\)</span> eher selten eingesetzt werden und insbesondere wenn es um Modellgüte eigentlich auf Grund der Limitationen eher nicht (siehe auch <span class="citation" data-cites="schemper2003">Schemper (<a href="references.html#ref-schemper2003" role="doc-biblioref">2003</a>)</span>).</p>
 </section>
 </section>
 <section id="zum-weiterlesen" class="level2" data-number="5.6">

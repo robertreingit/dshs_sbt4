@@ -409,7 +409,7 @@ mod1 <- lm(x ~ y, df)
 mod2 <- lm(x ~ y, df |> dplyr::filter(g == 'a'))
 df <- df |> mutate(hat = round(hatvalues(mod1),2))
 ggplot(df, aes(x,y)) +
-  geom_point(aes(color=g)) +
+  geom_point(aes(color=g), size=3) +
   geom_abline(intercept = coef(mod1)[1], slope = coef(mod1)[2], linetype = 'dashed', color='red') +
   geom_abline(intercept = coef(mod2)[1], slope = coef(mod2)[2], linetype = 'dashed', color='green') +
   guides(color = "none")
@@ -615,12 +615,12 @@ broom::tidy(mod) |> select(term, estimate, "std.error") |>
   )
 ```
 
-Der vorhergesagte Wert $\hat{y}$ ist daher für sich alleine ist noch nicht brauchbar, da auch Informationen über dessen Unsicherheit notwendig sind um die Ergebnisse korrekt zu interpretieren. Wenn die Unsicherheit groß ist, dann ist die Interpretation eher schwierig, als wenn die Untersicherheit klein ist. Die Größe der Unsicherheit wird mittels eines Konfidenzintervalls kommuniziert. Wenn das Intervall sehr breit ist, ist die Unsicherheit entsprechend geringer, wenn das Intervall eng ist, ist die mit der Vorhersage verbundene Unsicherheit geringer. Es können hier zwei unterschiedliche Anwendungsfälle voneinander unterschieden werden. 
+Der vorhergesagte Wert $\hat{y}$ ist daher für sich alleine ist noch nicht brauchbar, da auch Informationen über dessen Unsicherheit notwendig sind um die Ergebnisse korrekt interpretieren zu können. Wenn die Unsicherheit groß ist, dann ist die Interpretation eher schwieriger, als wenn die Untersicherheit klein ist. Die Größe der Unsicherheit wird mittels eines Konfidenzintervalls kommuniziert. Wenn das Intervall sehr breit ist, ist die Unsicherheit entsprechend größer, wenn das Intervall eng ist, ist die mit der Vorhersage verbundene Unsicherheit geringer. Es können hier zwei unterschiedliche Anwendungsfälle voneinander unterschieden werden. 
 
-1. Der mittlere, erwartete Wert $\hat{\bar{y}}_{neu}$ (auch $\hat{E}[y|x]$)
+1. Die Vorhersage des Mittelwerts $\hat{\bar{y}}_{neu}$ (auch $\hat{E}[y|x]$)
 2. Die Vorhersage eines einzelnen Wertes  $\bar{y}_{neu}$
 
-Im konkreten Fall werden damit zwei unterschiedliche Fragestellungen beantwortet. Im 1. Fall lautet die Frage, ich habe eine Trainingsgruppe und möchte wissen was der mittlere Wert der Gruppe anhand des Modells ist, wenn alle eine bestimmte Anlaufgeschwindigkeit $v_{neu}$ haben. Im 2. Fall lautet die Frage welche Weite eine einzelne Athletin für die Anlaufgeschwindigkeit $v_{neu}$ springen sollte. In beiden Fällen werden die Athleten nicht genau den Wert des Regressionsmodells treffen. Heuristisch sollte aber einleuchtend sein, dass im 1. Fall der Gruppenvorhersage die auftretenden Streuungen nach oben bzw. nach unten sich gegenseitig im Schnitt ausbalancieren sollten. Im 2. Fall der einzelnen Athletin ist dies nicht der Fall. Daher ist die Vorhersage im 2. Fall mit einer höhere Unsicherheit behaftet als im 1. Fall. Dieser Unterschied sollte sich dementsprechend in den Streuungen bzw. den entsprechenden Varianzen der beiden Vorhersagen wiederspiegeln.
+Im konkreten Fall werden damit zwei unterschiedliche Fragestellungen beantwortet. Im 1. Fall lautet die Frage: "*Ich habe eine Trainingsgruppe und möchte wissen was der mittlere Wert der Gruppe anhand des Modells ist, wenn alle eine bestimmte Anlaufgeschwindigkeit $v_{neu}$ haben*." Im 2. Fall lautet die Frage: "*Welche Weite eine einzelne Athletin für die Anlaufgeschwindigkeit $v_{neu}$ springen sollte*." In beiden Fällen werden die Athleten nicht genau den Wert des Regressionsmodells treffen. Heuristisch sollte aber einleuchtend sein, dass im 1. Fall der Gruppenvorhersage die auftretenden Streuungen nach oben bzw. nach unten sich gegenseitig im Schnitt ausbalancieren sollten. Im 2. Fall der einzelnen Athletin ist dies nicht der Fall. Daher ist die Vorhersage im 2. Fall mit einer höhere Unsicherheit behaftet als im 1. Fall. Dieser Unterschied sollte sich dementsprechend in den Streuungen bzw. den entsprechenden Varianzen der beiden Vorhersagen widerspiegeln.
 
 In beiden Fällen ist der vorhergesagte Wert $\hat{y}_{neu}$ jedoch gleich und entspricht der oben beschriebenen Methode anhand des Modell $y_{\text{neu}} = \hat{\beta}_0 + \hat{\beta}_1 \cdot x_{\text{neu}}$. D.h. es wird der zu $x_{\text{neu}}$ entsprechende Wert $y_{\text{neu}}$ auf der Gerade berechnet.
 
@@ -630,7 +630,7 @@ $$
 Var(\hat{\bar{y}}_{\text{neu}}) = \hat{\sigma}^2 \left[\frac{1}{n} + \frac{(x_{\text{neu}} - \bar{x})^2}{\sum(x_i - \bar{x})^2}\right] = \hat{\sigma}_{\hat{\bar{y}}_{\text{neu}}}^2
 $$ {#eq-slm-pred-hatbary}
 
-Die Wurzel der Varianz ist stellt wie immer den Standardfehler von $\hat{\bar{y}}_{\text{neu}}$ dar. Das dazugehörige Konfidenzintervall errechnet sich wie immer mittels dem Muster Statistik $\pm$ Quantile der theoretischen Verteilung multipliziert mit dem Standardfehler mittels:
+Die Wurzel der Varianz stellt wie immer den Standardfehler von $\hat{\bar{y}}_{\text{neu}}$ dar. Das dazugehörige Konfidenzintervall errechnet sich wie immer mittels dem Muster Punktschätzer $\pm$ Quantile der theoretischen Verteilung multipliziert mit dem Standardfehler mittels:
 
 $$
 \hat{\bar{y}}_{\text{neu}} \pm q_{t(1-\alpha/2;n-2)} \cdot \hat{\sigma}_{\hat{\bar{y}}_{\text{neu}}}
@@ -656,7 +656,7 @@ $$
 \frac{(x_{\text{neu}} - \bar{x})^2}{\sum(x_i - \bar{x})^2}
 $$
 
-enthalten. Anhand des Zählers kann abgeleitet werden, dass die Unsicherheit der Vorhersage mit dem Abstand vom Mittelwert der $x$-Werte zunimmt. Rein heuristisch macht dies Sinn, da davon ausgegangen werden kann, dass um den Mittelwert der $x$-Werte auch die meiste Information über $y$ vorhanden ist und dementsprechend umso weiter die Werte sich vom $\bar{x}$ entfernen die Information abnimmt. Im Nenner ist wiederum wie auch beim Standardfehler $\sigma_{\beta_1}$ des Steigungskoeffizienten $\beta_1$ zu sehen, dass die Varianz abnimmt mit der Streuung der $x$-Werte. Daher, wenn eine Vorhersage in einem bestimmten Bereich von $x$-Werten durchgeführt werden soll, dann sollte darauf geachtet werden möglichst diesen Bereich auch zu samplen um die Unsicherheit so klein wie möglich zu halten.
+Anhand des Zählers kann abgeleitet werden, dass die Unsicherheit der Vorhersage mit dem Abstand vom Mittelwert der $x$-Werte zunimmt. Rein heuristisch macht dies insofern Sinn, da davon ausgegangen werden kann, dass um den Mittelwert der $x$-Werte auch die meiste Information über $y$ vorhanden ist und dementsprechend umso weiter die Werte sich vom $\bar{x}$ entfernen die Information abnimmt. Im Nenner ist wiederum wie auch beim Standardfehler $\sigma_{\beta_1}$ des Steigungskoeffizienten $\beta_1$ zu sehen, dass die Varianz abnimmt mit der Streuung der $x$-Werte. Daher, wenn eine Vorhersage in einem bestimmten Bereich von $x$-Werten durchgeführt werden soll, dann sollte darauf geachtet werden möglichst diesen Bereich auch zu samplen um die Unsicherheit so klein wie möglich zu halten.
 
 ## Die Modellgüte beurteilen 
 
@@ -836,16 +836,16 @@ $$
 R^2 = \frac{SSR}{SSTO} = 1 - \frac{SSE}{SSTO} \in [0,1] 
 $$ {#eq-slm-pred-rsquared}
 
-Es besteht auch ein enger Zusammenhang zwischen dem Determinationskoeffizienten $R^2$ und dem Korrelationskoeffizienten $r_{xy} = \pm\sqrt{R^2}$. Dieser Zusammenhang gilt allerdings nur für die einfache lineare Regression und gilt nicht mehr bei der multiplen Regression die wir später kennenlernen werden.
+Es besteht ein enger Zusammenhang zwischen dem Determinationskoeffizienten $R^2$ und dem Korrelationskoeffizienten $r_{xy}$ der einfachen Korrelation, $r_{xy} = \pm\sqrt{R^2}$. Dieser Zusammenhang gilt allerdings nur für die einfache lineare Regression und nicht mehr für die multiple Regression die wir später kennenlernen werden.
 
-Im Zusammenhang mit dem Determinationskoeffizienten $R^2$ gilt es auf ein Missverständnis hinzuweisen. Ein hoher $R^2$ zeigt unglücklicherweise nicht an, dass präzise Vorhersagen mittels des Modells getroffen werden. Der Determinationskoeffzient bestimmt nur die **relative Reduktion** der Varianz an nicht die Absolute. Ob ein Modell nützlich zur Prädiktion ist, hängt wie oben besprochen sehr eng mit dem absoluten Höhe der Residualvarianz zusammen.
+Im Zusammenhang mit dem Determinationskoeffizienten $R^2$ gilt es auf ein Missverständnis hinzuweisen. Ein hoher $R^2$ zeigt unglücklicherweise nicht unbedingt an, dass präzise Vorhersagen mittels des Modells getroffen werden können. Der Determinationskoeffzient bestimmt nur die **relative Reduktion** der Varianz an nicht die Absolute. Ob ein Modell nützlich zur Prädiktion ist, hängt wie oben besprochen sehr eng mit der absoluten Höhe der Residualvarianz zusammen.
 
 ::: {.callout-warning}
 Trotzdem der Determinationskoeffizient $R^2$ oft verwendet wird sollte nicht verschwiegen werden, dass $R^2$ zur Beurteilung der Modellgüte nicht sonderlich gut geeignet ist. Die folgenden Ausführung beruhen weitestgehend auf @shalizi2015. Es lässt sich zeigen, dass $R^2$ der auch folgendermaßen hergeleitet werden kann:
 
-\begin{equation}
+$$
 R^2 = \frac{\beta_1^2Var(X)}{\beta_1^2Var(X)+\sigma^2}
-\end{equation}
+$$
 
 Daraus folgt, das wenn die Varianz von $X$ vergrößert wird $R^2$ beliebig nahe an $1$ gebracht werden kann. Genauso, indem die Varianz von $X$ verkleinert wird, kann $R^2$ beliebig nahe an $0$ gebracht werden. Weiterhin ist $R^2$ auch nicht wirklich hilfreich um die Vorhersagegüte des Modells zu beurteilen, da wenn die Residualvarianz $\sigma^2$ konstant gehalten wird, nur durch Veränderung der Varianz $X$ $R^2$ vergrößert wie auch verkleinert werden kann. Da wie schon erwähnt ein direkter Zusammenhang zwischen dem Korrelationskoeffizienten $\rho_{XY}$ und $R^2$ besteht, ist auch die oft verwendete Interpretation von $R^2$ als der Anteil der durch $X$ aufgeklärten Varianz von $Y$ irreführend, da die Korrelation symmetrisch in beiden Variablen ist. Durch die Abhängigkeit von der Varianz von $X$ kann $R^2$ auch nicht direkt über Datensätze hinweg verglichen werden, da sich üblicherweise $Var(X)$ zwischen Datensätzen unterscheiden wird [@shalizi2015]. Für eine umfangreiche Diskussion zu den Problem sei auch die Diskussion auf @gelman2024 empfohlen.
 :::
@@ -856,7 +856,7 @@ $$
 R_a^2 = 1 - \frac{\frac{SSE}{n-p}}{\frac{SSTO}{n-1}} = 1 - \frac{n-1}{n-p}\frac{SSE}{SSTO}
 $$ {#eq-slm-pres-rsquaredadj}
 
-Damit sind nun mittlerweile auch fast alle Ausgabeinformationen der `summary()`-Funktion erarbeitet worden. Es fehlt noch die letzte Zeile die im Zusammenhang mit der multiplen linearen Regression betrachtet wird. Insgesamt sollte der Determinationskoeffizient $R^2$ eher seltener eingesetzt werden und insbesondere wenn es um Modellgüte eigentlich auf Grund der Limitationen eher nicht (siehe auch @schemper2003).
+Insgesamt sollte der Determinationskoeffizient $R^2$ eher selten eingesetzt werden und insbesondere wenn es um Modellgüte eigentlich auf Grund der Limitationen eher nicht (siehe auch @schemper2003).
 
 ## Zum Weiterlesen
 
