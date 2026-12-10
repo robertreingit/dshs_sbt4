@@ -8,7 +8,7 @@ source('_common.R')
 ```
 
 ```{r}
-library(purrr)
+library(tidyverse)
 library(broom)
 library(lme4)
 tidy_lm <- function(mod) {
@@ -17,7 +17,139 @@ tidy_lm <- function(mod) {
 }
 ```
 
-In allen bisherigen Modellen, war eine zentrale Annahme, dass die Objekte **unabhängig** voneinander sind. D.h. die einzelnen Datenpunkte sind unabhängig voneinander. Allerdings kommt es natürlich in der Realität vor, dass mehrere Messwerte von den gleichen Objekten ermittelt werden, um beispielsweise die Präzision zu erhöhen. Oder es sollen zwei Gruppen vor und nach einem Treatment miteinander verglichen werden. In diesen Fällen ist die Annahme der Unabhängig natürlich verletzt. Wenn ich weiß in welchem *Zustand* eine Person vor dem Treatment ist, dann weiß ich ungefähr welche maximale Zustandsänderung nach dem Treatment möglich ist. Die beiden Informationsbits (vorher und nachher) sind nicht unabhängig voneinander. Um die Abhängigkeit zu modellieren werden sogenannte **gemischte lineare Modelle** verwendet. Gemischte lineare Modelle werden auch als **hierarchische Modelle** oder **Mehrebenenmodelle** bezeichnet. Konzeptionell stellen die gemischten Modelle einer Erweiterung der Modelle die bisher behandelt wurden dar oder anders herum, die multiple lineare Regression ist ein Spezialfall der gemischten linearen Modelle. Vorteil ist hier auch wieder, dass die bereits gelernten Konzepte angewendet werden können.
+In allen bisherigen Modellen, war eine zentrale Annahme, dass die Objekte **unabhängig** voneinander sind. D.h. die einzelnen Datenpunkte sind unabhängig voneinander. Allerdings ist bei vielen experimentellen Designs dies nicht mehr der Fall und es werden mehrere Messwerte von den gleichen Objekten ermittelt. Ein Grund kann sein die Präzision zu erhöhen. Oder es sollen zwei Gruppen vor und nach einem Treatment miteinander verglichen werden. In diesen Fällen ist die Annahme der Unabhängig der Datenpunkte voneinander verletzt. Denn weiß ich, in welchem *Zustand* eine Person vor dem Treatment ist, dann weiß ich meistens auch ungefähr welche maximale Zustandsänderung nach dem Treatment möglich ist. Diese beiden Informationen (vorher und nachher) sind daher nicht unabhängig voneinander.
+
+Diese Eigenschaft der Daten muss dementsprechend bei der Modellierung rechnung getragen werden und es werden sogenannte **gemischte lineare Modelle** verwendet. Gemischte lineare Modelle werden dabei auch als **hierarchische Modelle** oder **Mehrebenenmodelle** bezeichnet. Konzeptionell stellen die gemischten Modelle einer Erweiterung der bisher behandelten linearen Modellen dar oder anders herum, die multiple lineare Regression ist ein Spezialfall der gemischten linearen Modelle. Vorteil ist aber auch hier wieder, dass die bereits gelernten Konzepte aus dem linearen Modell angewendet werden können.
+
+## Feste versus Zufallseffekte
+
+Ein wichtiges Konzept in der Arbeit mit gemischten Linearen Modellen ist die Unterscheidung **feste Effekte** (engl. fixed effects) und **Zufallseffekte** (engl. random effects). Aus der einfachen und multiplen linearen Regression kennen wird dabei bereits die feste Effekte, jedoch ohne sie so bezeichnet zu haben. Sei zum Beispiel der Zusammenhang zwischen der Prüfungspunktzahl und der Lernzeit betrachtet.
+
+$$
+y_{i,\text{Prüfungspunktzahl}} = \beta_0 + \beta_i x_{i,\text{Lernzeit}} + \epsilon_i
+$$
+
+Der Prädiktor wöchentliche Lernzeit erhält genau ein Regressionsgewicht. Nach fitten der Daten könnte zum Beispiel herauskommen, dass „*zwei Probanden die sich um eine Lernstunde unterscheiden, im Mittel die Prüfungspunktzahl sich um 2 Punkte unterscheidet*“. Dieser eine Wert soll für alle Personen gleichermaßen gelten. Seien nun Studierende aus 20 verschiedenen Seminargruppen befragt. Studierende derselben Gruppe sind sich ähnlicher als Studierende aus verschiedenen Gruppen (gleiche Dozentin, gleiche Uhrzeit, gleiche Gruppendynamik). Die Beobachtungen sind also nicht mehr unabhängig, obwohl die normale Regression genau das voraussetzt. Hier kommt der Zufallseffekt ins Spiel. Statt für jede der 20 Gruppen einen eigenen Koeffizienten zu schätzen, nimmt wird unter dem gemischten Modell angenommen, dass jede Gruppe ihr eigenes Ausgangsniveau hat. D.h. Studierende aus der Gruppe A schneiden im Schnitt um 3 Punkte besser ab als Studierende aus Gruppe B. Beziehungsweise die unterschiedlichen Gruppen zeigen Schwankungen bezüglich des Gesamtmittelwerts über alle Gruppen hinweg. Ein Datenausschnitt könnte beispielsweise wie folgt aussehen (siehe @fig-mlm-lmm-ex-01).
+
+```{r}
+#| fig-cap: "Beispiel für Gruppenunterschiede"
+#| label: fig-mlm-lmm-ex-01
+
+set.seed(1)
+df_1 <- tibble(
+  x = sample(1:5, 30, replace=T),
+  group = rep(c(1,3,7), 10),
+  y = 20 + group + 3*x + rnorm(30),
+  group_f = factor(group, labels=paste('Gruppe', 1:3))
+) 
+fit <- lm(y ~ x + group_f, df_1)
+df_1 <- df_1 |> mutate(y_hat = predict(fit))
+ggplot(df_1, aes(x,y, color=group_f)) +
+  geom_line(aes(y=y_hat)) +
+  geom_point(aes(color=group_f)) +
+  scale_x_continuous("Lernzeit") + 
+  scale_y_continuous("Prüfungspunktzahl") +
+  scale_color_discrete("Gruppe")
+```
+
+Im *normalen* multiplen Regressionsmodell würde ein Modell wie folgt ansetzen:
+
+$$
+y_i = \beta_0 + \beta_1 x_{1i,\text{Lernzeit}} + \beta_2 x_{2i,\text{Gruppe 2}} + \cdots + \epsilon_i
+$$
+
+Die Koeffizienten für die Gruppenzugehörigkeit wären, dabei **feste Effekte**, was gleichbedeutend ist mit der Interpretation, dass wir nur an Aussagen über diese speziellen Gruppen interessiert sind. Eine andere Interpretation könnte aber auch sein, dass diese Gruppen nur eine Stichprobe aus einer Population darstellen und wir nicht an den speziellen Werten dieser Gruppe interessiert sind. Wenn wird die Studie wierholen würden, dann würde wir zwar wieder 20 Gruppen beobachten, aber die Gruppen wäre dieses Mal andere Gruppen. Die Gruppen sind *zufällig*. Um diesen Prozess zu modellieren, benötigen wir eine weitere Annahme, und zwar dass diese Abweichungen der Gruppen selbst aus einer Normalverteilung stammen. Das führt nun dazu, dass sich die Schreibweise des Modells etwas verändert. 
+
+$$
+y_{ij} = \beta_0 + \beta_1x_{1ij,Lernzeit} + \eta_j + \epsilon_{ij}
+$$
+
+Wir haben nun neben $i$ einen weiteren Index $j$, welcher die Gruppenzugehörigkeit anzeigt. Das heißt, $y_{13}$ ist der erster Wert ($i = 1$) aus der dritten Gruppen ($j=3$). Der Wert $\eta_j$ ist daher die Abweichung der $j$-ten Gruppen vom Gesamtmittelwert. Die Annahmen des Modell stellen sich nun wie folgt dar. Die Residuen sind nach wie vor Normalverteilt mit einem Mittelwert von $\mu=0$ und einer Standardabweichung $\sigma_{\epsilon}$.
+
+$$
+\epsilon_i \sim \mathcal{N}(0,\sigma_{\epsilon})
+$$
+
+Dazu kommt nun die zweite Annahme:
+
+$$
+\eta_j \sim \mathcal{N}(0,\sigma_{\text{Gruppe}})
+$$
+
+Die Standardabweichung $\sigma_{\text{Gruppe}}$ bzw. deren Varianz $\sigma_{\text{Gruppe}}^2$ schätzt, wie stark sich Gruppen voneinander unterscheiden. D.h. bezogen auf das Beispiel in @fig-mlm-lmm-ex-01 bedeutet dies, dass wenn $\sigma_{\epsilon}$ größer wird, die Schwankungen der Werte um die Geraden größer werden, während eine Vergrößerung von $\sigma_{\text{Gruppe}}$ dazu führt, dass die Geraden weiter auseinander gehen.
+
+
+Entscheidend für die Interpretation ist aber immer noch der unterschiedliche Blick auf die Population. Bei einem **festen Effekt** interessieren uns genau die Werte oder Stufen, die im Modell vorkommen (z. B. Lernzeit oder Lehrmethode A vs. B). Wir wollen ihren Effekt konkret beziffern, und eine Wiederholung der Studie würde wieder dieselben Stufen untersuchen. Der geschätzte Koeffizient beschreibt den durchschnittlichen Effekt in der Population. Bei einem **Zufallseffekt** betrachten wir die untersuchten Gruppen dagegen nur als zufällige Stichprobe aus einer viel größeren Population möglicher Gruppen. „*Gruppe 7*“ interessiert uns an sich nicht. Bei einer Wiederholung würden wir ganz andere Gruppen ziehen, und unsere Aussage betrifft die Gesamtheit aller Seminargruppen („*Wie stark unterscheiden sich Gruppen in der Population?*“). Als Faustregel gilt: Wurden die die Stufen eines Faktors bewusst ausgewählt und swollen sie inhaltlich verglichen werden, ist der Effekt als fest zu interpretieren. Sind die Stufen dagegen eher „*zufällig mitgekommen*“ und man möchte über sie hinaus verallgemeinern (Personen, Klassen, Schulen, Kliniken), dann ist der Effekt als zufällig. Der schöne Nebeneffekt dieser Modellierung ist, dass die *Zusammengehörigkeit* der Gruppen automatisch mit in die Modellierung eingepreist ist. Dass Modell fittet die Werte so, dass die Abhängigkeitsstrukturen berücksichtigt werden.
+
+Hinsichtlich der Entwicklung der Modelle vom einfachen linearen Modell, zum multiplen Linearen Modell zu gemischten Linearen Modell (LMM) stellt das LMM eine Verallgemeinerung dar, mit der abhängige und unahängige Datenpunkte in einem Modell verarbeitet werden können.
+
+## Beispiele für Gruppen bzw. Cluster
+
+Bei der Unterscheidung von Zufallseffekten und festen Effekten wurden die Zufallseffekte über *Gruppierungen* eingeführt. Das Konzept der Gruppe geht, dabei über das einer *normalen* Gruppe hinaus, sondern beschreibt immer wenn Werte miteinander in Beziehung stehen. Dabei entstehen gruppierte Daten immer dann, wenn kleinere Einheiten in größeren Einheiten „*stecken*“. Dies wird auch als hierarchische oder genestete Daten bezeichnet. Im Beispiel eben waren die einzelnen Datenpunkte mit Index $i$ innerhalb der Gruppen $j$ eingebettet. D.h. die Gruppe bildet eine *höhere* Ebene in den Daten ab. Diese Ebenen werden als **Levels** bezeichnet. Unter dieser Betrachungsweise ist **Level 1** immer die unterste Ebene, also die Ebene, auf der die abhängige Variable gemessen wird. Aus Sicht der tatsächlichen Daten in Form einer Tabelle, bildet daher jede Zeile im Datensatz eine Level-1-Einheit. Die nächsthöhere Organisierungsstufe wird als **Level 2** bezeichnet. Auf Level 2 befinden sich die Gruppen, in denen die Level-1-Einheiten zusammengefasst sind. Dieser Einordnung kann, dabei immer weiter gehen und entsprechend zu **Level 3**, **Level 4**, usw. Variablen führen.
+
+Um die Level für jede Variable bestimmen, ist daher die Antwort auf die Frage: *Auf welcher Ebene variiert sie?* wichtig. Der Level bestimmt sich, wenn alle Mitglieder einer *Gruppe* den selben Wert hat. Wenn zum Beispiel bei Schulkindern die Matheleistung in verschiedenen Klassen untersucht wird, dann ist die Matheleistung für jedes Kind unterschiedlich (Level 1), aber alle Kinder einer Klasse haben die gleiche Lehrerin (Level 2). Die Gruppierungen werden in Englischen auch als **Cluster** bezeichnet. Im folgenden verschiedene Beispiele um die Idee der Levels besser zu verstehen.
+
+::: {#exm-levels-1}
+
+## Untersuchung an Schulen
+
+**Fragestellung:** Hängt die Zeit für Hausaufgaben mit der Mathematikleistung zusammen?
+
+Es werden $N = 1.200$ Schülerinnen und Schüler aus $K = 60$ Klassen an $J = 15$ Schulen getestet.
+
+| Level | Einheit | Beispiele für Variablen auf diesem Level |
+|---|---|--------|
+| Level 1 | Schüler:In | Mathe-Punktzahl (AV), Hausaufgabenzeit, Geschlecht, Vorwissen |
+| Level 2 | Klasse | Klassengröße, Berufserfahrung der Lehrkraft |
+| Level 3 | Schule | Schultyp, Stadt vs. Land, Ausstattung |
+
+Schüler:Innen aus derselben Klasse haben dieselbe Lehrkraft während Klassen derselben Schule teilen Schulleitung, Einzugsgebiet und Ausstattung. Deshalb ähneln sich Werte innerhalb einer Klasse bzw. Schule. In einem gemischten Modell sind daher die Variablen *Hausaufgabenzeit*, *Klassengröße* und *Schultyp* feste Effekte. Der Einfluss dieser Variablen soll konkret bestimmt werden. Klasse und Schule sind dagegen Zufallseffekte. Die 60 Klassen und 15 Schulen sind eine Stichprobe aus allen Klassen und Schulen, über die verallgemeinert werden soll. Im Modell hat die abhängige Variable somit die Bezeichnung $Y_{ijk}$ mit $i =$ Schüler:In, $j=$ Schule und $k=$ Klasse.
+
+:::
+
+::: {#exm-levels-2}
+
+## RCT mit zwei Armen und Messwiederholung
+
+**Fragestellung:** Senkt ein achtwöchiges Achtsamkeitstraining die Stresswerte stärker als eine Wartelisten-Kontrollgruppe?
+
+$N = 100$ Personen werden zufällig der Interventions- oder der Kontrollgruppe zugeteilt. Gestresstheit wird bei jeder Person viermal gemessen: vor Beginn, nach 4 Wochen, nach 8 Wochen und nach 3 Monaten.
+
+| Level | Einheit | Beispiele für Variablen auf diesem Level |
+|---|---|--------|
+| Level 1 | Messzeitpunkt | Stresswert (AV), Zeit (Woche 0, 4, 8, 12), Schlafdauer in der Woche vor der Messung |
+| Level 2 | Person | Gruppe (Intervention vs. Kontrolle), Alter, Geschlecht |
+
+Bei diesem Beispiel ist, vielleicht überraschend, Level 1 nicht die Personen, sondern Level 1 beschreibt die einzelnen Messungen. Die vier Messungen derselben Person hängen zusammen, denn wer am Anfang gestresst ist, ist es wahrscheinlich auch im weiteren Verlauf der Studie. Die Person wird als Zufallseffekt modelliert. Jede Person bekommt ein eigenes Ausgangsniveau und einen eigenen Verlauf über die Zeit. Zeit, Gruppe und vor allem die Interaktion Zeit$\times$  Gruppe sind feste Effekte. Der Interaktionseffek beantwortet dabei die Hauptfragestellung, ob der Stress in der Interventionsgruppe über die Zeit stärker als in der Kontrollgrupp sinkt. **Achtung!** Die Studienarme sind zwar auch „*Gruppen*“, aber kein Zufallseffekt. Die beiden Bedingungen wurden bewusst gewählt, die miteinander verglichen werden sollen. Eine Wiederholung der Studie würde wieder genau diese beiden Bedingungen untersuchen. Die Gruppenzugehörigkeit ist deshalb ein **fester Effekt**. 
+
+:::
+::: {#exm-levels-3}
+
+## Cluster-randomisierte Studie mit zwei Armen
+
+**Fragestellung:** Verbessert ein neues Beratungskonzept in Hausarztpraxen die Therapietreue von Patient:Innen mit Bluthochdruck?
+
+Weil eine Ärztin nicht gleichzeitig nach dem alten und dem neuen Konzept beraten kann, werden nicht einzelne Personen, sondern **ganze Praxen** randomisiert. Aus $J = 40$ Praxen, arbeiten randomisiert 20 Praxen mit dem neuen Konzept und 20 Praxen wie bisher. In jeder Praxis nehmen ca. 25 Patient:Innen teil.
+
+| Level | Einheit | Beispiele für Variablen auf diesem Level |
+|---|---|--------|
+| Level 1 | Patient/in | Therapietreue (AV), Alter, Dauer der Erkrankung |
+| Level 2 | Praxis | Studienarm (neues Konzept vs. üblich), Praxisgröße, Stadt vs. Land |
+
+Der Studienarm ist hier eine **Level-2-Variable**, weil alle Patient:Innen einer Praxis im gleichen Studienarm sind. Die Praxis ist dabei der Zufallseffekt, während Studienarm, Alter und Erkrankungsdauer als feste Effekte modelliert werden. 
+
+:::
+
+Insgesamt erlaubt die Modellierung mit Hilfe von gemischten linearen Modell ganz unterschiedliche Untersuchungsdesigns mit dem gleichen Ansatz zu modellieren. So können gleichermaßen clusterrandomisierte Studien wie in Beispiel 1 gleichermaßen wie auch RCT, die bisher vielleicht eher unter repeated measures designs gefallen sind, analysiert werden. Im folgenden werden zwei einfache Beispiele vorgestellt.
+
+## Wanderstöcke
+
+Das folgende Beispiel ist aus @newell2014 entnommen. Es soll untersucht werden, ob bei Bergaufgehen die Verwendung von Wanderstöcken bei einer vorgegebenen Geschwindigkeit zu einer Verminderung der Sauerstoffaufnahme $\dot{V}O_2$ führt. Es wurde insgesamt $N = 14$ Teilnehmer:Innen untersucht. Die Teilnehmer:Inn gingen jeweils 10 Minuten bei $3.7km/h$ bei einer Steigung von $12.7%$. Es wurde die Sauerstoffaufnahme jeweils bei 8, 9 und 10 Minuten erfasst.
+
+```{r}
+poles <- read_csv("data/walking_poles.CSV")
+```
+
 
 ## Setup 
 

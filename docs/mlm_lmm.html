@@ -2,12 +2,12 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="de" xml:lang="de"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.10.18">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>8&nbsp; Gemischte Lineare Modelle – Skriptum - SBT4 Quantitatitve Methoden</title>
+<title>7&nbsp; Gemischte Lineare Modelle – Skriptum - SBT4 Quantitatitve Methoden</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -61,7 +61,26 @@ div.sourceCode
 @media screen {
 pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
-</style>
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
@@ -72,17 +91,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
 <link href="./ed_title.html" rel="next">
-<link href="./mlm_logistic.html" rel="prev">
+<link href="./mlm_basics.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-631496449bf32ff9b0bb69a6bfd9195d.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-8575377b15774f46c10fa1d7752ca172.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -156,17 +176,17 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating quarto-light">
+<body class="nav-sidebar floating quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Zum Hauptinhalt springen</a>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
-  <nav class="quarto-secondary-nav">
+  <nav class="quarto-secondary-nav" aria-label="Symbolleiste">
     <div class="container-fluid d-flex">
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mlm_title.html">Das Lineare Modell und Erweiterungen</a></li><li class="breadcrumb-item"><a href="./mlm_lmm.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Gemischte Lineare Modelle</span></a></li></ol></nav>
-        <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Seitenleiste umschalten" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
+        <nav class="quarto-page-breadcrumbs" aria-label="Pfad"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mlm_title.html">Das Lineare Modell und Erweiterungen</a></li><li class="breadcrumb-item"><a href="./mlm_lmm.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Gemischte Lineare Modelle</span></a></li></ol></nav>
+        <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Suchen" onclick="window.quartoOpenSearch();">
         <i class="bi bi-search"></i>
@@ -177,7 +197,7 @@ window.Quarto = {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
 <!-- sidebar -->
-  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto">
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Website">
     <div class="pt-lg-2 mt-2 text-left sidebar-header">
     <div class="sidebar-title mb-0 py-0">
       <a href="./">Skriptum - SBT4 Quantitatitve Methoden</a> 
@@ -199,12 +219,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./stats_title.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Statistik - Die Grundlagen</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-1-label">Statistik - Die Grundlagen</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-1" aria-controls="quarto-sidebar-section-1" aria-expanded="true" aria-label="Abschnitt umschalten: Statistik - Die Grundlagen">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-1" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-1" aria-labelledby="quarto-sidebar-section-1-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./stats_basics.html" class="sidebar-item-text sidebar-link">
@@ -228,12 +248,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./slm_title.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Das einfache Regressionsmodell</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-2-label">Das einfache Regressionsmodell</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-2" aria-controls="quarto-sidebar-section-2" aria-expanded="true" aria-label="Abschnitt umschalten: Das einfache Regressionsmodell">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-2" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-2" aria-labelledby="quarto-sidebar-section-2-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./slm_basics.html" class="sidebar-item-text sidebar-link">
@@ -251,12 +271,12 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./mlm_title.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Das Lineare Modell und Erweiterungen</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-3-label">Das Lineare Modell und Erweiterungen</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-3" aria-controls="quarto-sidebar-section-3" aria-expanded="true" aria-label="Abschnitt umschalten: Das Lineare Modell und Erweiterungen">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-3" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-3" aria-labelledby="quarto-sidebar-section-3-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mlm_basics.html" class="sidebar-item-text sidebar-link">
@@ -265,14 +285,8 @@ window.Quarto = {
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
-  <a href="./mlm_logistic.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Logistische Regression</span></span></a>
-  </div>
-</li>
-          <li class="sidebar-item">
-  <div class="sidebar-item-container"> 
   <a href="./mlm_lmm.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Gemischte Lineare Modelle</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Gemischte Lineare Modelle</span></span></a>
   </div>
 </li>
       </ul>
@@ -280,34 +294,34 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./ed_title.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Experimentelles Design</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-4-label">Experimentelles Design</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-4" aria-controls="quarto-sidebar-section-4" aria-expanded="true" aria-label="Abschnitt umschalten: Experimentelles Design">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-4" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-4" aria-labelledby="quarto-sidebar-section-4-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ed_basics.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Grundlagen</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Grundlagen</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ed_reliability.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Messfehler und Reliabilität</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Messfehler und Reliabilität</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ed_types.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Experimentelle Designs</span></span></a>
+ <span class="menu-text"><span class="chapter-number">10</span>&nbsp; <span class="chapter-title">Experimentelle Designs</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./ed_causal_inference.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Kausale Inferenz</span></span></a>
+ <span class="menu-text"><span class="chapter-number">11</span>&nbsp; <span class="chapter-title">Kausale Inferenz</span></span></a>
   </div>
 </li>
       </ul>
@@ -315,35 +329,32 @@ window.Quarto = {
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
             <a href="./mvm_title.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text">Multivariate Methoden</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+ <span class="menu-text" id="quarto-sidebar-section-5-label">Multivariate Methoden</span></a>
+            <button type="button" class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-5" aria-controls="quarto-sidebar-section-5" aria-expanded="true" aria-label="Abschnitt umschalten: Multivariate Methoden">
+              <i class="bi bi-chevron-right ms-2" aria-hidden="true"></i>
+            </button> 
       </div>
-      <ul id="quarto-sidebar-section-5" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-5" aria-labelledby="quarto-sidebar-section-5-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mvm_factor_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Faktorenanalyse</span></span></a>
+ <span class="menu-text"><span class="chapter-number">12</span>&nbsp; <span class="chapter-title">Faktorenanalyse</span></span></a>
   </div>
 </li>
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./mvm_cluster_analysis.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">14</span>&nbsp; <span class="chapter-title">Clusteranalyse</span></span></a>
+ <span class="menu-text"><span class="chapter-number">13</span>&nbsp; <span class="chapter-title">Clusteranalyse</span></span></a>
   </div>
 </li>
       </ul>
   </li>
         <li class="sidebar-item sidebar-item-section">
       <div class="sidebar-item-container"> 
-            <a class="sidebar-item-text sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true">
- <span class="menu-text">Appendices</span></a>
-          <a class="sidebar-item-toggle text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" role="navigation" aria-expanded="true" aria-label="Abschnitt umschalten">
-            <i class="bi bi-chevron-right ms-2"></i>
-          </a> 
+            <button type="button" class="sidebar-item-text sidebar-item-toggle sidebar-link text-start" data-bs-toggle="collapse" data-bs-target="#quarto-sidebar-section-6" aria-controls="quarto-sidebar-section-6" aria-expanded="true">
+ <span class="menu-text" id="quarto-sidebar-section-6-label">Appendices</span><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
       </div>
-      <ul id="quarto-sidebar-section-6" class="collapse list-unstyled sidebar-section depth1 show">  
+      <ul id="quarto-sidebar-section-6" aria-labelledby="quarto-sidebar-section-6-label" class="collapse list-unstyled sidebar-section depth1 show">  
           <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./references.html" class="sidebar-item-text sidebar-link">
@@ -358,68 +369,71 @@ window.Quarto = {
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">Inhaltsverzeichnis</h2>
    
   <ul>
-  <li><a href="#setup" id="toc-setup" class="nav-link active" data-scroll-target="#setup"><span class="header-section-number">8.1</span> Setup</a></li>
-  <li><a href="#kovarianz-und-korrelation" id="toc-kovarianz-und-korrelation" class="nav-link" data-scroll-target="#kovarianz-und-korrelation"><span class="header-section-number">8.2</span> Kovarianz und Korrelation</a></li>
-  <li><a href="#residuenannahme---einfache-lineare-regression" id="toc-residuenannahme---einfache-lineare-regression" class="nav-link" data-scroll-target="#residuenannahme---einfache-lineare-regression"><span class="header-section-number">8.3</span> Residuenannahme - Einfache Lineare Regression</a>
+  <li><a href="#feste-versus-zufallseffekte" id="toc-feste-versus-zufallseffekte" class="nav-link active" data-scroll-target="#feste-versus-zufallseffekte"><span class="header-section-number">7.1</span> Feste versus Zufallseffekte</a></li>
+  <li><a href="#beispiele-für-gruppen-bzw.-cluster" id="toc-beispiele-für-gruppen-bzw.-cluster" class="nav-link" data-scroll-target="#beispiele-für-gruppen-bzw.-cluster"><span class="header-section-number">7.2</span> Beispiele für Gruppen bzw. Cluster</a></li>
+  <li><a href="#wanderstöcke" id="toc-wanderstöcke" class="nav-link" data-scroll-target="#wanderstöcke"><span class="header-section-number">7.3</span> Wanderstöcke</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">7.4</span> Setup</a></li>
+  <li><a href="#kovarianz-und-korrelation" id="toc-kovarianz-und-korrelation" class="nav-link" data-scroll-target="#kovarianz-und-korrelation"><span class="header-section-number">7.5</span> Kovarianz und Korrelation</a></li>
+  <li><a href="#residuenannahme---einfache-lineare-regression" id="toc-residuenannahme---einfache-lineare-regression" class="nav-link" data-scroll-target="#residuenannahme---einfache-lineare-regression"><span class="header-section-number">7.6</span> Residuenannahme - Einfache Lineare Regression</a>
   <ul class="collapse">
-  <li><a href="#identisch-verteilt" id="toc-identisch-verteilt" class="nav-link" data-scroll-target="#identisch-verteilt"><span class="header-section-number">8.3.1</span> Identisch verteilt</a></li>
-  <li><a href="#unabhängig" id="toc-unabhängig" class="nav-link" data-scroll-target="#unabhängig"><span class="header-section-number">8.3.2</span> Unabhängig</a></li>
+  <li><a href="#identisch-verteilt" id="toc-identisch-verteilt" class="nav-link" data-scroll-target="#identisch-verteilt"><span class="header-section-number">7.6.1</span> Identisch verteilt</a></li>
+  <li><a href="#unabhängig" id="toc-unabhängig" class="nav-link" data-scroll-target="#unabhängig"><span class="header-section-number">7.6.2</span> Unabhängig</a></li>
   </ul></li>
-  <li><a href="#varianz-kovarianzmartrix-der-residuen" id="toc-varianz-kovarianzmartrix-der-residuen" class="nav-link" data-scroll-target="#varianz-kovarianzmartrix-der-residuen"><span class="header-section-number">8.4</span> Varianz-Kovarianzmartrix der Residuen</a></li>
-  <li><a href="#verteilungsannahme-der-residuen-in-matrizenschreibweise" id="toc-verteilungsannahme-der-residuen-in-matrizenschreibweise" class="nav-link" data-scroll-target="#verteilungsannahme-der-residuen-in-matrizenschreibweise"><span class="header-section-number">8.5</span> Verteilungsannahme der Residuen in Matrizenschreibweise</a></li>
-  <li><a href="#andere-schreibweise-der-varianz-kovarianzmatrix" id="toc-andere-schreibweise-der-varianz-kovarianzmatrix" class="nav-link" data-scroll-target="#andere-schreibweise-der-varianz-kovarianzmatrix"><span class="header-section-number">8.6</span> Andere Schreibweise der Varianz-Kovarianzmatrix</a>
+  <li><a href="#varianz-kovarianzmartrix-der-residuen" id="toc-varianz-kovarianzmartrix-der-residuen" class="nav-link" data-scroll-target="#varianz-kovarianzmartrix-der-residuen"><span class="header-section-number">7.7</span> Varianz-Kovarianzmartrix der Residuen</a></li>
+  <li><a href="#verteilungsannahme-der-residuen-in-matrizenschreibweise" id="toc-verteilungsannahme-der-residuen-in-matrizenschreibweise" class="nav-link" data-scroll-target="#verteilungsannahme-der-residuen-in-matrizenschreibweise"><span class="header-section-number">7.8</span> Verteilungsannahme der Residuen in Matrizenschreibweise</a></li>
+  <li><a href="#andere-schreibweise-der-varianz-kovarianzmatrix" id="toc-andere-schreibweise-der-varianz-kovarianzmatrix" class="nav-link" data-scroll-target="#andere-schreibweise-der-varianz-kovarianzmatrix"><span class="header-section-number">7.9</span> Andere Schreibweise der Varianz-Kovarianzmatrix</a>
   <ul class="collapse">
-  <li><a href="#einheitsmatrix" id="toc-einheitsmatrix" class="nav-link" data-scroll-target="#einheitsmatrix"><span class="header-section-number">8.6.1</span> Einheitsmatrix</a></li>
-  <li><a href="#varianz-kovarianzmatrix" id="toc-varianz-kovarianzmatrix" class="nav-link" data-scroll-target="#varianz-kovarianzmatrix"><span class="header-section-number">8.6.2</span> Varianz-Kovarianzmatrix</a></li>
+  <li><a href="#einheitsmatrix" id="toc-einheitsmatrix" class="nav-link" data-scroll-target="#einheitsmatrix"><span class="header-section-number">7.9.1</span> Einheitsmatrix</a></li>
+  <li><a href="#varianz-kovarianzmatrix" id="toc-varianz-kovarianzmatrix" class="nav-link" data-scroll-target="#varianz-kovarianzmatrix"><span class="header-section-number">7.9.2</span> Varianz-Kovarianzmatrix</a></li>
   </ul></li>
-  <li><a href="#allgemeiner-fall-der-varianz-kovarianzmatrix" id="toc-allgemeiner-fall-der-varianz-kovarianzmatrix" class="nav-link" data-scroll-target="#allgemeiner-fall-der-varianz-kovarianzmatrix"><span class="header-section-number">8.7</span> Allgemeiner Fall der Varianz-Kovarianzmatrix</a>
+  <li><a href="#allgemeiner-fall-der-varianz-kovarianzmatrix" id="toc-allgemeiner-fall-der-varianz-kovarianzmatrix" class="nav-link" data-scroll-target="#allgemeiner-fall-der-varianz-kovarianzmatrix"><span class="header-section-number">7.10</span> Allgemeiner Fall der Varianz-Kovarianzmatrix</a>
   <ul class="collapse">
-  <li><a href="#multivariate-normalverteilung" id="toc-multivariate-normalverteilung" class="nav-link" data-scroll-target="#multivariate-normalverteilung"><span class="header-section-number">8.7.1</span> Multivariate Normalverteilung</a></li>
+  <li><a href="#multivariate-normalverteilung" id="toc-multivariate-normalverteilung" class="nav-link" data-scroll-target="#multivariate-normalverteilung"><span class="header-section-number">7.10.1</span> Multivariate Normalverteilung</a></li>
   </ul></li>
-  <li><a href="#alternative-schreibweise---einfache-regression" id="toc-alternative-schreibweise---einfache-regression" class="nav-link" data-scroll-target="#alternative-schreibweise---einfache-regression"><span class="header-section-number">8.8</span> Alternative Schreibweise - einfache Regression</a>
+  <li><a href="#alternative-schreibweise---einfache-regression" id="toc-alternative-schreibweise---einfache-regression" class="nav-link" data-scroll-target="#alternative-schreibweise---einfache-regression"><span class="header-section-number">7.11</span> Alternative Schreibweise - einfache Regression</a>
   <ul class="collapse">
-  <li><a href="#indexschreibweise" id="toc-indexschreibweise" class="nav-link" data-scroll-target="#indexschreibweise"><span class="header-section-number">8.8.1</span> Indexschreibweise</a></li>
-  <li><a href="#matrizenschreibweise" id="toc-matrizenschreibweise" class="nav-link" data-scroll-target="#matrizenschreibweise"><span class="header-section-number">8.8.2</span> Matrizenschreibweise</a></li>
+  <li><a href="#indexschreibweise" id="toc-indexschreibweise" class="nav-link" data-scroll-target="#indexschreibweise"><span class="header-section-number">7.11.1</span> Indexschreibweise</a></li>
+  <li><a href="#matrizenschreibweise" id="toc-matrizenschreibweise" class="nav-link" data-scroll-target="#matrizenschreibweise"><span class="header-section-number">7.11.2</span> Matrizenschreibweise</a></li>
   </ul></li>
-  <li><a href="#wofür" id="toc-wofür" class="nav-link" data-scroll-target="#wofür"><span class="header-section-number">8.9</span> Wofür?</a></li>
-  <li><a href="#patterned-covarianz-matrices" id="toc-patterned-covarianz-matrices" class="nav-link" data-scroll-target="#patterned-covarianz-matrices"><span class="header-section-number">8.10</span> Patterned covarianz matrices</a></li>
-  <li><a href="#explorative-analyse-univariate---individual-vs.-grouped" id="toc-explorative-analyse-univariate---individual-vs.-grouped" class="nav-link" data-scroll-target="#explorative-analyse-univariate---individual-vs.-grouped"><span class="header-section-number">8.11</span> Explorative Analyse Univariate - Individual vs.&nbsp;Grouped</a></li>
-  <li><a href="#explorative-analyse-bivariate---average-na" id="toc-explorative-analyse-bivariate---average-na" class="nav-link" data-scroll-target="#explorative-analyse-bivariate---average-na"><span class="header-section-number">8.12</span> Explorative Analyse Bivariate - Average <code>na</code></a></li>
-  <li><a href="#explorative-analyse-bivariate---individual-vs.-grouped" id="toc-explorative-analyse-bivariate---individual-vs.-grouped" class="nav-link" data-scroll-target="#explorative-analyse-bivariate---individual-vs.-grouped"><span class="header-section-number">8.13</span> Explorative Analyse Bivariate - Individual vs.&nbsp;Grouped</a></li>
-  <li><a href="#multilevel-modelling---terminologie" id="toc-multilevel-modelling---terminologie" class="nav-link" data-scroll-target="#multilevel-modelling---terminologie"><span class="header-section-number">8.14</span> Multilevel modelling - Terminologie</a></li>
-  <li><a href="#two-stage-modelling---level-one" id="toc-two-stage-modelling---level-one" class="nav-link" data-scroll-target="#two-stage-modelling---level-one"><span class="header-section-number">8.15</span> Two-stage modelling - Level One</a>
+  <li><a href="#wofür" id="toc-wofür" class="nav-link" data-scroll-target="#wofür"><span class="header-section-number">7.12</span> Wofür?</a></li>
+  <li><a href="#patterned-covarianz-matrices" id="toc-patterned-covarianz-matrices" class="nav-link" data-scroll-target="#patterned-covarianz-matrices"><span class="header-section-number">7.13</span> Patterned covarianz matrices</a></li>
+  <li><a href="#explorative-analyse-univariate---individual-vs.-grouped" id="toc-explorative-analyse-univariate---individual-vs.-grouped" class="nav-link" data-scroll-target="#explorative-analyse-univariate---individual-vs.-grouped"><span class="header-section-number">7.14</span> Explorative Analyse Univariate - Individual vs.&nbsp;Grouped</a></li>
+  <li><a href="#explorative-analyse-bivariate---average-na" id="toc-explorative-analyse-bivariate---average-na" class="nav-link" data-scroll-target="#explorative-analyse-bivariate---average-na"><span class="header-section-number">7.15</span> Explorative Analyse Bivariate - Average <code>na</code></a></li>
+  <li><a href="#explorative-analyse-bivariate---individual-vs.-grouped" id="toc-explorative-analyse-bivariate---individual-vs.-grouped" class="nav-link" data-scroll-target="#explorative-analyse-bivariate---individual-vs.-grouped"><span class="header-section-number">7.16</span> Explorative Analyse Bivariate - Individual vs.&nbsp;Grouped</a></li>
+  <li><a href="#multilevel-modelling---terminologie" id="toc-multilevel-modelling---terminologie" class="nav-link" data-scroll-target="#multilevel-modelling---terminologie"><span class="header-section-number">7.17</span> Multilevel modelling - Terminologie</a></li>
+  <li><a href="#two-stage-modelling---level-one" id="toc-two-stage-modelling---level-one" class="nav-link" data-scroll-target="#two-stage-modelling---level-one"><span class="header-section-number">7.18</span> Two-stage modelling - Level One</a>
   <ul class="collapse">
-  <li><a href="#musiker-no.-22" id="toc-musiker-no.-22" class="nav-link" data-scroll-target="#musiker-no.-22"><span class="header-section-number">8.15.1</span> Musiker No.&nbsp;22</a></li>
+  <li><a href="#musiker-no.-22" id="toc-musiker-no.-22" class="nav-link" data-scroll-target="#musiker-no.-22"><span class="header-section-number">7.18.1</span> Musiker No.&nbsp;22</a></li>
   </ul></li>
-  <li><a href="#musiker-no.-22-1" id="toc-musiker-no.-22-1" class="nav-link" data-scroll-target="#musiker-no.-22-1"><span class="header-section-number">8.16</span> Musiker No.&nbsp;22</a></li>
-  <li><a href="#level-one-für-alle-musiker" id="toc-level-one-für-alle-musiker" class="nav-link" data-scroll-target="#level-one-für-alle-musiker"><span class="header-section-number">8.17</span> Level One für alle Musiker</a></li>
-  <li><a href="#two-stage-modelling---level-two" id="toc-two-stage-modelling---level-two" class="nav-link" data-scroll-target="#two-stage-modelling---level-two"><span class="header-section-number">8.18</span> Two-stage modelling - Level Two</a></li>
-  <li><a href="#two-stage-modelling---level-two-fit" id="toc-two-stage-modelling---level-two-fit" class="nav-link" data-scroll-target="#two-stage-modelling---level-two-fit"><span class="header-section-number">8.19</span> Two-stage modelling - Level Two fit</a></li>
-  <li><a href="#multilevel-approach" id="toc-multilevel-approach" class="nav-link" data-scroll-target="#multilevel-approach"><span class="header-section-number">8.20</span> Multilevel-Approach</a></li>
-  <li><a href="#model-building---random-intercepts" id="toc-model-building---random-intercepts" class="nav-link" data-scroll-target="#model-building---random-intercepts"><span class="header-section-number">8.21</span> Model Building - Random Intercepts</a></li>
-  <li><a href="#model-building---random-intercepts-1" id="toc-model-building---random-intercepts-1" class="nav-link" data-scroll-target="#model-building---random-intercepts-1"><span class="header-section-number">8.22</span> Model Building - Random Intercepts</a></li>
-  <li><a href="#intraclass-correlation-cofficient" id="toc-intraclass-correlation-cofficient" class="nav-link" data-scroll-target="#intraclass-correlation-cofficient"><span class="header-section-number">8.23</span> Intraclass correlation cofficient</a></li>
-  <li><a href="#model-building---random-slopes-and-intercepts" id="toc-model-building---random-slopes-and-intercepts" class="nav-link" data-scroll-target="#model-building---random-slopes-and-intercepts"><span class="header-section-number">8.24</span> Model Building - Random Slopes and Intercepts</a></li>
-  <li><a href="#model-building---random-slopes-and-intercepts-1" id="toc-model-building---random-slopes-and-intercepts-1" class="nav-link" data-scroll-target="#model-building---random-slopes-and-intercepts-1"><span class="header-section-number">8.25</span> Model Building - Random Slopes and Intercepts</a></li>
-  <li><a href="#pseudo-r2" id="toc-pseudo-r2" class="nav-link" data-scroll-target="#pseudo-r2"><span class="header-section-number">8.26</span> Pseudo <span class="math inline">\(R^2\)</span></a></li>
-  <li><a href="#eine-kovariate-auf-level-two-hinzufügen" id="toc-eine-kovariate-auf-level-two-hinzufügen" class="nav-link" data-scroll-target="#eine-kovariate-auf-level-two-hinzufügen"><span class="header-section-number">8.27</span> Eine Kovariate auf Level Two hinzufügen</a></li>
-  <li><a href="#eine-kovariate-auf-level-two-hinzufügen-1" id="toc-eine-kovariate-auf-level-two-hinzufügen-1" class="nav-link" data-scroll-target="#eine-kovariate-auf-level-two-hinzufügen-1"><span class="header-section-number">8.28</span> Eine Kovariate auf Level Two hinzufügen</a></li>
-  <li><a href="#finales-modell" id="toc-finales-modell" class="nav-link" data-scroll-target="#finales-modell"><span class="header-section-number">8.29</span> Finales Modell</a></li>
-  <li><a href="#modellvergleiche" id="toc-modellvergleiche" class="nav-link" data-scroll-target="#modellvergleiche"><span class="header-section-number">8.30</span> Modellvergleiche</a></li>
-  <li><a href="#pooling" id="toc-pooling" class="nav-link" data-scroll-target="#pooling"><span class="header-section-number">8.31</span> Pooling</a></li>
+  <li><a href="#musiker-no.-22-1" id="toc-musiker-no.-22-1" class="nav-link" data-scroll-target="#musiker-no.-22-1"><span class="header-section-number">7.19</span> Musiker No.&nbsp;22</a></li>
+  <li><a href="#level-one-für-alle-musiker" id="toc-level-one-für-alle-musiker" class="nav-link" data-scroll-target="#level-one-für-alle-musiker"><span class="header-section-number">7.20</span> Level One für alle Musiker</a></li>
+  <li><a href="#two-stage-modelling---level-two" id="toc-two-stage-modelling---level-two" class="nav-link" data-scroll-target="#two-stage-modelling---level-two"><span class="header-section-number">7.21</span> Two-stage modelling - Level Two</a></li>
+  <li><a href="#two-stage-modelling---level-two-fit" id="toc-two-stage-modelling---level-two-fit" class="nav-link" data-scroll-target="#two-stage-modelling---level-two-fit"><span class="header-section-number">7.22</span> Two-stage modelling - Level Two fit</a></li>
+  <li><a href="#multilevel-approach" id="toc-multilevel-approach" class="nav-link" data-scroll-target="#multilevel-approach"><span class="header-section-number">7.23</span> Multilevel-Approach</a></li>
+  <li><a href="#model-building---random-intercepts" id="toc-model-building---random-intercepts" class="nav-link" data-scroll-target="#model-building---random-intercepts"><span class="header-section-number">7.24</span> Model Building - Random Intercepts</a></li>
+  <li><a href="#model-building---random-intercepts-1" id="toc-model-building---random-intercepts-1" class="nav-link" data-scroll-target="#model-building---random-intercepts-1"><span class="header-section-number">7.25</span> Model Building - Random Intercepts</a></li>
+  <li><a href="#intraclass-correlation-cofficient" id="toc-intraclass-correlation-cofficient" class="nav-link" data-scroll-target="#intraclass-correlation-cofficient"><span class="header-section-number">7.26</span> Intraclass correlation cofficient</a></li>
+  <li><a href="#model-building---random-slopes-and-intercepts" id="toc-model-building---random-slopes-and-intercepts" class="nav-link" data-scroll-target="#model-building---random-slopes-and-intercepts"><span class="header-section-number">7.27</span> Model Building - Random Slopes and Intercepts</a></li>
+  <li><a href="#model-building---random-slopes-and-intercepts-1" id="toc-model-building---random-slopes-and-intercepts-1" class="nav-link" data-scroll-target="#model-building---random-slopes-and-intercepts-1"><span class="header-section-number">7.28</span> Model Building - Random Slopes and Intercepts</a></li>
+  <li><a href="#pseudo-r2" id="toc-pseudo-r2" class="nav-link" data-scroll-target="#pseudo-r2"><span class="header-section-number">7.29</span> Pseudo <span class="math inline">\(R^2\)</span></a></li>
+  <li><a href="#eine-kovariate-auf-level-two-hinzufügen" id="toc-eine-kovariate-auf-level-two-hinzufügen" class="nav-link" data-scroll-target="#eine-kovariate-auf-level-two-hinzufügen"><span class="header-section-number">7.30</span> Eine Kovariate auf Level Two hinzufügen</a></li>
+  <li><a href="#eine-kovariate-auf-level-two-hinzufügen-1" id="toc-eine-kovariate-auf-level-two-hinzufügen-1" class="nav-link" data-scroll-target="#eine-kovariate-auf-level-two-hinzufügen-1"><span class="header-section-number">7.31</span> Eine Kovariate auf Level Two hinzufügen</a></li>
+  <li><a href="#finales-modell" id="toc-finales-modell" class="nav-link" data-scroll-target="#finales-modell"><span class="header-section-number">7.32</span> Finales Modell</a></li>
+  <li><a href="#modellvergleiche" id="toc-modellvergleiche" class="nav-link" data-scroll-target="#modellvergleiche"><span class="header-section-number">7.33</span> Modellvergleiche</a></li>
+  <li><a href="#pooling" id="toc-pooling" class="nav-link" data-scroll-target="#pooling"><span class="header-section-number">7.34</span> Pooling</a></li>
   </ul>
 </nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
-<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mlm_title.html">Das Lineare Modell und Erweiterungen</a></li><li class="breadcrumb-item"><a href="./mlm_lmm.html"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Gemischte Lineare Modelle</span></a></li></ol></nav>
+<header id="title-block-header" class="quarto-title-block default"><nav class="quarto-page-breadcrumbs quarto-title-breadcrumbs d-none d-lg-block" aria-label="Pfad"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./mlm_title.html">Das Lineare Modell und Erweiterungen</a></li><li class="breadcrumb-item"><a href="./mlm_lmm.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Gemischte Lineare Modelle</span></a></li></ol></nav>
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Gemischte Lineare Modelle</span></h1>
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Gemischte Lineare Modelle</span></h1>
 </div>
 
 
@@ -436,9 +450,159 @@ window.Quarto = {
 </header>
 
 
-<p>In allen bisherigen Modellen, war eine zentrale Annahme, dass die Objekte <strong>unabhängig</strong> voneinander sind. Ob bei der einfachen, der multiplen oder der logistischen Regression, die Annahme war in allen Fällen, dass die einzelnen Datenpunkte unabhängig voneinander sind. Allerdings kommt es natürlich in der Realität vor, dass mehrere Messwerte von den gleichen Punkten ermittelt werden, um beispielsweise die Präzision zu erhöhen. Oder es sollen zwei Gruppen vor und nach einem Treatment miteinander verglichen werden. In diesen Fällen ist die Annahme der unabhängig verletzt. In diesem Fall werden sogenannte gemischte lineare Modelle verwendet. Gemischte lineare Modelle werden auch als hierarchische Modelle oder Mehrebenenmodelle bezeichnet. Konzeptionell stellen die gemischten Modelle einer Erweiterung der Modelle die bisher behandelt wurden dar oder anders herum, die multiple lineare Regression ist ein Spezialfall der gemischten linearen Modelle. Vorteil ist auch wieder, dass die bereits gelernten Konzepte angewendet werden können.</p>
-<section id="setup" class="level2" data-number="8.1">
-<h2 data-number="8.1" class="anchored" data-anchor-id="setup"><span class="header-section-number">8.1</span> Setup</h2>
+<p>In allen bisherigen Modellen, war eine zentrale Annahme, dass die Objekte <strong>unabhängig</strong> voneinander sind. D.h. die einzelnen Datenpunkte sind unabhängig voneinander. Allerdings ist bei vielen experimentellen Designs dies nicht mehr der Fall und es werden mehrere Messwerte von den gleichen Objekten ermittelt. Ein Grund kann sein die Präzision zu erhöhen. Oder es sollen zwei Gruppen vor und nach einem Treatment miteinander verglichen werden. In diesen Fällen ist die Annahme der Unabhängig der Datenpunkte voneinander verletzt. Denn weiß ich, in welchem <em>Zustand</em> eine Person vor dem Treatment ist, dann weiß ich meistens auch ungefähr welche maximale Zustandsänderung nach dem Treatment möglich ist. Diese beiden Informationen (vorher und nachher) sind daher nicht unabhängig voneinander.</p>
+<p>Diese Eigenschaft der Daten muss dementsprechend bei der Modellierung rechnung getragen werden und es werden sogenannte <strong>gemischte lineare Modelle</strong> verwendet. Gemischte lineare Modelle werden dabei auch als <strong>hierarchische Modelle</strong> oder <strong>Mehrebenenmodelle</strong> bezeichnet. Konzeptionell stellen die gemischten Modelle einer Erweiterung der bisher behandelten linearen Modellen dar oder anders herum, die multiple lineare Regression ist ein Spezialfall der gemischten linearen Modelle. Vorteil ist aber auch hier wieder, dass die bereits gelernten Konzepte aus dem linearen Modell angewendet werden können.</p>
+<section id="feste-versus-zufallseffekte" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="feste-versus-zufallseffekte"><span class="header-section-number">7.1</span> Feste versus Zufallseffekte</h2>
+<p>Ein wichtiges Konzept in der Arbeit mit gemischten Linearen Modellen ist die Unterscheidung <strong>feste Effekte</strong> (engl. fixed effects) und <strong>Zufallseffekte</strong> (engl. random effects). Aus der einfachen und multiplen linearen Regression kennen wird dabei bereits die feste Effekte, jedoch ohne sie so bezeichnet zu haben. Sei zum Beispiel der Zusammenhang zwischen der Prüfungspunktzahl und der Lernzeit betrachtet.</p>
+<p><span class="math display">\[
+y_{i,\text{Prüfungspunktzahl}} = \beta_0 + \beta_i x_{i,\text{Lernzeit}} + \epsilon_i
+\]</span></p>
+<p>Der Prädiktor wöchentliche Lernzeit erhält genau ein Regressionsgewicht. Nach fitten der Daten könnte zum Beispiel herauskommen, dass „<em>zwei Probanden die sich um eine Lernstunde unterscheiden, im Mittel die Prüfungspunktzahl sich um 2 Punkte unterscheidet</em>“. Dieser eine Wert soll für alle Personen gleichermaßen gelten. Seien nun Studierende aus 20 verschiedenen Seminargruppen befragt. Studierende derselben Gruppe sind sich ähnlicher als Studierende aus verschiedenen Gruppen (gleiche Dozentin, gleiche Uhrzeit, gleiche Gruppendynamik). Die Beobachtungen sind also nicht mehr unabhängig, obwohl die normale Regression genau das voraussetzt. Hier kommt der Zufallseffekt ins Spiel. Statt für jede der 20 Gruppen einen eigenen Koeffizienten zu schätzen, nimmt wird unter dem gemischten Modell angenommen, dass jede Gruppe ihr eigenes Ausgangsniveau hat. D.h. Studierende aus der Gruppe A schneiden im Schnitt um 3 Punkte besser ab als Studierende aus Gruppe B. Beziehungsweise die unterschiedlichen Gruppen zeigen Schwankungen bezüglich des Gesamtmittelwerts über alle Gruppen hinweg. Ein Datenausschnitt könnte beispielsweise wie folgt aussehen (siehe <a href="#fig-mlm-lmm-ex-01" class="quarto-xref">Abbildung&nbsp;<span>7.1</span></a>).</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-mlm-lmm-ex-01" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlm-lmm-ex-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="mlm_lmm_files/figure-html/fig-mlm-lmm-ex-01-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlm-lmm-ex-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;7.1: Beispiel für Gruppenunterschiede
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Im <em>normalen</em> multiplen Regressionsmodell würde ein Modell wie folgt ansetzen:</p>
+<p><span class="math display">\[
+y_i = \beta_0 + \beta_1 x_{1i,\text{Lernzeit}} + \beta_2 x_{2i,\text{Gruppe 2}} + \cdots + \epsilon_i
+\]</span></p>
+<p>Die Koeffizienten für die Gruppenzugehörigkeit wären, dabei <strong>feste Effekte</strong>, was gleichbedeutend ist mit der Interpretation, dass wir nur an Aussagen über diese speziellen Gruppen interessiert sind. Eine andere Interpretation könnte aber auch sein, dass diese Gruppen nur eine Stichprobe aus einer Population darstellen und wir nicht an den speziellen Werten dieser Gruppe interessiert sind. Wenn wird die Studie wierholen würden, dann würde wir zwar wieder 20 Gruppen beobachten, aber die Gruppen wäre dieses Mal andere Gruppen. Die Gruppen sind <em>zufällig</em>. Um diesen Prozess zu modellieren, benötigen wir eine weitere Annahme, und zwar dass diese Abweichungen der Gruppen selbst aus einer Normalverteilung stammen. Das führt nun dazu, dass sich die Schreibweise des Modells etwas verändert.</p>
+<p><span class="math display">\[
+y_{ij} = \beta_0 + \beta_1x_{1ij,Lernzeit} + \eta_j + \epsilon_{ij}
+\]</span></p>
+<p>Wir haben nun neben <span class="math inline">\(i\)</span> einen weiteren Index <span class="math inline">\(j\)</span>, welcher die Gruppenzugehörigkeit anzeigt. Das heißt, <span class="math inline">\(y_{13}\)</span> ist der erster Wert (<span class="math inline">\(i = 1\)</span>) aus der dritten Gruppen (<span class="math inline">\(j=3\)</span>). Der Wert <span class="math inline">\(\eta_j\)</span> ist daher die Abweichung der <span class="math inline">\(j\)</span>-ten Gruppen vom Gesamtmittelwert. Die Annahmen des Modell stellen sich nun wie folgt dar. Die Residuen sind nach wie vor Normalverteilt mit einem Mittelwert von <span class="math inline">\(\mu=0\)</span> und einer Standardabweichung <span class="math inline">\(\sigma_{\epsilon}\)</span>.</p>
+<p><span class="math display">\[
+\epsilon_i \sim \mathcal{N}(0,\sigma_{\epsilon})
+\]</span></p>
+<p>Dazu kommt nun die zweite Annahme:</p>
+<p><span class="math display">\[
+\eta_j \sim \mathcal{N}(0,\sigma_{\text{Gruppe}})
+\]</span></p>
+<p>Die Standardabweichung <span class="math inline">\(\sigma_{\text{Gruppe}}\)</span> bzw. deren Varianz <span class="math inline">\(\sigma_{\text{Gruppe}}^2\)</span> schätzt, wie stark sich Gruppen voneinander unterscheiden. D.h. bezogen auf das Beispiel in <a href="#fig-mlm-lmm-ex-01" class="quarto-xref">Abbildung&nbsp;<span>7.1</span></a> bedeutet dies, dass wenn <span class="math inline">\(\sigma_{\epsilon}\)</span> größer wird, die Schwankungen der Werte um die Geraden größer werden, während eine Vergrößerung von <span class="math inline">\(\sigma_{\text{Gruppe}}\)</span> dazu führt, dass die Geraden weiter auseinander gehen.</p>
+<p>Entscheidend für die Interpretation ist aber immer noch der unterschiedliche Blick auf die Population. Bei einem <strong>festen Effekt</strong> interessieren uns genau die Werte oder Stufen, die im Modell vorkommen (z. B. Lernzeit oder Lehrmethode A vs.&nbsp;B). Wir wollen ihren Effekt konkret beziffern, und eine Wiederholung der Studie würde wieder dieselben Stufen untersuchen. Der geschätzte Koeffizient beschreibt den durchschnittlichen Effekt in der Population. Bei einem <strong>Zufallseffekt</strong> betrachten wir die untersuchten Gruppen dagegen nur als zufällige Stichprobe aus einer viel größeren Population möglicher Gruppen. „<em>Gruppe 7</em>“ interessiert uns an sich nicht. Bei einer Wiederholung würden wir ganz andere Gruppen ziehen, und unsere Aussage betrifft die Gesamtheit aller Seminargruppen („<em>Wie stark unterscheiden sich Gruppen in der Population?</em>“). Als Faustregel gilt: Wurden die die Stufen eines Faktors bewusst ausgewählt und swollen sie inhaltlich verglichen werden, ist der Effekt als fest zu interpretieren. Sind die Stufen dagegen eher „<em>zufällig mitgekommen</em>“ und man möchte über sie hinaus verallgemeinern (Personen, Klassen, Schulen, Kliniken), dann ist der Effekt als zufällig. Der schöne Nebeneffekt dieser Modellierung ist, dass die <em>Zusammengehörigkeit</em> der Gruppen automatisch mit in die Modellierung eingepreist ist. Dass Modell fittet die Werte so, dass die Abhängigkeitsstrukturen berücksichtigt werden.</p>
+<p>Hinsichtlich der Entwicklung der Modelle vom einfachen linearen Modell, zum multiplen Linearen Modell zu gemischten Linearen Modell (LMM) stellt das LMM eine Verallgemeinerung dar, mit der abhängige und unahängige Datenpunkte in einem Modell verarbeitet werden können.</p>
+</section>
+<section id="beispiele-für-gruppen-bzw.-cluster" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="beispiele-für-gruppen-bzw.-cluster"><span class="header-section-number">7.2</span> Beispiele für Gruppen bzw. Cluster</h2>
+<p>Bei der Unterscheidung von Zufallseffekten und festen Effekten wurden die Zufallseffekte über <em>Gruppierungen</em> eingeführt. Das Konzept der Gruppe geht, dabei über das einer <em>normalen</em> Gruppe hinaus, sondern beschreibt immer wenn Werte miteinander in Beziehung stehen. Dabei entstehen gruppierte Daten immer dann, wenn kleinere Einheiten in größeren Einheiten „<em>stecken</em>“. Dies wird auch als hierarchische oder genestete Daten bezeichnet. Im Beispiel eben waren die einzelnen Datenpunkte mit Index <span class="math inline">\(i\)</span> innerhalb der Gruppen <span class="math inline">\(j\)</span> eingebettet. D.h. die Gruppe bildet eine <em>höhere</em> Ebene in den Daten ab. Diese Ebenen werden als <strong>Levels</strong> bezeichnet. Unter dieser Betrachungsweise ist <strong>Level 1</strong> immer die unterste Ebene, also die Ebene, auf der die abhängige Variable gemessen wird. Aus Sicht der tatsächlichen Daten in Form einer Tabelle, bildet daher jede Zeile im Datensatz eine Level-1-Einheit. Die nächsthöhere Organisierungsstufe wird als <strong>Level 2</strong> bezeichnet. Auf Level 2 befinden sich die Gruppen, in denen die Level-1-Einheiten zusammengefasst sind. Dieser Einordnung kann, dabei immer weiter gehen und entsprechend zu <strong>Level 3</strong>, <strong>Level 4</strong>, usw. Variablen führen.</p>
+<p>Um die Level für jede Variable bestimmen, ist daher die Antwort auf die Frage: <em>Auf welcher Ebene variiert sie?</em> wichtig. Der Level bestimmt sich, wenn alle Mitglieder einer <em>Gruppe</em> den selben Wert hat. Wenn zum Beispiel bei Schulkindern die Matheleistung in verschiedenen Klassen untersucht wird, dann ist die Matheleistung für jedes Kind unterschiedlich (Level 1), aber alle Kinder einer Klasse haben die gleiche Lehrerin (Level 2). Die Gruppierungen werden in Englischen auch als <strong>Cluster</strong> bezeichnet. Im folgenden verschiedene Beispiele um die Idee der Levels besser zu verstehen.</p>
+<div id="exm-levels-1" class="theorem example">
+<p><span class="theorem-title"><strong>Beispiel 7.1 (Untersuchung an Schulen)</strong></span> <strong>Fragestellung:</strong> Hängt die Zeit für Hausaufgaben mit der Mathematikleistung zusammen?</p>
+<p>Es werden <span class="math inline">\(N = 1.200\)</span> Schülerinnen und Schüler aus <span class="math inline">\(K = 60\)</span> Klassen an <span class="math inline">\(J = 15\)</span> Schulen getestet.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Einheit</th>
+<th>Beispiele für Variablen auf diesem Level</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Level 1</td>
+<td>Schüler:In</td>
+<td>Mathe-Punktzahl (AV), Hausaufgabenzeit, Geschlecht, Vorwissen</td>
+</tr>
+<tr class="even">
+<td>Level 2</td>
+<td>Klasse</td>
+<td>Klassengröße, Berufserfahrung der Lehrkraft</td>
+</tr>
+<tr class="odd">
+<td>Level 3</td>
+<td>Schule</td>
+<td>Schultyp, Stadt vs.&nbsp;Land, Ausstattung</td>
+</tr>
+</tbody>
+</table>
+<p>Schüler:Innen aus derselben Klasse haben dieselbe Lehrkraft während Klassen derselben Schule teilen Schulleitung, Einzugsgebiet und Ausstattung. Deshalb ähneln sich Werte innerhalb einer Klasse bzw. Schule. In einem gemischten Modell sind daher die Variablen <em>Hausaufgabenzeit</em>, <em>Klassengröße</em> und <em>Schultyp</em> feste Effekte. Der Einfluss dieser Variablen soll konkret bestimmt werden. Klasse und Schule sind dagegen Zufallseffekte. Die 60 Klassen und 15 Schulen sind eine Stichprobe aus allen Klassen und Schulen, über die verallgemeinert werden soll. Im Modell hat die abhängige Variable somit die Bezeichnung <span class="math inline">\(Y_{ijk}\)</span> mit <span class="math inline">\(i =\)</span> Schüler:In, <span class="math inline">\(j=\)</span> Schule und <span class="math inline">\(k=\)</span> Klasse.</p>
+</div>
+<div id="exm-levels-2" class="theorem example">
+<p><span class="theorem-title"><strong>Beispiel 7.2 (RCT mit zwei Armen und Messwiederholung)</strong></span> <strong>Fragestellung:</strong> Senkt ein achtwöchiges Achtsamkeitstraining die Stresswerte stärker als eine Wartelisten-Kontrollgruppe?</p>
+<p><span class="math inline">\(N = 100\)</span> Personen werden zufällig der Interventions- oder der Kontrollgruppe zugeteilt. Gestresstheit wird bei jeder Person viermal gemessen: vor Beginn, nach 4 Wochen, nach 8 Wochen und nach 3 Monaten.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Einheit</th>
+<th>Beispiele für Variablen auf diesem Level</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Level 1</td>
+<td>Messzeitpunkt</td>
+<td>Stresswert (AV), Zeit (Woche 0, 4, 8, 12), Schlafdauer in der Woche vor der Messung</td>
+</tr>
+<tr class="even">
+<td>Level 2</td>
+<td>Person</td>
+<td>Gruppe (Intervention vs.&nbsp;Kontrolle), Alter, Geschlecht</td>
+</tr>
+</tbody>
+</table>
+<p>Bei diesem Beispiel ist, vielleicht überraschend, Level 1 nicht die Personen, sondern Level 1 beschreibt die einzelnen Messungen. Die vier Messungen derselben Person hängen zusammen, denn wer am Anfang gestresst ist, ist es wahrscheinlich auch im weiteren Verlauf der Studie. Die Person wird als Zufallseffekt modelliert. Jede Person bekommt ein eigenes Ausgangsniveau und einen eigenen Verlauf über die Zeit. Zeit, Gruppe und vor allem die Interaktion Zeit<span class="math inline">\(\times\)</span> Gruppe sind feste Effekte. Der Interaktionseffek beantwortet dabei die Hauptfragestellung, ob der Stress in der Interventionsgruppe über die Zeit stärker als in der Kontrollgrupp sinkt. <strong>Achtung!</strong> Die Studienarme sind zwar auch „<em>Gruppen</em>“, aber kein Zufallseffekt. Die beiden Bedingungen wurden bewusst gewählt, die miteinander verglichen werden sollen. Eine Wiederholung der Studie würde wieder genau diese beiden Bedingungen untersuchen. Die Gruppenzugehörigkeit ist deshalb ein <strong>fester Effekt</strong>.</p>
+</div>
+<div id="exm-levels-3" class="theorem example">
+<p><span class="theorem-title"><strong>Beispiel 7.3 (Cluster-randomisierte Studie mit zwei Armen)</strong></span> <strong>Fragestellung:</strong> Verbessert ein neues Beratungskonzept in Hausarztpraxen die Therapietreue von Patient:Innen mit Bluthochdruck?</p>
+<p>Weil eine Ärztin nicht gleichzeitig nach dem alten und dem neuen Konzept beraten kann, werden nicht einzelne Personen, sondern <strong>ganze Praxen</strong> randomisiert. Aus <span class="math inline">\(J = 40\)</span> Praxen, arbeiten randomisiert 20 Praxen mit dem neuen Konzept und 20 Praxen wie bisher. In jeder Praxis nehmen ca. 25 Patient:Innen teil.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Level</th>
+<th>Einheit</th>
+<th>Beispiele für Variablen auf diesem Level</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Level 1</td>
+<td>Patient/in</td>
+<td>Therapietreue (AV), Alter, Dauer der Erkrankung</td>
+</tr>
+<tr class="even">
+<td>Level 2</td>
+<td>Praxis</td>
+<td>Studienarm (neues Konzept vs.&nbsp;üblich), Praxisgröße, Stadt vs.&nbsp;Land</td>
+</tr>
+</tbody>
+</table>
+<p>Der Studienarm ist hier eine <strong>Level-2-Variable</strong>, weil alle Patient:Innen einer Praxis im gleichen Studienarm sind. Die Praxis ist dabei der Zufallseffekt, während Studienarm, Alter und Erkrankungsdauer als feste Effekte modelliert werden.</p>
+</div>
+<p>Insgesamt erlaubt die Modellierung mit Hilfe von gemischten linearen Modell ganz unterschiedliche Untersuchungsdesigns mit dem gleichen Ansatz zu modellieren. So können gleichermaßen clusterrandomisierte Studien wie in Beispiel 1 gleichermaßen wie auch RCT, die bisher vielleicht eher unter repeated measures designs gefallen sind, analysiert werden. Im folgenden werden zwei einfache Beispiele vorgestellt.</p>
+</section>
+<section id="wanderstöcke" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="wanderstöcke"><span class="header-section-number">7.3</span> Wanderstöcke</h2>
+<p>Das folgende Beispiel ist aus <span class="citation" data-cites="newell2014">Newell u.&nbsp;a. (<a href="references.html#ref-newell2014" role="doc-biblioref">2014</a>)</span> entnommen. Es soll untersucht werden, ob bei Bergaufgehen die Verwendung von Wanderstöcken bei einer vorgegebenen Geschwindigkeit zu einer Verminderung der Sauerstoffaufnahme <span class="math inline">\(\dot{V}O_2\)</span> führt. Es wurde insgesamt <span class="math inline">\(N = 14\)</span> Teilnehmer:Innen untersucht. Die Teilnehmer:Inn gingen jeweils 10 Minuten bei <span class="math inline">\(3.7km/h\)</span> bei einer Steigung von <span class="math inline">\(12.7%\)</span>. Es wurde die Sauerstoffaufnahme jeweils bei 8, 9 und 10 Minuten erfasst.</p>
+</section>
+<section id="setup" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="setup"><span class="header-section-number">7.4</span> Setup</h2>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
@@ -470,13 +634,13 @@ window.Quarto = {
 </table>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid" width="672"></p>
+<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid" width="672"></p>
 </div>
 </div>
 </div>
 </section>
-<section id="kovarianz-und-korrelation" class="level2" data-number="8.2">
-<h2 data-number="8.2" class="anchored" data-anchor-id="kovarianz-und-korrelation"><span class="header-section-number">8.2</span> Kovarianz und Korrelation</h2>
+<section id="kovarianz-und-korrelation" class="level2" data-number="7.5">
+<h2 data-number="7.5" class="anchored" data-anchor-id="kovarianz-und-korrelation"><span class="header-section-number">7.5</span> Kovarianz und Korrelation</h2>
 <p><span class="math display">\[\begin{align*}
 \sigma_{XY} &amp;= E[(X-\mu_X)(Y-\mu_Y)] \\
 \text{cov}(x,y) &amp;= \frac{\sum_{i=1}^N (x_i - \bar{x})(y_i - \bar{y})}{N-1}
@@ -489,13 +653,13 @@ r_{xy} &amp;= \frac{\text{cov}(x,y)}{s_x s_y}
 \sigma_{XY} = \sigma_X \cdot \sigma_Y \cdot \rho_{XY}
 \]</span></p>
 </section>
-<section id="residuenannahme---einfache-lineare-regression" class="level2" data-number="8.3">
-<h2 data-number="8.3" class="anchored" data-anchor-id="residuenannahme---einfache-lineare-regression"><span class="header-section-number">8.3</span> Residuenannahme - Einfache Lineare Regression</h2>
+<section id="residuenannahme---einfache-lineare-regression" class="level2" data-number="7.6">
+<h2 data-number="7.6" class="anchored" data-anchor-id="residuenannahme---einfache-lineare-regression"><span class="header-section-number">7.6</span> Residuenannahme - Einfache Lineare Regression</h2>
 <p><span class="math display">\[
 \epsilon_i \sim \mathcal{N}(0,\sigma^2), i \in [1,2,3,4], \textrm{iid}
 \]</span></p>
-<section id="identisch-verteilt" class="level3" data-number="8.3.1">
-<h3 data-number="8.3.1" class="anchored" data-anchor-id="identisch-verteilt"><span class="header-section-number">8.3.1</span> Identisch verteilt</h3>
+<section id="identisch-verteilt" class="level3" data-number="7.6.1">
+<h3 data-number="7.6.1" class="anchored" data-anchor-id="identisch-verteilt"><span class="header-section-number">7.6.1</span> Identisch verteilt</h3>
 <p><span class="math display">\[
 \begin{matrix}
 \epsilon_1 \sim \mathrm{N}(0,\sigma^2) \\
@@ -505,15 +669,15 @@ r_{xy} &amp;= \frac{\text{cov}(x,y)}{s_x s_y}
 \end{matrix}
 \]</span></p>
 </section>
-<section id="unabhängig" class="level3" data-number="8.3.2">
-<h3 data-number="8.3.2" class="anchored" data-anchor-id="unabhängig"><span class="header-section-number">8.3.2</span> Unabhängig</h3>
+<section id="unabhängig" class="level3" data-number="7.6.2">
+<h3 data-number="7.6.2" class="anchored" data-anchor-id="unabhängig"><span class="header-section-number">7.6.2</span> Unabhängig</h3>
 <p><span class="math display">\[
 \text{cov}(\epsilon_i,\epsilon_j) = 0, \quad i,j \in [1,2,3,4], i\neq j
 \]</span></p>
 </section>
 </section>
-<section id="varianz-kovarianzmartrix-der-residuen" class="level2" data-number="8.4">
-<h2 data-number="8.4" class="anchored" data-anchor-id="varianz-kovarianzmartrix-der-residuen"><span class="header-section-number">8.4</span> Varianz-Kovarianzmartrix der Residuen</h2>
+<section id="varianz-kovarianzmartrix-der-residuen" class="level2" data-number="7.7">
+<h2 data-number="7.7" class="anchored" data-anchor-id="varianz-kovarianzmartrix-der-residuen"><span class="header-section-number">7.7</span> Varianz-Kovarianzmartrix der Residuen</h2>
 <p><span class="math display">\[
 \Sigma = \begin{pmatrix}
 \sigma^2 &amp; 0 &amp; 0 &amp; 0 \\
@@ -523,8 +687,8 @@ r_{xy} &amp;= \frac{\text{cov}(x,y)}{s_x s_y}
 \end{pmatrix}
 \]</span></p>
 </section>
-<section id="verteilungsannahme-der-residuen-in-matrizenschreibweise" class="level2" data-number="8.5">
-<h2 data-number="8.5" class="anchored" data-anchor-id="verteilungsannahme-der-residuen-in-matrizenschreibweise"><span class="header-section-number">8.5</span> Verteilungsannahme der Residuen in Matrizenschreibweise</h2>
+<section id="verteilungsannahme-der-residuen-in-matrizenschreibweise" class="level2" data-number="7.8">
+<h2 data-number="7.8" class="anchored" data-anchor-id="verteilungsannahme-der-residuen-in-matrizenschreibweise"><span class="header-section-number">7.8</span> Verteilungsannahme der Residuen in Matrizenschreibweise</h2>
 <p>Mit <span class="math display">\[
 \mathbf{0} = \begin{pmatrix}
 0 &amp; 0 &amp; 0 &amp; 0
@@ -534,10 +698,10 @@ r_{xy} &amp;= \frac{\text{cov}(x,y)}{s_x s_y}
 \boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0},\Sigma)
 \]</span></p>
 </section>
-<section id="andere-schreibweise-der-varianz-kovarianzmatrix" class="level2" data-number="8.6">
-<h2 data-number="8.6" class="anchored" data-anchor-id="andere-schreibweise-der-varianz-kovarianzmatrix"><span class="header-section-number">8.6</span> Andere Schreibweise der Varianz-Kovarianzmatrix</h2>
-<section id="einheitsmatrix" class="level3" data-number="8.6.1">
-<h3 data-number="8.6.1" class="anchored" data-anchor-id="einheitsmatrix"><span class="header-section-number">8.6.1</span> Einheitsmatrix</h3>
+<section id="andere-schreibweise-der-varianz-kovarianzmatrix" class="level2" data-number="7.9">
+<h2 data-number="7.9" class="anchored" data-anchor-id="andere-schreibweise-der-varianz-kovarianzmatrix"><span class="header-section-number">7.9</span> Andere Schreibweise der Varianz-Kovarianzmatrix</h2>
+<section id="einheitsmatrix" class="level3" data-number="7.9.1">
+<h3 data-number="7.9.1" class="anchored" data-anchor-id="einheitsmatrix"><span class="header-section-number">7.9.1</span> Einheitsmatrix</h3>
 <p><span class="math display">\[
 \begin{pmatrix}
 1 &amp; 0 &amp; 0 &amp; 0 \\
@@ -547,8 +711,8 @@ r_{xy} &amp;= \frac{\text{cov}(x,y)}{s_x s_y}
 \end{pmatrix}
 \]</span></p>
 </section>
-<section id="varianz-kovarianzmatrix" class="level3" data-number="8.6.2">
-<h3 data-number="8.6.2" class="anchored" data-anchor-id="varianz-kovarianzmatrix"><span class="header-section-number">8.6.2</span> Varianz-Kovarianzmatrix</h3>
+<section id="varianz-kovarianzmatrix" class="level3" data-number="7.9.2">
+<h3 data-number="7.9.2" class="anchored" data-anchor-id="varianz-kovarianzmatrix"><span class="header-section-number">7.9.2</span> Varianz-Kovarianzmatrix</h3>
 <p><span class="math display">\[
 \Sigma = \sigma^2\begin{pmatrix}
 1 &amp; 0 &amp; 0 &amp; 0 \\
@@ -559,10 +723,10 @@ r_{xy} &amp;= \frac{\text{cov}(x,y)}{s_x s_y}
 \]</span></p>
 </section>
 </section>
-<section id="allgemeiner-fall-der-varianz-kovarianzmatrix" class="level2" data-number="8.7">
-<h2 data-number="8.7" class="anchored" data-anchor-id="allgemeiner-fall-der-varianz-kovarianzmatrix"><span class="header-section-number">8.7</span> Allgemeiner Fall der Varianz-Kovarianzmatrix</h2>
-<section id="multivariate-normalverteilung" class="level3" data-number="8.7.1">
-<h3 data-number="8.7.1" class="anchored" data-anchor-id="multivariate-normalverteilung"><span class="header-section-number">8.7.1</span> Multivariate Normalverteilung</h3>
+<section id="allgemeiner-fall-der-varianz-kovarianzmatrix" class="level2" data-number="7.10">
+<h2 data-number="7.10" class="anchored" data-anchor-id="allgemeiner-fall-der-varianz-kovarianzmatrix"><span class="header-section-number">7.10</span> Allgemeiner Fall der Varianz-Kovarianzmatrix</h2>
+<section id="multivariate-normalverteilung" class="level3" data-number="7.10.1">
+<h3 data-number="7.10.1" class="anchored" data-anchor-id="multivariate-normalverteilung"><span class="header-section-number">7.10.1</span> Multivariate Normalverteilung</h3>
 <p><span class="math display">\[
 \mu = \begin{pmatrix}
 \mu_1 \\ \mu_2 \\ \mu_3 \\ \mu_4
@@ -584,10 +748,10 @@ r_{xy} &amp;= \frac{\text{cov}(x,y)}{s_x s_y}
 \]</span></p>
 </section>
 </section>
-<section id="alternative-schreibweise---einfache-regression" class="level2" data-number="8.8">
-<h2 data-number="8.8" class="anchored" data-anchor-id="alternative-schreibweise---einfache-regression"><span class="header-section-number">8.8</span> Alternative Schreibweise - einfache Regression</h2>
-<section id="indexschreibweise" class="level3" data-number="8.8.1">
-<h3 data-number="8.8.1" class="anchored" data-anchor-id="indexschreibweise"><span class="header-section-number">8.8.1</span> Indexschreibweise</h3>
+<section id="alternative-schreibweise---einfache-regression" class="level2" data-number="7.11">
+<h2 data-number="7.11" class="anchored" data-anchor-id="alternative-schreibweise---einfache-regression"><span class="header-section-number">7.11</span> Alternative Schreibweise - einfache Regression</h2>
+<section id="indexschreibweise" class="level3" data-number="7.11.1">
+<h3 data-number="7.11.1" class="anchored" data-anchor-id="indexschreibweise"><span class="header-section-number">7.11.1</span> Indexschreibweise</h3>
 <p><span class="math display">\[
 \begin{matrix}
 \epsilon_i = y_i - \hat{y}_i &amp; | + \hat{y}_i &amp; \sim \mathcal{N}(0,\sigma^2) \\
@@ -600,19 +764,19 @@ r_{xy} &amp;= \frac{\text{cov}(x,y)}{s_x s_y}
 y_i \sim \mathcal{N}(\beta_0 + \beta_1\cdot x_i,\sigma^2)  
 \]</span></p>
 </section>
-<section id="matrizenschreibweise" class="level3" data-number="8.8.2">
-<h3 data-number="8.8.2" class="anchored" data-anchor-id="matrizenschreibweise"><span class="header-section-number">8.8.2</span> Matrizenschreibweise</h3>
+<section id="matrizenschreibweise" class="level3" data-number="7.11.2">
+<h3 data-number="7.11.2" class="anchored" data-anchor-id="matrizenschreibweise"><span class="header-section-number">7.11.2</span> Matrizenschreibweise</h3>
 <p><span class="math display">\[
 \mathbf{Y} = \mathcal{N}(\mathbf{X}\boldsymbol{\beta},\Sigma)
 \]</span></p>
 </section>
 </section>
-<section id="wofür" class="level2 t" data-number="8.9">
-<h2 class="t anchored" data-number="8.9" data-anchor-id="wofür"><span class="header-section-number">8.9</span> Wofür?</h2>
+<section id="wofür" class="level2 t" data-number="7.12">
+<h2 class="t anchored" data-number="7.12" data-anchor-id="wofür"><span class="header-section-number">7.12</span> Wofür?</h2>
 <p>z.B. Daten von Schülern aus Klassen aus Schulen</p>
 </section>
-<section id="patterned-covarianz-matrices" class="level2" data-number="8.10">
-<h2 data-number="8.10" class="anchored" data-anchor-id="patterned-covarianz-matrices"><span class="header-section-number">8.10</span> Patterned covarianz matrices</h2>
+<section id="patterned-covarianz-matrices" class="level2" data-number="7.13">
+<h2 data-number="7.13" class="anchored" data-anchor-id="patterned-covarianz-matrices"><span class="header-section-number">7.13</span> Patterned covarianz matrices</h2>
 <p><span class="math display">\[
 \Sigma = \begin{pmatrix}
 \Sigma_1 &amp; 0 \\ 0 &amp; \Sigma_2
@@ -707,33 +871,8 @@ y_i \sim \mathcal{N}(\beta_0 + \beta_1\cdot x_i,\sigma^2)
 </div>
 </div>
 </section>
-<section id="explorative-analyse-univariate---individual-vs.-grouped" class="level2" data-number="8.11">
-<h2 data-number="8.11" class="anchored" data-anchor-id="explorative-analyse-univariate---individual-vs.-grouped"><span class="header-section-number">8.11</span> Explorative Analyse Univariate - Individual vs.&nbsp;Grouped</h2>
-<div class="cell quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid" width="672"></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-5-2.png" class="img-fluid" width="672"></p>
-</div>
-</div>
-</div>
-</section>
-<section id="explorative-analyse-bivariate---average-na" class="level2" data-number="8.12">
-<h2 data-number="8.12" class="anchored" data-anchor-id="explorative-analyse-bivariate---average-na"><span class="header-section-number">8.12</span> Explorative Analyse Bivariate - Average <code>na</code></h2>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-6-1.png" class="img-fluid figure-img" width="672"></p>
-</figure>
-</div>
-</div>
-</div>
-</section>
-<section id="explorative-analyse-bivariate---individual-vs.-grouped" class="level2" data-number="8.13">
-<h2 data-number="8.13" class="anchored" data-anchor-id="explorative-analyse-bivariate---individual-vs.-grouped"><span class="header-section-number">8.13</span> Explorative Analyse Bivariate - Individual vs.&nbsp;Grouped</h2>
+<section id="explorative-analyse-univariate---individual-vs.-grouped" class="level2" data-number="7.14">
+<h2 data-number="7.14" class="anchored" data-anchor-id="explorative-analyse-univariate---individual-vs.-grouped"><span class="header-section-number">7.14</span> Explorative Analyse Univariate - Individual vs.&nbsp;Grouped</h2>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
@@ -745,17 +884,42 @@ y_i \sim \mathcal{N}(\beta_0 + \beta_1\cdot x_i,\sigma^2)
 </div>
 </div>
 </section>
-<section id="multilevel-modelling---terminologie" class="level2" data-number="8.14">
-<h2 data-number="8.14" class="anchored" data-anchor-id="multilevel-modelling---terminologie"><span class="header-section-number">8.14</span> Multilevel modelling - Terminologie</h2>
+<section id="explorative-analyse-bivariate---average-na" class="level2" data-number="7.15">
+<h2 data-number="7.15" class="anchored" data-anchor-id="explorative-analyse-bivariate---average-na"><span class="header-section-number">7.15</span> Explorative Analyse Bivariate - Average <code>na</code></h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
+<figure class="figure">
+<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="explorative-analyse-bivariate---individual-vs.-grouped" class="level2" data-number="7.16">
+<h2 data-number="7.16" class="anchored" data-anchor-id="explorative-analyse-bivariate---individual-vs.-grouped"><span class="header-section-number">7.16</span> Explorative Analyse Bivariate - Individual vs.&nbsp;Grouped</h2>
+<div class="cell quarto-layout-panel" data-layout-ncol="2">
+<div class="quarto-layout-row">
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" width="672"></p>
+</div>
+<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
+<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-9-2.png" class="img-fluid" width="672"></p>
+</div>
+</div>
+</div>
+</section>
+<section id="multilevel-modelling---terminologie" class="level2" data-number="7.17">
+<h2 data-number="7.17" class="anchored" data-anchor-id="multilevel-modelling---terminologie"><span class="header-section-number">7.17</span> Multilevel modelling - Terminologie</h2>
 <ul>
 <li><strong>Level one</strong> refers to the <strong>individual-level data</strong>, capturing variation <strong>within groups</strong> (e.g., students within classes).</li>
 <li><strong>Level two</strong> refers to the <strong>group-level data</strong>, capturing variation <strong>between groups</strong> (e.g., differences between classes or schools).</li>
 </ul>
 </section>
-<section id="two-stage-modelling---level-one" class="level2" data-number="8.15">
-<h2 data-number="8.15" class="anchored" data-anchor-id="two-stage-modelling---level-one"><span class="header-section-number">8.15</span> Two-stage modelling - Level One</h2>
-<section id="musiker-no.-22" class="level3" data-number="8.15.1">
-<h3 data-number="8.15.1" class="anchored" data-anchor-id="musiker-no.-22"><span class="header-section-number">8.15.1</span> Musiker No.&nbsp;22</h3>
+<section id="two-stage-modelling---level-one" class="level2" data-number="7.18">
+<h2 data-number="7.18" class="anchored" data-anchor-id="two-stage-modelling---level-one"><span class="header-section-number">7.18</span> Two-stage modelling - Level One</h2>
+<section id="musiker-no.-22" class="level3" data-number="7.18.1">
+<h3 data-number="7.18.1" class="anchored" data-anchor-id="musiker-no.-22"><span class="header-section-number">7.18.1</span> Musiker No.&nbsp;22</h3>
 <p><span class="math display">\[\begin{align*}
 Y_{22j} &amp;= a_{22}+b_{22}\textrm{large}_{22j}+\epsilon_{22j} \quad \epsilon_{22j}\sim N(0,\sigma^2)\\
 \textrm{large}_{j} &amp;= \begin{cases}  
@@ -765,8 +929,8 @@ Y_{22j} &amp;= a_{22}+b_{22}\textrm{large}_{22j}+\epsilon_{22j} \quad \epsilon_{
 \end{align*}\]</span></p>
 </section>
 </section>
-<section id="musiker-no.-22-1" class="level2" data-number="8.16">
-<h2 data-number="8.16" class="anchored" data-anchor-id="musiker-no.-22-1"><span class="header-section-number">8.16</span> Musiker No.&nbsp;22</h2>
+<section id="musiker-no.-22-1" class="level2" data-number="7.19">
+<h2 data-number="7.19" class="anchored" data-anchor-id="musiker-no.-22-1"><span class="header-section-number">7.19</span> Musiker No.&nbsp;22</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>df_22 <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span> <span class="fu">filter</span>(id <span class="sc">==</span> <span class="dv">22</span>)</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>mod_22 <span class="ot">&lt;-</span> <span class="fu">lm</span>(na <span class="sc">~</span> large, df_22)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
@@ -810,35 +974,35 @@ Y_{22j} &amp;= a_{22}+b_{22}\textrm{large}_{22j}+\epsilon_{22j} \quad \epsilon_{
 </div>
 </div>
 </section>
-<section id="level-one-für-alle-musiker" class="level2" data-number="8.17">
-<h2 data-number="8.17" class="anchored" data-anchor-id="level-one-für-alle-musiker"><span class="header-section-number">8.17</span> Level One für alle Musiker</h2>
+<section id="level-one-für-alle-musiker" class="level2" data-number="7.20">
+<h2 data-number="7.20" class="anchored" data-anchor-id="level-one-für-alle-musiker"><span class="header-section-number">7.20</span> Level One für alle Musiker</h2>
 <div class="cell quarto-layout-panel" data-layout-ncol="2">
 <div class="quarto-layout-row">
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-10-1.png" class="img-fluid" width="672"></p>
+<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid" width="672"></p>
 </div>
 <div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-10-2.png" class="img-fluid" width="672"></p>
+<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-12-2.png" class="img-fluid" width="672"></p>
 </div>
 </div>
 </div>
 </section>
-<section id="two-stage-modelling---level-two" class="level2" data-number="8.18">
-<h2 data-number="8.18" class="anchored" data-anchor-id="two-stage-modelling---level-two"><span class="header-section-number">8.18</span> Two-stage modelling - Level Two</h2>
+<section id="two-stage-modelling---level-two" class="level2" data-number="7.21">
+<h2 data-number="7.21" class="anchored" data-anchor-id="two-stage-modelling---level-two"><span class="header-section-number">7.21</span> Two-stage modelling - Level Two</h2>
 <p><span class="math display">\[\begin{align*}
 a_{i} &amp; = \alpha_{0}+\alpha_{1}\textrm{Orch}_{i}+u_{i} \\
 b_{i} &amp; = \beta_{0}+\beta_{1}\textrm{Orch}_{i}+v_{i}
 \end{align*}\]</span></p>
 </section>
-<section id="two-stage-modelling---level-two-fit" class="level2" data-number="8.19">
-<h2 data-number="8.19" class="anchored" data-anchor-id="two-stage-modelling---level-two-fit"><span class="header-section-number">8.19</span> Two-stage modelling - Level Two fit</h2>
+<section id="two-stage-modelling---level-two-fit" class="level2" data-number="7.22">
+<h2 data-number="7.22" class="anchored" data-anchor-id="two-stage-modelling---level-two-fit"><span class="header-section-number">7.22</span> Two-stage modelling - Level Two fit</h2>
 <p><span class="math display">\[\begin{align*}
 \hat{a}_{i} &amp; = 16.3+1.4\textrm{Orch}_{i}+u_{i} \\
 \hat{b}_{i} &amp; = -0.8-1.4\textrm{Orch}_{i}+v_{i}
 \end{align*}\]</span></p>
 </section>
-<section id="multilevel-approach" class="level2" data-number="8.20">
-<h2 data-number="8.20" class="anchored" data-anchor-id="multilevel-approach"><span class="header-section-number">8.20</span> Multilevel-Approach</h2>
+<section id="multilevel-approach" class="level2" data-number="7.23">
+<h2 data-number="7.23" class="anchored" data-anchor-id="multilevel-approach"><span class="header-section-number">7.23</span> Multilevel-Approach</h2>
 <ul>
 <li>Level One: <span class="math display">\[\begin{equation*}
 Y_{ij} = a_{i}+b_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}
@@ -853,8 +1017,8 @@ Y_{ij} &amp; = [\alpha_{0}+\alpha_{1}\textrm{Orch}_{i}+\beta_{0}\textrm{LargeEns
 &amp; \textrm{} + [u_{i}+v_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}]
 \end{align*}\]</span></p>
 </section>
-<section id="model-building---random-intercepts" class="level2" data-number="8.21">
-<h2 data-number="8.21" class="anchored" data-anchor-id="model-building---random-intercepts"><span class="header-section-number">8.21</span> Model Building - Random Intercepts</h2>
+<section id="model-building---random-intercepts" class="level2" data-number="7.24">
+<h2 data-number="7.24" class="anchored" data-anchor-id="model-building---random-intercepts"><span class="header-section-number">7.24</span> Model Building - Random Intercepts</h2>
 <ul>
 <li>Level One: <span class="math display">\[
 Y_{ij} = a_{i}+\epsilon_{ij} \textrm{ where } \epsilon_{ij}\sim N(0,\sigma^2)
@@ -867,14 +1031,14 @@ a_{i} = \alpha_{0}+u_{i} \textrm{ where } u_{i}\sim N(0,\sigma_{u}^{2})
 Y_{ij}=\alpha_{0}+u_{i}+\epsilon_{ij}
 \]</span></p>
 </section>
-<section id="model-building---random-intercepts-1" class="level2" data-number="8.22">
-<h2 data-number="8.22" class="anchored" data-anchor-id="model-building---random-intercepts-1"><span class="header-section-number">8.22</span> Model Building - Random Intercepts</h2>
+<section id="model-building---random-intercepts-1" class="level2" data-number="7.25">
+<h2 data-number="7.25" class="anchored" data-anchor-id="model-building---random-intercepts-1"><span class="header-section-number">7.25</span> Model Building - Random Intercepts</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mod_0 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(na <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span>id), <span class="at">data =</span> df)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="intraclass-correlation-cofficient" class="level2" data-number="8.23">
-<h2 data-number="8.23" class="anchored" data-anchor-id="intraclass-correlation-cofficient"><span class="header-section-number">8.23</span> Intraclass correlation cofficient</h2>
+<section id="intraclass-correlation-cofficient" class="level2" data-number="7.26">
+<h2 data-number="7.26" class="anchored" data-anchor-id="intraclass-correlation-cofficient"><span class="header-section-number">7.26</span> Intraclass correlation cofficient</h2>
 <p><span class="math display">\[\begin{align*}
 \rho &amp;=\frac{\textrm{Between-person variability}}{\textrm{Total variability}} \\
 &amp;= \frac{\hat{\sigma}_{u}^{2}}{\hat{\sigma}_{u}^{2}+\hat{\sigma}^2}
@@ -883,8 +1047,8 @@ Y_{ij}=\alpha_{0}+u_{i}+\epsilon_{ij}
 \hat{\rho} =\frac{5.0}{5.0+22.5} = .182.
 \]</span></p>
 </section>
-<section id="model-building---random-slopes-and-intercepts" class="level2" data-number="8.24">
-<h2 data-number="8.24" class="anchored" data-anchor-id="model-building---random-slopes-and-intercepts"><span class="header-section-number">8.24</span> Model Building - Random Slopes and Intercepts</h2>
+<section id="model-building---random-slopes-and-intercepts" class="level2" data-number="7.27">
+<h2 data-number="7.27" class="anchored" data-anchor-id="model-building---random-slopes-and-intercepts"><span class="header-section-number">7.27</span> Model Building - Random Slopes and Intercepts</h2>
 <ul>
 <li>Level One: <span class="math display">\[\begin{equation*}
 Y_{ij} = a_{i}+b_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}
@@ -910,21 +1074,21 @@ Y_{ij}=[\alpha_{0}+\beta_{0}\textrm{LargeEns}_{ij}]+[u_{i}+v_{i}\textrm{LargeEns
           \end{array} \right] \right).
 \]</span></p>
 </section>
-<section id="model-building---random-slopes-and-intercepts-1" class="level2" data-number="8.25">
-<h2 data-number="8.25" class="anchored" data-anchor-id="model-building---random-slopes-and-intercepts-1"><span class="header-section-number">8.25</span> Model Building - Random Slopes and Intercepts</h2>
+<section id="model-building---random-slopes-and-intercepts-1" class="level2" data-number="7.28">
+<h2 data-number="7.28" class="anchored" data-anchor-id="model-building---random-slopes-and-intercepts-1"><span class="header-section-number">7.28</span> Model Building - Random Slopes and Intercepts</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mod_1 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(na <span class="sc">~</span> large <span class="sc">+</span> (large<span class="sc">|</span>id), <span class="at">data =</span> df)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="pseudo-r2" class="level2" data-number="8.26">
-<h2 data-number="8.26" class="anchored" data-anchor-id="pseudo-r2"><span class="header-section-number">8.26</span> Pseudo <span class="math inline">\(R^2\)</span></h2>
+<section id="pseudo-r2" class="level2" data-number="7.29">
+<h2 data-number="7.29" class="anchored" data-anchor-id="pseudo-r2"><span class="header-section-number">7.29</span> Pseudo <span class="math inline">\(R^2\)</span></h2>
 <p><span class="math display">\[\begin{align*}
 \textrm{Pseudo }R^2_{L1} &amp;= \frac{\hat{\sigma}^{2}(\textrm{Model A})-\hat{\sigma}^{2}(\textrm{Model B})}{\hat{\sigma}^{2}(\textrm{Model A})} \\
 &amp;= \frac{22.5-21.8}{22.5} = 0.031
 \end{align*}\]</span></p>
 </section>
-<section id="eine-kovariate-auf-level-two-hinzufügen" class="level2" data-number="8.27">
-<h2 data-number="8.27" class="anchored" data-anchor-id="eine-kovariate-auf-level-two-hinzufügen"><span class="header-section-number">8.27</span> Eine Kovariate auf Level Two hinzufügen</h2>
+<section id="eine-kovariate-auf-level-two-hinzufügen" class="level2" data-number="7.30">
+<h2 data-number="7.30" class="anchored" data-anchor-id="eine-kovariate-auf-level-two-hinzufügen"><span class="header-section-number">7.30</span> Eine Kovariate auf Level Two hinzufügen</h2>
 <ul>
 <li><p>Level One: <span class="math display">\[\begin{equation*}
 Y_{ij} = a_{i}+b_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}
@@ -947,22 +1111,22 @@ b_{i} &amp; = \beta_{0}+\beta_{1}\textrm{Orch}_{i}+v_{i},
           \end{array} \right] \right).
 \]</span></p>
 </section>
-<section id="eine-kovariate-auf-level-two-hinzufügen-1" class="level2" data-number="8.28">
-<h2 data-number="8.28" class="anchored" data-anchor-id="eine-kovariate-auf-level-two-hinzufügen-1"><span class="header-section-number">8.28</span> Eine Kovariate auf Level Two hinzufügen</h2>
+<section id="eine-kovariate-auf-level-two-hinzufügen-1" class="level2" data-number="7.31">
+<h2 data-number="7.31" class="anchored" data-anchor-id="eine-kovariate-auf-level-two-hinzufügen-1"><span class="header-section-number">7.31</span> Eine Kovariate auf Level Two hinzufügen</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mod_2 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(na <span class="sc">~</span> large <span class="sc">+</span> instrument_f <span class="sc">+</span> large<span class="sc">:</span>instrument_f <span class="sc">+</span> </span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                (<span class="dv">1</span><span class="sc">|</span>id), <span class="at">data =</span> df)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="finales-modell" class="level2" data-number="8.29">
-<h2 data-number="8.29" class="anchored" data-anchor-id="finales-modell"><span class="header-section-number">8.29</span> Finales Modell</h2>
+<section id="finales-modell" class="level2" data-number="7.32">
+<h2 data-number="7.32" class="anchored" data-anchor-id="finales-modell"><span class="header-section-number">7.32</span> Finales Modell</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mod_3 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(na <span class="sc">~</span> large <span class="sc">+</span> instrument_f <span class="sc">+</span> large<span class="sc">:</span>instrument_f <span class="sc">+</span> </span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>                (large<span class="sc">|</span>id), <span class="at">data =</span> df)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="modellvergleiche" class="level2" data-number="8.30">
-<h2 data-number="8.30" class="anchored" data-anchor-id="modellvergleiche"><span class="header-section-number">8.30</span> Modellvergleiche</h2>
+<section id="modellvergleiche" class="level2" data-number="7.33">
+<h2 data-number="7.33" class="anchored" data-anchor-id="modellvergleiche"><span class="header-section-number">7.33</span> Modellvergleiche</h2>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mod_2, mod_3)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -976,13 +1140,13 @@ mod_3    8 3007.2 3040.8 -1495.6    2991.2 0.4302  2     0.8065</code></pre>
 </div>
 </div>
 </section>
-<section id="pooling" class="level2" data-number="8.31">
-<h2 data-number="8.31" class="anchored" data-anchor-id="pooling"><span class="header-section-number">8.31</span> Pooling</h2>
+<section id="pooling" class="level2" data-number="7.34">
+<h2 data-number="7.34" class="anchored" data-anchor-id="pooling"><span class="header-section-number">7.34</span> Pooling</h2>
 <div class="cell">
 <div class="cell-output-display">
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-16-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
 <figcaption>Two-stage versus MLM</figcaption>
 </figure>
 </div>
@@ -990,6 +1154,11 @@ mod_3    8 3007.2 3040.8 -1495.6    2991.2 0.4302  2     0.8065</code></pre>
 </div>
 
 
+<div id="refs" class="references csl-bib-body hanging-indent" role="list" style="display: none">
+<div id="ref-newell2014" class="csl-entry" role="listitem">
+Newell, John, Tom Aitchison, und Stanley Grant. 2014. <em>Statistics for sports and exercise science: a practical approach</em>. Routledge.
+</div>
+</div>
 </section>
 
 </main> <!-- /main -->
@@ -1071,7 +1240,8 @@ mod_3    8 3007.2 3040.8 -1495.6    2991.2 0.4302  2     0.8065</code></pre>
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -1080,8 +1250,69 @@ mod_3    8 3007.2 3040.8 -1495.6    2991.2 0.4302  2     0.8065</code></pre>
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -1095,6 +1326,7 @@ mod_3    8 3007.2 3040.8 -1495.6    2991.2 0.4302  2     0.8065</code></pre>
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -1257,44 +1489,54 @@ mod_3    8 3007.2 3040.8 -1495.6    2991.2 0.4302  2     0.8065</code></pre>
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -1393,10 +1635,13 @@ mod_3    8 3007.2 3040.8 -1495.6    2991.2 0.4302  2     0.8065</code></pre>
     }
   });
   </script>
-<nav class="page-navigation">
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollbarer Code","output":"Scrollbare Ausgabe"};
+  </script>
+<nav class="page-navigation" aria-label="Seite">
   <div class="nav-page nav-page-previous">
-      <a href="./mlm_logistic.html" class="pagination-link" aria-label="Logistische Regression">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Logistische Regression</span></span>
+      <a href="./mlm_basics.html" class="pagination-link" aria-label="Multiple Lineare Regression">
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Multiple Lineare Regression</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">

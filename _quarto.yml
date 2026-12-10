@@ -23,7 +23,7 @@ book:
     - part: mlm_title.qmd
       chapters: 
         - mlm_basics.qmd
-        - mlm_logistic.qmd
+        #- mlm_logistic.qmd
         - mlm_lmm.qmd
     - part: ed_title.qmd
       chapters:
