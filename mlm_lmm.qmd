@@ -11,9 +11,20 @@ source('_common.R')
 library(tidyverse)
 library(broom)
 library(lme4)
+library(lmerTest)
+library(emmeans)
+library(broom.mixed)
 tidy_lm <- function(mod) {
   broom::tidy(mod) |> add_row(term = 'sigma',
                        estimate = sigma(mod))
+}
+tidy_lmer <- function(mod, f_names = NULL) {
+  df <- anova(mod) |> tidy() |> select(term, NumDF, sumsq, meansq, statistic, "p.value")
+  names(df) <- c("Factor", "DF", "SSQ", "MSQ", "F", "p")
+  if (!is.null(f_names)) {
+    df$Factor <- f_names
+  }
+  df
 }
 ```
 
@@ -52,19 +63,21 @@ ggplot(df_1, aes(x,y, color=group_f)) +
   scale_color_discrete("Gruppe")
 ```
 
-Im *normalen* multiplen Regressionsmodell würde ein Modell wie folgt ansetzen:
+Im *normalen* multiplen Regressionsmodell würde ein Modell wie folgt definiert werden:
 
 $$
 y_i = \beta_0 + \beta_1 x_{1i,\text{Lernzeit}} + \beta_2 x_{2i,\text{Gruppe 2}} + \cdots + \epsilon_i
 $$
 
-Die Koeffizienten für die Gruppenzugehörigkeit wären, dabei **feste Effekte**, was gleichbedeutend ist mit der Interpretation, dass wir nur an Aussagen über diese speziellen Gruppen interessiert sind. Eine andere Interpretation könnte aber auch sein, dass diese Gruppen nur eine Stichprobe aus einer Population darstellen und wir nicht an den speziellen Werten dieser Gruppe interessiert sind. Wenn wird die Studie wierholen würden, dann würde wir zwar wieder 20 Gruppen beobachten, aber die Gruppen wäre dieses Mal andere Gruppen. Die Gruppen sind *zufällig*. Um diesen Prozess zu modellieren, benötigen wir eine weitere Annahme, und zwar dass diese Abweichungen der Gruppen selbst aus einer Normalverteilung stammen. Das führt nun dazu, dass sich die Schreibweise des Modells etwas verändert. 
+Die Koeffizienten für die Gruppenzugehörigkeit wären, dabei **feste Effekte**, was gleichbedeutend ist mit der Interpretation, dass wir nur an Aussagen über diese speziellen Gruppen interessiert sind. 
+
+Eine andere Interpretation könnte aber auch sein, dass diese Gruppen nur eine Stichprobe aus einer übergeordneten Population darstellen und wir nicht an den speziellen Abweichungswerten genau dieser Gruppen interessiert sind. Wenn wird die Studie wiederholen würden, dann würden wir zwar wieder 20 Gruppen beobachten, aber die Gruppen würde sich aus anderen Personen zusammensetzen. Unter dieser Betrachtungsweise, sind die Gruppen *zufällig*. Um diesen Prozess modellieren zu können, benötigen wir nun eine weitere Annahme. Da es sich bei den Gruppen um **zufällige** Gruppen handelt, sei nun die weitere Annahme, dass die Gruppenwerte, wie die Residuen $\epsilon_i$, ebenfalls aus einer weiteren Normalverteilung stammen. Das führt nun dazu, dass sich die Schreibweise des Modells etwas verändert. 
 
 $$
 y_{ij} = \beta_0 + \beta_1x_{1ij,Lernzeit} + \eta_j + \epsilon_{ij}
 $$
 
-Wir haben nun neben $i$ einen weiteren Index $j$, welcher die Gruppenzugehörigkeit anzeigt. Das heißt, $y_{13}$ ist der erster Wert ($i = 1$) aus der dritten Gruppen ($j=3$). Der Wert $\eta_j$ ist daher die Abweichung der $j$-ten Gruppen vom Gesamtmittelwert. Die Annahmen des Modell stellen sich nun wie folgt dar. Die Residuen sind nach wie vor Normalverteilt mit einem Mittelwert von $\mu=0$ und einer Standardabweichung $\sigma_{\epsilon}$.
+Wir haben nun neben $i$ einen weiteren Index $j$, welcher die Gruppenzugehörigkeit definiert. In dieser Schreibweise ist dementsprechend der Wert $y_{13}$ der erster Wert ($i = 1$) aus der dritten Gruppen ($j=3$). Der Parameter$\eta_j$ bestimmt dabei die **Abweichung** der $j$-ten Gruppen vom Gesamtmittelwert, in diesem Modell $\beta_0$. Die Annahmen des Modell können nun wie folgt formalisiert werden. Die Residuen sind nach wie vor Normalverteilt mit einem Mittelwert von $\mu=0$ und einer Standardabweichung $\sigma_{\epsilon}$.
 
 $$
 \epsilon_i \sim \mathcal{N}(0,\sigma_{\epsilon})
@@ -76,16 +89,15 @@ $$
 \eta_j \sim \mathcal{N}(0,\sigma_{\text{Gruppe}})
 $$
 
-Die Standardabweichung $\sigma_{\text{Gruppe}}$ bzw. deren Varianz $\sigma_{\text{Gruppe}}^2$ schätzt, wie stark sich Gruppen voneinander unterscheiden. D.h. bezogen auf das Beispiel in @fig-mlm-lmm-ex-01 bedeutet dies, dass wenn $\sigma_{\epsilon}$ größer wird, die Schwankungen der Werte um die Geraden größer werden, während eine Vergrößerung von $\sigma_{\text{Gruppe}}$ dazu führt, dass die Geraden weiter auseinander gehen.
+Die Standardabweichung $\sigma_{\text{Gruppe}}$ bzw. deren Varianz $\sigma_{\text{Gruppe}}^2$ schätzt, wie stark sich die Gruppen voneinander unterscheiden. D.h. bezogen auf das Beispiel in @fig-mlm-lmm-ex-01 bedeutet dies, dass wenn $\sigma_{\epsilon}$ größer wird, die Schwankungen der Werte um die Geraden größer werden, während eine Vergrößerung von $\sigma_{\text{Gruppe}}$ dazu führt, dass die Geraden weiter auseinander gehen.
 
-
-Entscheidend für die Interpretation ist aber immer noch der unterschiedliche Blick auf die Population. Bei einem **festen Effekt** interessieren uns genau die Werte oder Stufen, die im Modell vorkommen (z. B. Lernzeit oder Lehrmethode A vs. B). Wir wollen ihren Effekt konkret beziffern, und eine Wiederholung der Studie würde wieder dieselben Stufen untersuchen. Der geschätzte Koeffizient beschreibt den durchschnittlichen Effekt in der Population. Bei einem **Zufallseffekt** betrachten wir die untersuchten Gruppen dagegen nur als zufällige Stichprobe aus einer viel größeren Population möglicher Gruppen. „*Gruppe 7*“ interessiert uns an sich nicht. Bei einer Wiederholung würden wir ganz andere Gruppen ziehen, und unsere Aussage betrifft die Gesamtheit aller Seminargruppen („*Wie stark unterscheiden sich Gruppen in der Population?*“). Als Faustregel gilt: Wurden die die Stufen eines Faktors bewusst ausgewählt und swollen sie inhaltlich verglichen werden, ist der Effekt als fest zu interpretieren. Sind die Stufen dagegen eher „*zufällig mitgekommen*“ und man möchte über sie hinaus verallgemeinern (Personen, Klassen, Schulen, Kliniken), dann ist der Effekt als zufällig. Der schöne Nebeneffekt dieser Modellierung ist, dass die *Zusammengehörigkeit* der Gruppen automatisch mit in die Modellierung eingepreist ist. Dass Modell fittet die Werte so, dass die Abhängigkeitsstrukturen berücksichtigt werden.
+Entscheidend für die Interpretation ist aber immer noch der unterschiedliche Blick auf die Population. Bei einem **festen Effekt** interessieren uns genau die Werte oder Stufen, die im Modell vorkommen (z. B. Lernzeit oder Lehrmethode A vs. B). Wir wollen ihren Effekt konkret beziffern, und eine Wiederholung der Studie würde wieder dieselben Stufen untersuchen. Der geschätzte Koeffizient $\beta_1$ beschreibt den durchschnittlichen Effekt in der Population. Bei einem **Zufallseffekt** betrachten wir die untersuchten Gruppen dagegen nur als zufällige Stichprobe aus einer viel größeren Population möglicher Gruppen. „*Gruppe 7*“ interessiert uns an sich nicht. Bei einer Wiederholung würden wir andere Gruppen ziehen, und unsere Aussage betrifft die Gesamtheit aller Seminargruppen („*Wie stark unterscheiden sich Gruppen in der Population?*“). Als Faustregel gilt: *Wurden die die Stufen eines Faktors bewusst ausgewählt und sollen sie inhaltlich verglichen werden, ist der Effekt als fest zu interpretieren*. Sind die Stufen dagegen eher „*zufällig zustande gekommen*“ und man möchte über sie hinaus verallgemeinern (Personen, Klassen, Schulen, Kliniken), dann ist der Effekt zufällig. Der schöne Nebeneffekt dieser Modellierung ist, dass die *Zusammengehörigkeit* der Gruppen automatisch mit in die Modellierung eingepreist ist. Dass Modell fittet die Werte so, dass die Abhängigkeitsstrukturen berücksichtigt werden.
 
 Hinsichtlich der Entwicklung der Modelle vom einfachen linearen Modell, zum multiplen Linearen Modell zu gemischten Linearen Modell (LMM) stellt das LMM eine Verallgemeinerung dar, mit der abhängige und unahängige Datenpunkte in einem Modell verarbeitet werden können.
 
 ## Beispiele für Gruppen bzw. Cluster
 
-Bei der Unterscheidung von Zufallseffekten und festen Effekten wurden die Zufallseffekte über *Gruppierungen* eingeführt. Das Konzept der Gruppe geht, dabei über das einer *normalen* Gruppe hinaus, sondern beschreibt immer wenn Werte miteinander in Beziehung stehen. Dabei entstehen gruppierte Daten immer dann, wenn kleinere Einheiten in größeren Einheiten „*stecken*“. Dies wird auch als hierarchische oder genestete Daten bezeichnet. Im Beispiel eben waren die einzelnen Datenpunkte mit Index $i$ innerhalb der Gruppen $j$ eingebettet. D.h. die Gruppe bildet eine *höhere* Ebene in den Daten ab. Diese Ebenen werden als **Levels** bezeichnet. Unter dieser Betrachungsweise ist **Level 1** immer die unterste Ebene, also die Ebene, auf der die abhängige Variable gemessen wird. Aus Sicht der tatsächlichen Daten in Form einer Tabelle, bildet daher jede Zeile im Datensatz eine Level-1-Einheit. Die nächsthöhere Organisierungsstufe wird als **Level 2** bezeichnet. Auf Level 2 befinden sich die Gruppen, in denen die Level-1-Einheiten zusammengefasst sind. Dieser Einordnung kann, dabei immer weiter gehen und entsprechend zu **Level 3**, **Level 4**, usw. Variablen führen.
+Bei der Unterscheidung von Zufallseffekten und festen Effekten wurden die Zufallseffekte über *Gruppierungen* eingeführt. Das Konzept der Gruppe geht dabei über das einer *normalen* Gruppe hinaus. Eine Gruppe beschreibt immer eine Menge von Werten die miteinander in Beziehung stehen. Dabei entstehen gruppierte Daten immer dann, wenn kleinere Einheiten in größeren Einheiten „*stecken*“. Dies wird auch als hierarchische oder genestete Daten bezeichnet. Im Beispiel eben waren die einzelnen Datenpunkte mit Index $i$ innerhalb der Gruppen $j$ eingebettet. D.h. die Gruppe bildet eine *höhere* Ebene in den Daten ab. Diese Ebenen werden als **Levels** bezeichnet. Unter dieser Betrachtungsweise wird **Level 1** immer als die unterste Datenebene definiert. Level 1 ist die Ebene, auf der die abhängige Variable gemessen wird. Aus Sicht der tatsächlichen Daten in Form einer Tabelle, bildet daher jede Zeile im Datensatz eine Level-1-Einheit. Die nächsthöhere Organisierungsstufe wird entsprechend als **Level 2** bezeichnet. Auf Level 2 befinden sich die Gruppen in denen die Level-1-Einheiten zusammengefasst sind. Dieser Einordnung kann, dabei immer weiter gehen und entsprechend zu **Level 3**, **Level 4**, usw. Variablen führen.
 
 Um die Level für jede Variable bestimmen, ist daher die Antwort auf die Frage: *Auf welcher Ebene variiert sie?* wichtig. Der Level bestimmt sich, wenn alle Mitglieder einer *Gruppe* den selben Wert hat. Wenn zum Beispiel bei Schulkindern die Matheleistung in verschiedenen Klassen untersucht wird, dann ist die Matheleistung für jedes Kind unterschiedlich (Level 1), aber alle Kinder einer Klasse haben die gleiche Lehrerin (Level 2). Die Gruppierungen werden in Englischen auch als **Cluster** bezeichnet. Im folgenden verschiedene Beispiele um die Idee der Levels besser zu verstehen.
 
@@ -111,7 +123,7 @@ Schüler:Innen aus derselben Klasse haben dieselbe Lehrkraft während Klassen de
 
 ## RCT mit zwei Armen und Messwiederholung
 
-**Fragestellung:** Senkt ein achtwöchiges Achtsamkeitstraining die Stresswerte stärker als eine Wartelisten-Kontrollgruppe?
+**Fragestellung:** Senkt ein achtwöchiges Achtsamkeitstraining die Stresswerte in der Treatmentgruppe stärker im Vergleich zu einer Wartelisten-Kontrollgruppe?
 
 $N = 100$ Personen werden zufällig der Interventions- oder der Kontrollgruppe zugeteilt. Gestresstheit wird bei jeder Person viermal gemessen: vor Beginn, nach 4 Wochen, nach 8 Wochen und nach 3 Monaten.
 
@@ -120,7 +132,7 @@ $N = 100$ Personen werden zufällig der Interventions- oder der Kontrollgruppe z
 | Level 1 | Messzeitpunkt | Stresswert (AV), Zeit (Woche 0, 4, 8, 12), Schlafdauer in der Woche vor der Messung |
 | Level 2 | Person | Gruppe (Intervention vs. Kontrolle), Alter, Geschlecht |
 
-Bei diesem Beispiel ist, vielleicht überraschend, Level 1 nicht die Personen, sondern Level 1 beschreibt die einzelnen Messungen. Die vier Messungen derselben Person hängen zusammen, denn wer am Anfang gestresst ist, ist es wahrscheinlich auch im weiteren Verlauf der Studie. Die Person wird als Zufallseffekt modelliert. Jede Person bekommt ein eigenes Ausgangsniveau und einen eigenen Verlauf über die Zeit. Zeit, Gruppe und vor allem die Interaktion Zeit$\times$  Gruppe sind feste Effekte. Der Interaktionseffek beantwortet dabei die Hauptfragestellung, ob der Stress in der Interventionsgruppe über die Zeit stärker als in der Kontrollgrupp sinkt. **Achtung!** Die Studienarme sind zwar auch „*Gruppen*“, aber kein Zufallseffekt. Die beiden Bedingungen wurden bewusst gewählt, die miteinander verglichen werden sollen. Eine Wiederholung der Studie würde wieder genau diese beiden Bedingungen untersuchen. Die Gruppenzugehörigkeit ist deshalb ein **fester Effekt**. 
+Bei diesem Beispiel ist, vielleicht überraschend, Level 1 nicht die Personen, sondern Level 1 beschreibt die einzelnen Messungen. Die vier Messungen derselben Person hängen zusammen, denn wer am Anfang gestresst ist, ist es wahrscheinlich auch im weiteren Verlauf der Studie. Die Person wird als Zufallseffekt modelliert. Jede Person bekommt ein eigenes Ausgangsniveau und einen eigenen Verlauf über die Zeit. Zeit, Gruppe und vor allem die Interaktion Zeit$\times$  Gruppe sind feste Effekte. Der Interaktionseffekt beantwortet dabei die Hauptfragestellung, ob der Stress in der Interventionsgruppe über die Zeit stärker als in der Kontrollgrupp sinkt. **Achtung!** Die Studienarme sind zwar auch „*Gruppen*“, aber kein Zufallseffekt. Die beiden Bedingungen wurden bewusst gewählt, die miteinander verglichen werden sollen. Eine Wiederholung der Studie würde wieder genau diese beiden Bedingungen untersuchen. Die Gruppenzugehörigkeit ist deshalb ein **fester Effekt**. 
 
 :::
 ::: {#exm-levels-3}
@@ -140,473 +152,184 @@ Der Studienarm ist hier eine **Level-2-Variable**, weil alle Patient:Innen einer
 
 :::
 
-Insgesamt erlaubt die Modellierung mit Hilfe von gemischten linearen Modell ganz unterschiedliche Untersuchungsdesigns mit dem gleichen Ansatz zu modellieren. So können gleichermaßen clusterrandomisierte Studien wie in Beispiel 1 gleichermaßen wie auch RCT, die bisher vielleicht eher unter repeated measures designs gefallen sind, analysiert werden. Im folgenden werden zwei einfache Beispiele vorgestellt.
+Wichtig ist dabei noch, dass die unterschiedlichen Levels je nach Fragestellung Zufallseffekte oder feste Effekt darstellen können. Im Beispiel 1 mit den Schulen sind Level 2 und Level 3 Zufallseffekte, während in den Beispielen 2 und 3 die Level 2 Variable Gruppe bzw. Studienarm jeweils einen festen Effekt darstellt. Insgesamt erlaubt die Modellierung mit Hilfe von gemischten linearen Modell ganz unterschiedliche Untersuchungsdesigns mit dem gleichen Ansatz als Verallgeminerung der mulitiplen linearen Regression zu modellieren. So können gleichermaßen clusterrandomisierte Studien wie in Beispiel 1 gleichermaßen wie auch RCT, die bisher vielleicht eher unter repeated measures designs gefallen sind, analysiert werden. Im folgenden werden verschiedene Beispiele vorgestellt.
 
-## Wanderstöcke
+## Beispiel Wanderstöcke
 
-Das folgende Beispiel ist aus @newell2014 entnommen. Es soll untersucht werden, ob bei Bergaufgehen die Verwendung von Wanderstöcken bei einer vorgegebenen Geschwindigkeit zu einer Verminderung der Sauerstoffaufnahme $\dot{V}O_2$ führt. Es wurde insgesamt $N = 14$ Teilnehmer:Innen untersucht. Die Teilnehmer:Inn gingen jeweils 10 Minuten bei $3.7km/h$ bei einer Steigung von $12.7%$. Es wurde die Sauerstoffaufnahme jeweils bei 8, 9 und 10 Minuten erfasst.
+Das folgende Beispiel ist aus @newell2014 entnommen. Es soll anhand von einer Pilotstichprobe mit $N = 14$ Teilnehmer:Innen untersucht werden, ob beim Bergaufgehen mit einer vorgegebenen Geschwindigkeit die Verwendung von Wanderstöcken bei zu einer Verminderung der Sauerstoffaufnahme $\dot{V}O_2$ führt. Die Geschwindigkeit wurde auf $3.7km/h$ bei einer Steigung von $12.7%$ auf einem Laufband festgelegt. Alle Teilnehmer:Innen gingen für 10 Minuten und die Sauerstoffaufnahme wurde jeweils bei 8, 9 und 10 Minuten erfasst.
+
+Alle Teilnehmer:Innen haben die Belastung zweimal absolviert, einmal mit und einmal ohne Wanderstöcke. Die Hälfte der Personen begann dabei mit Stöcken, die andere Hälfte ohne Stöcke. Pro Person liegen somit $2 \times 3 = 6$ Messwerte vor und insgesamt besteht der Datensatz aus $14 \times 6 = 84$ Beobachtungen. Die Daten lassen sich den folgenden Levels zuordnen:
+
+| Level | Einheit | Variablen auf diesem Level |
+|---|---|--------|
+| Level 1 | Messung | Sauerstoffaufnahme $\dot{V}O_2$ (AV), Wanderstöcke (ja vs. nein), Messzeitpunkt (Minute 8, 9, 10), Durchgang (1 vs. 2) |
+| Level 2 | Person | Startbedingung (mit vs. ohne Stöcke), Personenmerkmale wie z. B. Alter oder Körpergewicht (nicht im Datensatz enthalten) |
+
+Wie bei der Messwiederholung in @exm-levels-2 sind die einzelnen Messungen die Level-1-Einheiten und die Personen die Level-2-Einheiten. Die sechs Messwerte einer Person sind nicht unabhängig voneinander, denn eine Person mit einer vergleichsweise hohen Sauerstoffaufnahme ohne Stöcke wird wahrscheinlich auch mit Stöcken eine vergleichsweise hohe Sauerstoffaufnahme zeigen. Ein wichtiger Unterschied zu den Studienarmen in @exm-levels-2 und @exm-levels-3 ist, dass die Verwendung der Wanderstöcke hier eine **Level-1-Variable** ist. Die Bedingung variiert *innerhalb* der Personen, da jede Person unter beiden Bedingungen gemessen wurde. Jede Person dient daher als ihre eigene Kontrolle und der Effekt der Stöcke kann anhand der Unterschiede innerhalb der Personen bestimmt werden. Die Verwendung der Wanderstöcke wird als **fester Effekt** modelliert, da genau diese beiden Bedingungen miteinander verglichen werden sollen. Die Personen sind dagegen eine Stichprobe aus einer größeren Population und werden daher als **Zufallseffekt** modelliert.
 
 ```{r}
-poles <- read_csv("data/walking_poles.CSV")
+poles <- read_csv("data/walking_poles.CSV") |> 
+  mutate(id = paste0('P', str_pad(Subject, width=2, pad="0")), .before=1) |> 
+  mutate(
+    time_c = paste0('Min_', str_pad(Time, width=2, pad="0"))
+  )
 ```
 
+```{r}
+#| label: fig-mlm-lmm-poles-01
+#| fig-cap: "Einzelwerte der maximalen Sauerstoffaufnahme $\\dot{V}O_2$ über die beiden Konditionen und für jede einzelne Person"
 
-## Setup 
+ggplot(poles, aes(time_c, VO2, group=id)) + geom_line() + geom_point() +
+  facet_grid(~Poles) +
+  scale_x_discrete("Zeitpunkte [Minuten]") +
+  scale_y_continuous(expression(dot(V)~O[2]~(ml%.%kg^{-1}%.%min^{-1})))
+```
+
+In @fig-mlm-lmm-poles-01 sind die einzelnen Werte für die 14 Teilnehmer:Innen für die drei Messwerte zu sehen. Insgesamt ergibt sich kein klares Bild, da in den Linien kein eindeutiger Trend abzulesen ist. Um die Unterschied zwischen den beiden Konditionen besser zu abschätzen zu können sind in @fig-mlm-lmm-poles-02 für jeden Messzeitpunkt die beiden Konditionen gegeneinander abgetragen. Es ist zu erkennen, dass für alle Messzeitpunkte die Sauerstoffaufnahme mit Gehstöcken niedriger ist als ohne Gehstöcke.
 
 ```{r}
-#| layout-ncol: 2
+#| fig-cap: "VO2 mit Stock gegen ohne Stock. Gestrichelte Line ist die Winkelhalbierende"
+#| label: fig-mlm-lmm-poles-02
 
-df <- tibble(
-  x = 1:4,
-  y = c(1.1,1.6,3.3,4.1)
-)
-kable(df)
-ggplot(df, aes(x,y)) +
+poles_w <- poles |> pivot_wider(id_cols = c(id, time_c), names_from = Poles, values_from = VO2)
+ggplot(poles_w, aes(No, Yes)) + geom_point() + coord_equal() + geom_abline(slope=1, linetype='dashed') +
+  scale_x_continuous(expression(dot(V)~O[2]~"ohne Stock"~(ml%.%kg^{-1}%.%min^{-1}))) +
+  scale_y_continuous(expression(dot(V)~O[2]~"mit Stock"~(ml%.%kg^{-1}%.%min^{-1}))) +
+  facet_grid(~time_c)
+```
+
+In @tbl-mlm-lmm-poles-01 sind die Ergebnisse der statistischen Analyse mittels eines gemischten linearen Modells abgetragen.
+
+
+```{r}
+#| tbl-cap: "Ergebnisse der LMM-Analyse der Wanderstockdaten"
+#| label: tbl-mlm-lmm-poles-01
+
+mod_poles <- lmer(VO2 ~ time_c*Poles + (1|Subject), poles)
+aov_tbl <- tidy_lmer(mod_poles, c("Time","Pole","Time*Pole")) 
+knitr::kable(aov_tbl, digits=3)
+```
+
+Es ist zu erkennen, dass der Interaktionseffekt zwischen dem Faktor Wanderstöcken und den Zeitpunkten nicht statistisch signifikant sind. D.h. der Effekt des einen Faktors wird nicht durch den anderen Faktor modifiziert. Die beiden Haupteffekte sind dagegen beide statistisch signifikant. Um zu Unterscheiden zwischen welchen Zeitpunkten statistisch signifikante Unterschiede vorliegen, wird nun daher eine Post-hoc analyse durchgeführt.
+
+```{r}
+#| tbl-cap: "Paarvergleiche über verschiedene Messzeitpunkte"
+#| label: tbl-mlm-lmm-poles-02
+
+ph_tbl <- contrast(emmeans(mod_poles, ~time_c), method = "pairwise", adjust='Tukey') |> tidy() |> select(contrast, estimate, "std.error", statistic, "adj.p.value")
+names(ph_tbl) <- c("Kontrast", "Schätzer", "s_e", "z", "p")
+ph_tbl |> knitr::kable(digits=3)
+```
+
+In @tbl-mlm-lmm-poles-02 sind die Paarvergleiche zwischen den drei Messzeitpunkten, gemittelt über die beiden Konditionen, dargestellt. Die $p$-Werte sind dabei nach Tukey für multiples Testen adjustiert. Lediglich der Unterschied zwischen Minute 8 und Minute 9 ist statistisch signifikant ($p = 0.021$). Die Sauerstoffaufnahme ist in Minute 9 im Mittel um etwa $0.83\,ml\cdot kg^{-1}\cdot min^{-1}$ höher als in Minute 8. Zwischen Minute 9 und Minute 10 nimmt die Sauerstoffaufnahme wieder um etwa $0.64\,ml\cdot kg^{-1}\cdot min^{-1}$ ab, dieser Unterschied ist jedoch nicht statistisch signifikant ($p = 0.090$). Zwischen Minute 8 und Minute 10 ist der Unterschied mit etwa $0.18\,ml\cdot kg^{-1}\cdot min^{-1}$ am kleinsten und ebenfalls nicht statistisch signifikant ($p = 0.815$). Insgesamt zeigt sich somit kein kontinuierlicher Anstieg oder Abfall der Sauerstoffaufnahme über die Zeit.
+
+
+
+```{r}
+#| tbl-cap: "Paarvergleiche der beiden Konditionen"
+#| label: tbl-mlm-lmm-poles-03
+
+ph_tbl2 <- contrast(emmeans(mod_poles, ~Poles), method="pairwise", adjust='Tukey') |> tidy() |> select(contrast, estimate, "std.error", statistic, "p.value")
+names(ph_tbl2) <- c("Kontrast", "Schätzer", "s_e", "z", "p")
+ph_tbl2 |> knitr::kable(digits=3)
+```
+
+In @tbl-mlm-lmm-poles-03 ist der Vergleich zwischen den beiden Konditionen, gemittelt über die drei Messzeitpunkte, dargestellt. Ohne Wanderstöcke beträgt die Sauerstoffaufnahme im Mittel $28.84\,ml\cdot kg^{-1}\cdot min^{-1}$ und mit Wanderstöcken $27.06\,ml\cdot kg^{-1}\cdot min^{-1}$. Die Sauerstoffaufnahme ist mit Wanderstöcken somit um etwa $1.78\,ml\cdot kg^{-1}\cdot min^{-1}$ niedriger (95%-KI: $[1.29, 2.27]$), was einer Verminderung um etwa 6% entspricht. Der Unterschied ist statistisch signifikant ($p < 0.001$). Da der Faktor Wanderstöcke nur zwei Stufen hat, gibt es hier nur einen einzigen Paarvergleich. Der Vergleich entspricht dem Test des Haupteffekts in @tbl-mlm-lmm-poles-01. Da der Interaktionseffekt nicht statistisch signifikant ist, liefern die Daten keinen Hinweis darauf, dass sich der Effekt der Wanderstöcke zwischen den drei Messzeitpunkten unterscheidet. Insgesamt zeigen die Ergebnisse somit, dass die Verwendung von Wanderstöcken in den letzten drei Minute zu einer Verminderung der maximalen Sauerstoffaufnahme geführt hat.
+
+```{r}
+#| fig-cap: "Residuen $\\hat{\\epsilon}_{ij}$ gegen die vorhergesagten Werte $\\hat{y}_{ij}$"
+#| label: fig-mlm-lmm-poles-03
+
+poles_diag <- tibble(y_hat = predict(mod_poles), e_i = resid(mod_poles))
+ggplot(poles_diag, aes(y_hat, e_i)) +
+  geom_hline(yintercept = 0, color = 'red', linetype = 'dashed') +
   geom_point() +
-  geom_smooth(method='lm', se=F, col='red')
+  labs(x = expression(hat(y)[ij]), y = expression(hat(epsilon)[ij]))
 ```
 
-## Kovarianz und Korrelation
-
-\begin{align*}
-\sigma_{XY} &= E[(X-\mu_X)(Y-\mu_Y)] \\
-\text{cov}(x,y) &= \frac{\sum_{i=1}^N (x_i - \bar{x})(y_i - \bar{y})}{N-1}
-\end{align*}
-
-\begin{align*}
-\rho_{XY} &= \frac{\sigma_{XY}}{\sigma_X \sigma_Y} \\
-r_{xy} &= \frac{\text{cov}(x,y)}{s_x s_y} 
-\end{align*}
-
-$$
-\sigma_{XY} = \sigma_X \cdot \sigma_Y \cdot \rho_{XY}
-$$
-
-## Residuenannahme - Einfache Lineare Regression
-
-$$
-\epsilon_i \sim \mathcal{N}(0,\sigma^2), i \in [1,2,3,4], \textrm{iid}
-$$
-
-### Identisch verteilt
-$$
-\begin{matrix}
-\epsilon_1 \sim \mathrm{N}(0,\sigma^2) \\
-\epsilon_2 \sim \mathrm{N}(0,\sigma^2) \\
-\epsilon_3 \sim \mathrm{N}(0,\sigma^2) \\
-\epsilon_4 \sim \mathrm{N}(0,\sigma^2) \\
-\end{matrix}
-$$
-
-### Unabhängig
-$$
-\text{cov}(\epsilon_i,\epsilon_j) = 0, \quad i,j \in [1,2,3,4], i\neq j
-$$
-
-## Varianz-Kovarianzmartrix der Residuen
-
-
-$$
-\Sigma = \begin{pmatrix}
-\sigma^2 & 0 & 0 & 0 \\
-0 & \sigma^2 & 0 & 0 \\
-0 & 0 & \sigma^2 & 0 \\
-0 & 0 & 0 & \sigma^2
-\end{pmatrix}
-$$
-
-## Verteilungsannahme der Residuen in Matrizenschreibweise
-
-Mit 
-$$
-\mathbf{0} = \begin{pmatrix}
-0 & 0 & 0 & 0 
-\end{pmatrix}^\top 
-$$
-
-$$
-\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0},\Sigma)
-$$
-
-## Andere Schreibweise der Varianz-Kovarianzmatrix
-
-### Einheitsmatrix
-
-$$
-\begin{pmatrix}
-1 & 0 & 0 & 0 \\
-0 & 1 & 0 & 0 \\
-0 & 0 & 1 & 0 \\
-0 & 0 & 0 & 1 \\
-\end{pmatrix}
-$$
-
-### Varianz-Kovarianzmatrix
-
-$$
-\Sigma = \sigma^2\begin{pmatrix}
-1 & 0 & 0 & 0 \\
-0 & 1 & 0 & 0 \\
-0 & 0 & 1 & 0 \\
-0 & 0 & 0 & 1 \\
-\end{pmatrix}
-$$
-
-## Allgemeiner Fall der Varianz-Kovarianzmatrix
-
-### Multivariate Normalverteilung
-
-$$
-\mu = \begin{pmatrix}
-\mu_1 \\ \mu_2 \\ \mu_3 \\ \mu_4
-\end{pmatrix} \quad
-$$
-
-$$
-\Sigma = \begin{pmatrix} 
-\sigma_1^2 & \sigma_{12} & \sigma_{13} & \sigma_{14} \\
-\sigma_{21} & \sigma_2^2 & \sigma_{23} & \sigma_{24} \\
-\sigma_{31} & \sigma_{32} & \sigma_3^2 & \sigma_{34} \\
-\sigma_{41} & \sigma_{42} & \sigma_{43} & \sigma_4^2 \\
-\end{pmatrix} =
-\begin{pmatrix} 
-\sigma_1^2 & \rho_{12}\sigma_1\sigma_2 & \rho_{13}\sigma_1\sigma_{3} & \rho_{14}\sigma_1\sigma_{4} \\
-\rho_{21}\sigma_2\sigma_{1} & \sigma_2^2 & \rho_{23}\sigma_2\sigma_{3} & \rho_{24}\sigma_2\sigma_{4} \\
-\rho_{31}\sigma_3\sigma_{1} & \rho_{32}\sigma_3\sigma_{2} & \sigma_3^2 & \rho_{34}\sigma_3\sigma_{4} \\
-\rho_{41}\sigma_4\sigma_{1} & \rho_{42}\sigma_4\sigma_{2} & \rho_{43}\sigma_4\sigma_{3} & \sigma_4^2 \\
-\end{pmatrix}
-$$
-
-## Alternative Schreibweise - einfache Regression
-
-### Indexschreibweise
-
-$$
-\begin{matrix}
-\epsilon_i = y_i - \hat{y}_i & | + \hat{y}_i & \sim \mathcal{N}(0,\sigma^2) \\
-\Leftrightarrow \epsilon + \hat{y}_i = y_i &  & \sim \mathcal{N}(0,\sigma^2) +\hat{y} \\
-& & = \mathcal{N}(\hat{y},\sigma^2) \\
-& & = \mathcal{N}(\beta_0 + \beta_1\cdot x_i,\sigma^2) \\
-\end{matrix}
-$$
-
-$$
-y_i \sim \mathcal{N}(\beta_0 + \beta_1\cdot x_i,\sigma^2)  
-$$
-
-### Matrizenschreibweise
-
-$$
-\mathbf{Y} = \mathcal{N}(\mathbf{X}\boldsymbol{\beta},\Sigma)
-$$
-
-## Wofür? {.t}
-
-z.B. Daten von Schülern aus Klassen aus Schulen
-
-## Patterned covarianz matrices
-
-$$
-\Sigma = \begin{pmatrix}
-\Sigma_1 & 0 \\ 0 & \Sigma_2
-\end{pmatrix}
-$$
-
-$$
-\Sigma_i = \begin{pmatrix}
-\sigma_1^2 & \rho_{12}\sigma_1\sigma_2 \\
-\rho_{21}\sigma_1\sigma_2 & \sigma_2^2  \\
-\end{pmatrix}
-$$
-
-- `id` = unique musician identification number
-- `na` = negative affect score from PANAS
-- `perf_type` = type of performance (Solo, Large Ensemble, or Small Ensemble)
-- `instrument` = Voice, Orchestral, or Piano
-
+Wie bei der multiplen linearen Regression müssen auch beim gemischten linearen Modell die Modellannahmen überprüft werden. In @fig-mlm-lmm-poles-03 sind die Residuen gegen die vorhergesagten Werte abgetragen. Die Residuen streuen unsystematisch um die Nulllinie und es ist weder ein Trend noch eine Trichterform zu erkennen. Die Annahme der Varianzhomogenität erscheint daher plausibel. Im oberen Wertebereich liegen allerdings nur wenige Beobachtungen vor, so dass die Streuung dort nur eingeschränkt beurteilt werden kann.
 
 ```{r}
-df <- readr::read_csv('data/roback_musicians.csv')
-set.seed(1)
-df |> sample_n(10) |> kable()
+#| fig-cap: "QQ-Plot der Residuen $\\hat{\\epsilon}_{ij}$"
+#| label: fig-mlm-lmm-poles-04
+
+ggplot(poles_diag, aes(sample = e_i)) +
+  geom_qq() +
+  geom_qq_line() +
+  labs(x = 'Theoretisch', y = 'Beobachtet')
 ```
 
-## Explorative Analyse Univariate - Individual vs. Grouped
+Der QQ-Plot der Residuen in @fig-mlm-lmm-poles-04 zeigt, dass die Residuen überwiegend nahe an der Referenzgeraden liegen. Lediglich am unteren Ende weichen einige Werte nach unten ab, d.h. einzelne Messwerte sind niedriger als unter der Normalverteilung zu erwarten wäre. Insgesamt sind die Abweichungen moderat und die Annahme $\epsilon_{ij} \sim \mathcal{N}(0,\sigma_{\epsilon})$ erscheint ebenfalls vertretbar.
 
 ```{r}
-#| layout-ncol: 2
-#| fig-height: 4
+#| fig-cap: "QQ-Plot der Zufallseffekte $\\hat{\\eta}_j$ der Personen"
+#| label: fig-mlm-lmm-poles-05
 
-ggplot(df, aes(na)) + geom_histogram(col='black',fill='white',bins=12)
-df |> group_by(id) |> summarize(na = mean(na)) |> 
-  ggplot(aes(na)) + geom_histogram(col='black',fill='white',bins=12)
-
+poles_ranef <- tibble(eta_j = ranef(mod_poles)$Subject[["(Intercept)"]])
+ggplot(poles_ranef, aes(sample = eta_j)) +
+  geom_qq() +
+  geom_qq_line() +
+  labs(x = 'Theoretisch', y = 'Beobachtet')
 ```
 
-
-## Explorative Analyse Bivariate - Average `na`
-
-```{r}
-df |> group_by(id) |> 
-  summarize(
-    na_bar = mean(na),
-    na_sd = sd(na),
-    n = n(),
-    na_se = na_sd/sqrt(n)) |> 
-  mutate(id_r = rank(na_bar)) |> 
-  ggplot(aes(na_bar, id_r)) +
-  geom_label(aes(x = na_bar+2*na_se, label = id), alpha=.5) +
-  geom_pointrange(aes(xmin=na_bar-2*na_se, xmax=na_bar+2*na_se)) +
-  scale_x_continuous('Average na (CI)', breaks=seq(10,26,2)) +
-  scale_y_continuous('Musician', breaks=NULL)
-```
+Im gemischten linearen Modell kommt die Normalverteilungsannahme für die Zufallseffekte $\eta_j$ hinzu. In @fig-mlm-lmm-poles-05 ist zu erkennen, dass die Werte für 13 der 14 Personen näherungsweise auf der Referenzgeraden liegen. Eine Person (P05) weicht dagegen deutlich ab. Ihre Sauerstoffaufnahme liegt etwa $6.1\,ml\cdot kg^{-1}\cdot min^{-1}$ über dem Gesamtmittelwert. Um den Einfluss dieser Person abzuschätzen, kann das Modell zum Vergleich ohne P05 gefittet werden. Die geschätzte Standardabweichung zwischen den Personen verringert sich dadurch deutlich von $2.28$ auf $1.41$. Der Effekt der Wanderstöcke verändert sich dagegen mit $1.85$ anstatt $1.78\,ml\cdot kg^{-1}\cdot min^{-1}$ kaum und bleibt statistisch signifikant ($p < 0.001$). Dies liegt daran, dass der Effekt der Wanderstöcke *innerhalb* der Personen bestimmt wird und das Ausgangsniveau einer einzelnen Person daher nur eine geringe Rolle spielt. Die Schlussfolgerung zu den Wanderstöcken hängt somit nicht von dieser Person ab. Da es keinen inhaltlichen Grund für einen Ausschluss gibt, verbleibt P05 in der Analyse.
 
 
-## Explorative Analyse Bivariate - Individual vs. Grouped
+## Beispiel - Sport in der Schwangerschaft
 
 ```{r}
-#| layout-ncol: 2
-#| fig-height: 4
-
-ggplot(df, aes(factor(instrument_f), na)) + geom_boxplot()
-df |> group_by(instrument_f, id) |> summarize(na = mean(na)) |> 
-  ggplot(aes(factor(instrument_f), na)) + geom_boxplot()
-```
-
-## Multilevel modelling - Terminologie
-
-
-- **Level one** refers to the **individual-level data**, capturing variation **within groups** (e.g., students within classes).
-- **Level two** refers to the **group-level data**, capturing variation **between groups** (e.g., differences between classes or schools).
-
-
-## Two-stage modelling - Level One
-
-### Musiker No. 22
-
-\begin{align*}
-Y_{22j} &= a_{22}+b_{22}\textrm{large}_{22j}+\epsilon_{22j} \quad \epsilon_{22j}\sim N(0,\sigma^2)\\ 
-\textrm{large}_{j} &= \begin{cases}  
-1  & \textrm{if perf-type = Large Ensemble} \\
-0  & \textrm{if perf-type = Solo or Small Ensemble}
-\end{cases}
-\end{align*}
-
-## Musiker No. 22
-
-```{r}
-#| echo: true
-
-df_22 <- df |> filter(id == 22)
-mod_22 <- lm(na ~ large, df_22)
+pregnancy <- read_csv("data/exercise_in_pregnancy.csv") |> 
+  mutate(id = paste0('P', str_pad(Subject, 2, pad='0')))
 ```
 
 ```{r}
-tidy_lm(mod_22) |> kable(digits=2) 
+ggplot(pregnancy, aes(Time, coping_asset)) + 
+  geom_boxplot(fill='light gray') + 
+  geom_line(aes(group=id), color='red') +
+  geom_point() +
+  facet_grid(~treatment)
 ```
 
 
-## Level One für alle Musiker
 
 ```{r}
-#| fig-height: 4
-#| layout-ncol: 2
+#| tbl-cap: "Ergebnisse der LMM-Analyse der Befindnissdaten"
+#| label: tbl-mlm-lmm-pregnancy-01
 
-l_1 <- df |> 
-  nest(data = -c(id, instrument_f)) |> 
-  mutate(fit = map(data, ~lm(na ~ large, .x)),
-         fits = map(fit, tidy)) |> 
-  unnest(fits) |>  
-  select(c(id, instrument_f), term, estimate, instrument_f) |>  
-  pivot_wider(id_cols=c(id, instrument_f), names_from=term, values_from=estimate) |> 
-  rename(intercept=3, slope=large)
-
-ggplot(l_1, aes(slope)) +
-  geom_histogram(bins=7,fill='white', color='black') 
-ggplot(l_1, aes(intercept)) +
-  geom_histogram(bins=7, fill='white', color='black')
+mod_pregnancy <- lmer(coping_asset ~ Time*treatment + (1|id), pregnancy)
+aov_tbl <- tidy_lmer(mod_pregnancy, c("Time","Gruppe","Time*Gruppe"))
+knitr::kable(aov_tbl, digits=3)
 ```
 
-
-## Two-stage modelling - Level Two 
-
-\begin{align*}
-a_{i} & = \alpha_{0}+\alpha_{1}\textrm{Orch}_{i}+u_{i} \\
-b_{i} & = \beta_{0}+\beta_{1}\textrm{Orch}_{i}+v_{i}
-\end{align*}
-
-## Two-stage modelling - Level Two fit
-
-\begin{align*}
-\hat{a}_{i} & = 16.3+1.4\textrm{Orch}_{i}+u_{i} \\
-\hat{b}_{i} & = -0.8-1.4\textrm{Orch}_{i}+v_{i}
-\end{align*}
-
-## Multilevel-Approach
-
-- Level One:
-\begin{equation*}
-Y_{ij} = a_{i}+b_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}
-\end{equation*}
-- Level Two:
-\begin{align*}
-a_{i} & = \alpha_{0}+\alpha_{1}\textrm{Orch}_{i}+u_{i} \\
-b_{i} & = \beta_{0}+\beta_{1}\textrm{Orch}_{i}+v_{i},
-\end{align*}
-
-\begin{align*}
-Y_{ij} & = [\alpha_{0}+\alpha_{1}\textrm{Orch}_{i}+\beta_{0}\textrm{LargeEns}_{ij}+\beta_{1}\textrm{Orch}_{i}\textrm{LargeEns}_{ij}] \\
- & \textrm{} + [u_{i}+v_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}]
-\end{align*}
-
-## Model Building - Random Intercepts
-
-- Level One:
-$$
-Y_{ij} = a_{i}+\epsilon_{ij} \textrm{ where } \epsilon_{ij}\sim N(0,\sigma^2)
-$$
-- Level Two:
-$$
-a_{i} = \alpha_{0}+u_{i} \textrm{ where } u_{i}\sim N(0,\sigma_{u}^{2})
-$$
-
-$$
-Y_{ij}=\alpha_{0}+u_{i}+\epsilon_{ij}
-$$
-
-## Model Building - Random Intercepts
-
 ```{r}
-#| echo: true
+#| fig-cap: "Residuen $\\hat{\\epsilon}_{ij}$ gegen die vorhergesagten Werte $\\hat{y}_{ij}$ für das Schwangerschaftsbeispiel"
+#| label: fig-mlm-lmm-pregnancy-02
 
-mod_0 <- lmer(na ~ 1 + (1|id), data = df)
+pregnancy_diag <- tibble(y_hat = predict(mod_pregnancy), e_i = resid(mod_pregnancy))
+ggplot(pregnancy_diag, aes(y_hat, e_i)) +
+  geom_hline(yintercept = 0, color = 'red', linetype = 'dashed') +
+  geom_point() +
+  labs(x = expression(hat(y)[ij]), y = expression(hat(epsilon)[ij]))
 ```
 
-
-## Intraclass correlation cofficient
-
-\begin{align*}
-\rho &=\frac{\textrm{Between-person variability}}{\textrm{Total variability}} \\
- &= \frac{\hat{\sigma}_{u}^{2}}{\hat{\sigma}_{u}^{2}+\hat{\sigma}^2} 
-\end{align*}
-
-$$
-\hat{\rho} =\frac{5.0}{5.0+22.5} = .182.
-$$
-
-## Model Building - Random Slopes and Intercepts
-
-- Level One:
-\begin{equation*}
-Y_{ij} = a_{i}+b_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}
-\end{equation*}
-- Level Two:
-\begin{align*}
-a_{i} & = \alpha_{0}+u_{i} \\
-b_{i} & = \beta_{0}+v_{i}
-\end{align*}
-
-\begin{equation*}
-Y_{ij}=[\alpha_{0}+\beta_{0}\textrm{LargeEns}_{ij}]+[u_{i}+v_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}]
-\end{equation*}
-
-$$
-\epsilon_{ij}\sim N(0,\sigma^2)\quad\left[ \begin{array}{c}
-            u_{i} \\ v_{i}
-          \end{array}  \right] \sim N \left( \left[
-          \begin{array}{c}
-            0 \\ 0
-          \end{array} \right], \left[
-          \begin{array}{cc}
-            \sigma_{u}^{2} & \\
-            \rho\sigma_{u}\sigma_{v} & \sigma_{v}^{2}
-          \end{array} \right] \right). 
-$$
-
-## Model Building - Random Slopes and Intercepts
-
 ```{r}
-#| echo: true
+#| fig-cap: "QQ-Plot der Residuen $\\hat{\\epsilon}_{ij}$ für das Schwangerschaftsbeispiel"
+#| label: fig-mlm-lmm-pregnancy-03
 
-mod_1 <- lmer(na ~ large + (large|id), data = df)
+ggplot(pregnancy_diag, aes(sample = e_i)) +
+  geom_qq() +
+  geom_qq_line() +
+  labs(x = 'Theoretisch', y = 'Beobachtet')
 ```
 
-## Pseudo $R^2$
-
-\begin{align*}
-\textrm{Pseudo }R^2_{L1} &= \frac{\hat{\sigma}^{2}(\textrm{Model A})-\hat{\sigma}^{2}(\textrm{Model B})}{\hat{\sigma}^{2}(\textrm{Model A})} \\
-&= \frac{22.5-21.8}{22.5} = 0.031
-\end{align*}
-
-## Eine Kovariate auf Level Two hinzufügen
-
-- Level One:
-\begin{equation*}
-Y_{ij} = a_{i}+b_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}
-\end{equation*}
-
-- Level Two:
-\begin{align*}
-a_{i} & = \alpha_{0}+\alpha_{1}\textrm{Orch}_{i}+u_{i} \\
-b_{i} & = \beta_{0}+\beta_{1}\textrm{Orch}_{i}+v_{i},
-\end{align*}
-$\epsilon_{ij}\sim N(0,\sigma^2)$ and
-
-$$
- \left[ \begin{array}{c}
-            u_{i} \\ v_{i}
-          \end{array}  \right] \sim N \left( \left[
-          \begin{array}{c}
-            0 \\ 0
-          \end{array} \right], \left[
-          \begin{array}{cc}
-            \sigma_{u}^{2} & \\
-            \rho\sigma_{u}\sigma_{v} & \sigma_{v}^{2}
-          \end{array} \right] \right). 
-$$
-
-
-## Eine Kovariate auf Level Two hinzufügen
-
 ```{r}
-#| echo: true
+#| fig-cap: "QQ-Plot der Zufallseffekte $\\hat{\\eta}_j$ der Teilnehmerinnen"
+#| label: fig-mlm-lmm-pregnancy-04
 
-mod_2 <- lmer(na ~ large + instrument_f + large:instrument_f + 
-                (1|id), data = df)
-```
-
-## Finales Modell
-
-```{r}
-#| echo: true
-
-mod_3 <- lmer(na ~ large + instrument_f + large:instrument_f + 
-                (large|id), data = df)
-```
-
-## Modellvergleiche
-
-```{r}
-#| echo: true
-
-anova(mod_2, mod_3)
-```
-
-## Pooling
-
-```{r}
-#| fig-cap: "Two-stage versus MLM"
-
-y_bar <- sum(fixef(mod_3)[c(1,3)])
-l_1 <- l_1 |> 
-  mutate(intercept_mlm = ranef(mod_3)$id[,1] + y_bar,
-         n = df |> group_by(id) |> summarize(n = n()) |> pull(n))
-l_1 |> select(id, intercept, intercept_mlm) |> 
-  pivot_longer(-id, names_to = 'Modell') |> 
-  ggplot(aes(value, id)) +
-  geom_vline(xintercept = y_bar, linetype = 'dashed') +
-  geom_line(aes(group=id), linetype='dotted') +
-  geom_point(aes(color = Modell)) +
-  scale_x_continuous("Intercept")
+pregnancy_ranef <- tibble(eta_j = ranef(mod_pregnancy)$id[["(Intercept)"]])
+ggplot(pregnancy_ranef, aes(sample = eta_j)) +
+  geom_qq() +
+  geom_qq_line() +
+  labs(x = 'Theoretisch', y = 'Beobachtet')
 ```
 

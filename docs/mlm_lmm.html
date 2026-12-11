@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 /* CSS for citations */
 div.csl-bib-body { }
 div.csl-entry {
@@ -375,56 +340,8 @@ window.Quarto = {
   <ul>
   <li><a href="#feste-versus-zufallseffekte" id="toc-feste-versus-zufallseffekte" class="nav-link active" data-scroll-target="#feste-versus-zufallseffekte"><span class="header-section-number">7.1</span> Feste versus Zufallseffekte</a></li>
   <li><a href="#beispiele-für-gruppen-bzw.-cluster" id="toc-beispiele-für-gruppen-bzw.-cluster" class="nav-link" data-scroll-target="#beispiele-für-gruppen-bzw.-cluster"><span class="header-section-number">7.2</span> Beispiele für Gruppen bzw. Cluster</a></li>
-  <li><a href="#wanderstöcke" id="toc-wanderstöcke" class="nav-link" data-scroll-target="#wanderstöcke"><span class="header-section-number">7.3</span> Wanderstöcke</a></li>
-  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup"><span class="header-section-number">7.4</span> Setup</a></li>
-  <li><a href="#kovarianz-und-korrelation" id="toc-kovarianz-und-korrelation" class="nav-link" data-scroll-target="#kovarianz-und-korrelation"><span class="header-section-number">7.5</span> Kovarianz und Korrelation</a></li>
-  <li><a href="#residuenannahme---einfache-lineare-regression" id="toc-residuenannahme---einfache-lineare-regression" class="nav-link" data-scroll-target="#residuenannahme---einfache-lineare-regression"><span class="header-section-number">7.6</span> Residuenannahme - Einfache Lineare Regression</a>
-  <ul class="collapse">
-  <li><a href="#identisch-verteilt" id="toc-identisch-verteilt" class="nav-link" data-scroll-target="#identisch-verteilt"><span class="header-section-number">7.6.1</span> Identisch verteilt</a></li>
-  <li><a href="#unabhängig" id="toc-unabhängig" class="nav-link" data-scroll-target="#unabhängig"><span class="header-section-number">7.6.2</span> Unabhängig</a></li>
-  </ul></li>
-  <li><a href="#varianz-kovarianzmartrix-der-residuen" id="toc-varianz-kovarianzmartrix-der-residuen" class="nav-link" data-scroll-target="#varianz-kovarianzmartrix-der-residuen"><span class="header-section-number">7.7</span> Varianz-Kovarianzmartrix der Residuen</a></li>
-  <li><a href="#verteilungsannahme-der-residuen-in-matrizenschreibweise" id="toc-verteilungsannahme-der-residuen-in-matrizenschreibweise" class="nav-link" data-scroll-target="#verteilungsannahme-der-residuen-in-matrizenschreibweise"><span class="header-section-number">7.8</span> Verteilungsannahme der Residuen in Matrizenschreibweise</a></li>
-  <li><a href="#andere-schreibweise-der-varianz-kovarianzmatrix" id="toc-andere-schreibweise-der-varianz-kovarianzmatrix" class="nav-link" data-scroll-target="#andere-schreibweise-der-varianz-kovarianzmatrix"><span class="header-section-number">7.9</span> Andere Schreibweise der Varianz-Kovarianzmatrix</a>
-  <ul class="collapse">
-  <li><a href="#einheitsmatrix" id="toc-einheitsmatrix" class="nav-link" data-scroll-target="#einheitsmatrix"><span class="header-section-number">7.9.1</span> Einheitsmatrix</a></li>
-  <li><a href="#varianz-kovarianzmatrix" id="toc-varianz-kovarianzmatrix" class="nav-link" data-scroll-target="#varianz-kovarianzmatrix"><span class="header-section-number">7.9.2</span> Varianz-Kovarianzmatrix</a></li>
-  </ul></li>
-  <li><a href="#allgemeiner-fall-der-varianz-kovarianzmatrix" id="toc-allgemeiner-fall-der-varianz-kovarianzmatrix" class="nav-link" data-scroll-target="#allgemeiner-fall-der-varianz-kovarianzmatrix"><span class="header-section-number">7.10</span> Allgemeiner Fall der Varianz-Kovarianzmatrix</a>
-  <ul class="collapse">
-  <li><a href="#multivariate-normalverteilung" id="toc-multivariate-normalverteilung" class="nav-link" data-scroll-target="#multivariate-normalverteilung"><span class="header-section-number">7.10.1</span> Multivariate Normalverteilung</a></li>
-  </ul></li>
-  <li><a href="#alternative-schreibweise---einfache-regression" id="toc-alternative-schreibweise---einfache-regression" class="nav-link" data-scroll-target="#alternative-schreibweise---einfache-regression"><span class="header-section-number">7.11</span> Alternative Schreibweise - einfache Regression</a>
-  <ul class="collapse">
-  <li><a href="#indexschreibweise" id="toc-indexschreibweise" class="nav-link" data-scroll-target="#indexschreibweise"><span class="header-section-number">7.11.1</span> Indexschreibweise</a></li>
-  <li><a href="#matrizenschreibweise" id="toc-matrizenschreibweise" class="nav-link" data-scroll-target="#matrizenschreibweise"><span class="header-section-number">7.11.2</span> Matrizenschreibweise</a></li>
-  </ul></li>
-  <li><a href="#wofür" id="toc-wofür" class="nav-link" data-scroll-target="#wofür"><span class="header-section-number">7.12</span> Wofür?</a></li>
-  <li><a href="#patterned-covarianz-matrices" id="toc-patterned-covarianz-matrices" class="nav-link" data-scroll-target="#patterned-covarianz-matrices"><span class="header-section-number">7.13</span> Patterned covarianz matrices</a></li>
-  <li><a href="#explorative-analyse-univariate---individual-vs.-grouped" id="toc-explorative-analyse-univariate---individual-vs.-grouped" class="nav-link" data-scroll-target="#explorative-analyse-univariate---individual-vs.-grouped"><span class="header-section-number">7.14</span> Explorative Analyse Univariate - Individual vs.&nbsp;Grouped</a></li>
-  <li><a href="#explorative-analyse-bivariate---average-na" id="toc-explorative-analyse-bivariate---average-na" class="nav-link" data-scroll-target="#explorative-analyse-bivariate---average-na"><span class="header-section-number">7.15</span> Explorative Analyse Bivariate - Average <code>na</code></a></li>
-  <li><a href="#explorative-analyse-bivariate---individual-vs.-grouped" id="toc-explorative-analyse-bivariate---individual-vs.-grouped" class="nav-link" data-scroll-target="#explorative-analyse-bivariate---individual-vs.-grouped"><span class="header-section-number">7.16</span> Explorative Analyse Bivariate - Individual vs.&nbsp;Grouped</a></li>
-  <li><a href="#multilevel-modelling---terminologie" id="toc-multilevel-modelling---terminologie" class="nav-link" data-scroll-target="#multilevel-modelling---terminologie"><span class="header-section-number">7.17</span> Multilevel modelling - Terminologie</a></li>
-  <li><a href="#two-stage-modelling---level-one" id="toc-two-stage-modelling---level-one" class="nav-link" data-scroll-target="#two-stage-modelling---level-one"><span class="header-section-number">7.18</span> Two-stage modelling - Level One</a>
-  <ul class="collapse">
-  <li><a href="#musiker-no.-22" id="toc-musiker-no.-22" class="nav-link" data-scroll-target="#musiker-no.-22"><span class="header-section-number">7.18.1</span> Musiker No.&nbsp;22</a></li>
-  </ul></li>
-  <li><a href="#musiker-no.-22-1" id="toc-musiker-no.-22-1" class="nav-link" data-scroll-target="#musiker-no.-22-1"><span class="header-section-number">7.19</span> Musiker No.&nbsp;22</a></li>
-  <li><a href="#level-one-für-alle-musiker" id="toc-level-one-für-alle-musiker" class="nav-link" data-scroll-target="#level-one-für-alle-musiker"><span class="header-section-number">7.20</span> Level One für alle Musiker</a></li>
-  <li><a href="#two-stage-modelling---level-two" id="toc-two-stage-modelling---level-two" class="nav-link" data-scroll-target="#two-stage-modelling---level-two"><span class="header-section-number">7.21</span> Two-stage modelling - Level Two</a></li>
-  <li><a href="#two-stage-modelling---level-two-fit" id="toc-two-stage-modelling---level-two-fit" class="nav-link" data-scroll-target="#two-stage-modelling---level-two-fit"><span class="header-section-number">7.22</span> Two-stage modelling - Level Two fit</a></li>
-  <li><a href="#multilevel-approach" id="toc-multilevel-approach" class="nav-link" data-scroll-target="#multilevel-approach"><span class="header-section-number">7.23</span> Multilevel-Approach</a></li>
-  <li><a href="#model-building---random-intercepts" id="toc-model-building---random-intercepts" class="nav-link" data-scroll-target="#model-building---random-intercepts"><span class="header-section-number">7.24</span> Model Building - Random Intercepts</a></li>
-  <li><a href="#model-building---random-intercepts-1" id="toc-model-building---random-intercepts-1" class="nav-link" data-scroll-target="#model-building---random-intercepts-1"><span class="header-section-number">7.25</span> Model Building - Random Intercepts</a></li>
-  <li><a href="#intraclass-correlation-cofficient" id="toc-intraclass-correlation-cofficient" class="nav-link" data-scroll-target="#intraclass-correlation-cofficient"><span class="header-section-number">7.26</span> Intraclass correlation cofficient</a></li>
-  <li><a href="#model-building---random-slopes-and-intercepts" id="toc-model-building---random-slopes-and-intercepts" class="nav-link" data-scroll-target="#model-building---random-slopes-and-intercepts"><span class="header-section-number">7.27</span> Model Building - Random Slopes and Intercepts</a></li>
-  <li><a href="#model-building---random-slopes-and-intercepts-1" id="toc-model-building---random-slopes-and-intercepts-1" class="nav-link" data-scroll-target="#model-building---random-slopes-and-intercepts-1"><span class="header-section-number">7.28</span> Model Building - Random Slopes and Intercepts</a></li>
-  <li><a href="#pseudo-r2" id="toc-pseudo-r2" class="nav-link" data-scroll-target="#pseudo-r2"><span class="header-section-number">7.29</span> Pseudo <span class="math inline">\(R^2\)</span></a></li>
-  <li><a href="#eine-kovariate-auf-level-two-hinzufügen" id="toc-eine-kovariate-auf-level-two-hinzufügen" class="nav-link" data-scroll-target="#eine-kovariate-auf-level-two-hinzufügen"><span class="header-section-number">7.30</span> Eine Kovariate auf Level Two hinzufügen</a></li>
-  <li><a href="#eine-kovariate-auf-level-two-hinzufügen-1" id="toc-eine-kovariate-auf-level-two-hinzufügen-1" class="nav-link" data-scroll-target="#eine-kovariate-auf-level-two-hinzufügen-1"><span class="header-section-number">7.31</span> Eine Kovariate auf Level Two hinzufügen</a></li>
-  <li><a href="#finales-modell" id="toc-finales-modell" class="nav-link" data-scroll-target="#finales-modell"><span class="header-section-number">7.32</span> Finales Modell</a></li>
-  <li><a href="#modellvergleiche" id="toc-modellvergleiche" class="nav-link" data-scroll-target="#modellvergleiche"><span class="header-section-number">7.33</span> Modellvergleiche</a></li>
-  <li><a href="#pooling" id="toc-pooling" class="nav-link" data-scroll-target="#pooling"><span class="header-section-number">7.34</span> Pooling</a></li>
+  <li><a href="#beispiel-wanderstöcke" id="toc-beispiel-wanderstöcke" class="nav-link" data-scroll-target="#beispiel-wanderstöcke"><span class="header-section-number">7.3</span> Beispiel Wanderstöcke</a></li>
+  <li><a href="#beispiel---sport-in-der-schwangerschaft" id="toc-beispiel---sport-in-der-schwangerschaft" class="nav-link" data-scroll-target="#beispiel---sport-in-der-schwangerschaft"><span class="header-section-number">7.4</span> Beispiel - Sport in der Schwangerschaft</a></li>
   </ul>
 </nav>
     </div>
@@ -473,15 +390,16 @@ Abbildung&nbsp;7.1: Beispiel für Gruppenunterschiede
 </div>
 </div>
 </div>
-<p>Im <em>normalen</em> multiplen Regressionsmodell würde ein Modell wie folgt ansetzen:</p>
+<p>Im <em>normalen</em> multiplen Regressionsmodell würde ein Modell wie folgt definiert werden:</p>
 <p><span class="math display">\[
 y_i = \beta_0 + \beta_1 x_{1i,\text{Lernzeit}} + \beta_2 x_{2i,\text{Gruppe 2}} + \cdots + \epsilon_i
 \]</span></p>
-<p>Die Koeffizienten für die Gruppenzugehörigkeit wären, dabei <strong>feste Effekte</strong>, was gleichbedeutend ist mit der Interpretation, dass wir nur an Aussagen über diese speziellen Gruppen interessiert sind. Eine andere Interpretation könnte aber auch sein, dass diese Gruppen nur eine Stichprobe aus einer Population darstellen und wir nicht an den speziellen Werten dieser Gruppe interessiert sind. Wenn wird die Studie wierholen würden, dann würde wir zwar wieder 20 Gruppen beobachten, aber die Gruppen wäre dieses Mal andere Gruppen. Die Gruppen sind <em>zufällig</em>. Um diesen Prozess zu modellieren, benötigen wir eine weitere Annahme, und zwar dass diese Abweichungen der Gruppen selbst aus einer Normalverteilung stammen. Das führt nun dazu, dass sich die Schreibweise des Modells etwas verändert.</p>
+<p>Die Koeffizienten für die Gruppenzugehörigkeit wären, dabei <strong>feste Effekte</strong>, was gleichbedeutend ist mit der Interpretation, dass wir nur an Aussagen über diese speziellen Gruppen interessiert sind.</p>
+<p>Eine andere Interpretation könnte aber auch sein, dass diese Gruppen nur eine Stichprobe aus einer übergeordneten Population darstellen und wir nicht an den speziellen Abweichungswerten genau dieser Gruppen interessiert sind. Wenn wird die Studie wiederholen würden, dann würden wir zwar wieder 20 Gruppen beobachten, aber die Gruppen würde sich aus anderen Personen zusammensetzen. Unter dieser Betrachtungsweise, sind die Gruppen <em>zufällig</em>. Um diesen Prozess modellieren zu können, benötigen wir nun eine weitere Annahme. Da es sich bei den Gruppen um <strong>zufällige</strong> Gruppen handelt, sei nun die weitere Annahme, dass die Gruppenwerte, wie die Residuen <span class="math inline">\(\epsilon_i\)</span>, ebenfalls aus einer weiteren Normalverteilung stammen. Das führt nun dazu, dass sich die Schreibweise des Modells etwas verändert.</p>
 <p><span class="math display">\[
 y_{ij} = \beta_0 + \beta_1x_{1ij,Lernzeit} + \eta_j + \epsilon_{ij}
 \]</span></p>
-<p>Wir haben nun neben <span class="math inline">\(i\)</span> einen weiteren Index <span class="math inline">\(j\)</span>, welcher die Gruppenzugehörigkeit anzeigt. Das heißt, <span class="math inline">\(y_{13}\)</span> ist der erster Wert (<span class="math inline">\(i = 1\)</span>) aus der dritten Gruppen (<span class="math inline">\(j=3\)</span>). Der Wert <span class="math inline">\(\eta_j\)</span> ist daher die Abweichung der <span class="math inline">\(j\)</span>-ten Gruppen vom Gesamtmittelwert. Die Annahmen des Modell stellen sich nun wie folgt dar. Die Residuen sind nach wie vor Normalverteilt mit einem Mittelwert von <span class="math inline">\(\mu=0\)</span> und einer Standardabweichung <span class="math inline">\(\sigma_{\epsilon}\)</span>.</p>
+<p>Wir haben nun neben <span class="math inline">\(i\)</span> einen weiteren Index <span class="math inline">\(j\)</span>, welcher die Gruppenzugehörigkeit definiert. In dieser Schreibweise ist dementsprechend der Wert <span class="math inline">\(y_{13}\)</span> der erster Wert (<span class="math inline">\(i = 1\)</span>) aus der dritten Gruppen (<span class="math inline">\(j=3\)</span>). Der Parameter<span class="math inline">\(\eta_j\)</span> bestimmt dabei die <strong>Abweichung</strong> der <span class="math inline">\(j\)</span>-ten Gruppen vom Gesamtmittelwert, in diesem Modell <span class="math inline">\(\beta_0\)</span>. Die Annahmen des Modell können nun wie folgt formalisiert werden. Die Residuen sind nach wie vor Normalverteilt mit einem Mittelwert von <span class="math inline">\(\mu=0\)</span> und einer Standardabweichung <span class="math inline">\(\sigma_{\epsilon}\)</span>.</p>
 <p><span class="math display">\[
 \epsilon_i \sim \mathcal{N}(0,\sigma_{\epsilon})
 \]</span></p>
@@ -489,13 +407,13 @@ y_{ij} = \beta_0 + \beta_1x_{1ij,Lernzeit} + \eta_j + \epsilon_{ij}
 <p><span class="math display">\[
 \eta_j \sim \mathcal{N}(0,\sigma_{\text{Gruppe}})
 \]</span></p>
-<p>Die Standardabweichung <span class="math inline">\(\sigma_{\text{Gruppe}}\)</span> bzw. deren Varianz <span class="math inline">\(\sigma_{\text{Gruppe}}^2\)</span> schätzt, wie stark sich Gruppen voneinander unterscheiden. D.h. bezogen auf das Beispiel in <a href="#fig-mlm-lmm-ex-01" class="quarto-xref">Abbildung&nbsp;<span>7.1</span></a> bedeutet dies, dass wenn <span class="math inline">\(\sigma_{\epsilon}\)</span> größer wird, die Schwankungen der Werte um die Geraden größer werden, während eine Vergrößerung von <span class="math inline">\(\sigma_{\text{Gruppe}}\)</span> dazu führt, dass die Geraden weiter auseinander gehen.</p>
-<p>Entscheidend für die Interpretation ist aber immer noch der unterschiedliche Blick auf die Population. Bei einem <strong>festen Effekt</strong> interessieren uns genau die Werte oder Stufen, die im Modell vorkommen (z. B. Lernzeit oder Lehrmethode A vs.&nbsp;B). Wir wollen ihren Effekt konkret beziffern, und eine Wiederholung der Studie würde wieder dieselben Stufen untersuchen. Der geschätzte Koeffizient beschreibt den durchschnittlichen Effekt in der Population. Bei einem <strong>Zufallseffekt</strong> betrachten wir die untersuchten Gruppen dagegen nur als zufällige Stichprobe aus einer viel größeren Population möglicher Gruppen. „<em>Gruppe 7</em>“ interessiert uns an sich nicht. Bei einer Wiederholung würden wir ganz andere Gruppen ziehen, und unsere Aussage betrifft die Gesamtheit aller Seminargruppen („<em>Wie stark unterscheiden sich Gruppen in der Population?</em>“). Als Faustregel gilt: Wurden die die Stufen eines Faktors bewusst ausgewählt und swollen sie inhaltlich verglichen werden, ist der Effekt als fest zu interpretieren. Sind die Stufen dagegen eher „<em>zufällig mitgekommen</em>“ und man möchte über sie hinaus verallgemeinern (Personen, Klassen, Schulen, Kliniken), dann ist der Effekt als zufällig. Der schöne Nebeneffekt dieser Modellierung ist, dass die <em>Zusammengehörigkeit</em> der Gruppen automatisch mit in die Modellierung eingepreist ist. Dass Modell fittet die Werte so, dass die Abhängigkeitsstrukturen berücksichtigt werden.</p>
+<p>Die Standardabweichung <span class="math inline">\(\sigma_{\text{Gruppe}}\)</span> bzw. deren Varianz <span class="math inline">\(\sigma_{\text{Gruppe}}^2\)</span> schätzt, wie stark sich die Gruppen voneinander unterscheiden. D.h. bezogen auf das Beispiel in <a href="#fig-mlm-lmm-ex-01" class="quarto-xref">Abbildung&nbsp;<span>7.1</span></a> bedeutet dies, dass wenn <span class="math inline">\(\sigma_{\epsilon}\)</span> größer wird, die Schwankungen der Werte um die Geraden größer werden, während eine Vergrößerung von <span class="math inline">\(\sigma_{\text{Gruppe}}\)</span> dazu führt, dass die Geraden weiter auseinander gehen.</p>
+<p>Entscheidend für die Interpretation ist aber immer noch der unterschiedliche Blick auf die Population. Bei einem <strong>festen Effekt</strong> interessieren uns genau die Werte oder Stufen, die im Modell vorkommen (z. B. Lernzeit oder Lehrmethode A vs.&nbsp;B). Wir wollen ihren Effekt konkret beziffern, und eine Wiederholung der Studie würde wieder dieselben Stufen untersuchen. Der geschätzte Koeffizient <span class="math inline">\(\beta_1\)</span> beschreibt den durchschnittlichen Effekt in der Population. Bei einem <strong>Zufallseffekt</strong> betrachten wir die untersuchten Gruppen dagegen nur als zufällige Stichprobe aus einer viel größeren Population möglicher Gruppen. „<em>Gruppe 7</em>“ interessiert uns an sich nicht. Bei einer Wiederholung würden wir andere Gruppen ziehen, und unsere Aussage betrifft die Gesamtheit aller Seminargruppen („<em>Wie stark unterscheiden sich Gruppen in der Population?</em>“). Als Faustregel gilt: <em>Wurden die die Stufen eines Faktors bewusst ausgewählt und sollen sie inhaltlich verglichen werden, ist der Effekt als fest zu interpretieren</em>. Sind die Stufen dagegen eher „<em>zufällig zustande gekommen</em>“ und man möchte über sie hinaus verallgemeinern (Personen, Klassen, Schulen, Kliniken), dann ist der Effekt zufällig. Der schöne Nebeneffekt dieser Modellierung ist, dass die <em>Zusammengehörigkeit</em> der Gruppen automatisch mit in die Modellierung eingepreist ist. Dass Modell fittet die Werte so, dass die Abhängigkeitsstrukturen berücksichtigt werden.</p>
 <p>Hinsichtlich der Entwicklung der Modelle vom einfachen linearen Modell, zum multiplen Linearen Modell zu gemischten Linearen Modell (LMM) stellt das LMM eine Verallgemeinerung dar, mit der abhängige und unahängige Datenpunkte in einem Modell verarbeitet werden können.</p>
 </section>
 <section id="beispiele-für-gruppen-bzw.-cluster" class="level2" data-number="7.2">
 <h2 data-number="7.2" class="anchored" data-anchor-id="beispiele-für-gruppen-bzw.-cluster"><span class="header-section-number">7.2</span> Beispiele für Gruppen bzw. Cluster</h2>
-<p>Bei der Unterscheidung von Zufallseffekten und festen Effekten wurden die Zufallseffekte über <em>Gruppierungen</em> eingeführt. Das Konzept der Gruppe geht, dabei über das einer <em>normalen</em> Gruppe hinaus, sondern beschreibt immer wenn Werte miteinander in Beziehung stehen. Dabei entstehen gruppierte Daten immer dann, wenn kleinere Einheiten in größeren Einheiten „<em>stecken</em>“. Dies wird auch als hierarchische oder genestete Daten bezeichnet. Im Beispiel eben waren die einzelnen Datenpunkte mit Index <span class="math inline">\(i\)</span> innerhalb der Gruppen <span class="math inline">\(j\)</span> eingebettet. D.h. die Gruppe bildet eine <em>höhere</em> Ebene in den Daten ab. Diese Ebenen werden als <strong>Levels</strong> bezeichnet. Unter dieser Betrachungsweise ist <strong>Level 1</strong> immer die unterste Ebene, also die Ebene, auf der die abhängige Variable gemessen wird. Aus Sicht der tatsächlichen Daten in Form einer Tabelle, bildet daher jede Zeile im Datensatz eine Level-1-Einheit. Die nächsthöhere Organisierungsstufe wird als <strong>Level 2</strong> bezeichnet. Auf Level 2 befinden sich die Gruppen, in denen die Level-1-Einheiten zusammengefasst sind. Dieser Einordnung kann, dabei immer weiter gehen und entsprechend zu <strong>Level 3</strong>, <strong>Level 4</strong>, usw. Variablen führen.</p>
+<p>Bei der Unterscheidung von Zufallseffekten und festen Effekten wurden die Zufallseffekte über <em>Gruppierungen</em> eingeführt. Das Konzept der Gruppe geht dabei über das einer <em>normalen</em> Gruppe hinaus. Eine Gruppe beschreibt immer eine Menge von Werten die miteinander in Beziehung stehen. Dabei entstehen gruppierte Daten immer dann, wenn kleinere Einheiten in größeren Einheiten „<em>stecken</em>“. Dies wird auch als hierarchische oder genestete Daten bezeichnet. Im Beispiel eben waren die einzelnen Datenpunkte mit Index <span class="math inline">\(i\)</span> innerhalb der Gruppen <span class="math inline">\(j\)</span> eingebettet. D.h. die Gruppe bildet eine <em>höhere</em> Ebene in den Daten ab. Diese Ebenen werden als <strong>Levels</strong> bezeichnet. Unter dieser Betrachtungsweise wird <strong>Level 1</strong> immer als die unterste Datenebene definiert. Level 1 ist die Ebene, auf der die abhängige Variable gemessen wird. Aus Sicht der tatsächlichen Daten in Form einer Tabelle, bildet daher jede Zeile im Datensatz eine Level-1-Einheit. Die nächsthöhere Organisierungsstufe wird entsprechend als <strong>Level 2</strong> bezeichnet. Auf Level 2 befinden sich die Gruppen in denen die Level-1-Einheiten zusammengefasst sind. Dieser Einordnung kann, dabei immer weiter gehen und entsprechend zu <strong>Level 3</strong>, <strong>Level 4</strong>, usw. Variablen führen.</p>
 <p>Um die Level für jede Variable bestimmen, ist daher die Antwort auf die Frage: <em>Auf welcher Ebene variiert sie?</em> wichtig. Der Level bestimmt sich, wenn alle Mitglieder einer <em>Gruppe</em> den selben Wert hat. Wenn zum Beispiel bei Schulkindern die Matheleistung in verschiedenen Klassen untersucht wird, dann ist die Matheleistung für jedes Kind unterschiedlich (Level 1), aber alle Kinder einer Klasse haben die gleiche Lehrerin (Level 2). Die Gruppierungen werden in Englischen auch als <strong>Cluster</strong> bezeichnet. Im folgenden verschiedene Beispiele um die Idee der Levels besser zu verstehen.</p>
 <div id="exm-levels-1" class="theorem example">
 <p><span class="theorem-title"><strong>Beispiel 7.1 (Untersuchung an Schulen)</strong></span> <strong>Fragestellung:</strong> Hängt die Zeit für Hausaufgaben mit der Mathematikleistung zusammen?</p>
@@ -534,7 +452,7 @@ y_{ij} = \beta_0 + \beta_1x_{1ij,Lernzeit} + \eta_j + \epsilon_{ij}
 <p>Schüler:Innen aus derselben Klasse haben dieselbe Lehrkraft während Klassen derselben Schule teilen Schulleitung, Einzugsgebiet und Ausstattung. Deshalb ähneln sich Werte innerhalb einer Klasse bzw. Schule. In einem gemischten Modell sind daher die Variablen <em>Hausaufgabenzeit</em>, <em>Klassengröße</em> und <em>Schultyp</em> feste Effekte. Der Einfluss dieser Variablen soll konkret bestimmt werden. Klasse und Schule sind dagegen Zufallseffekte. Die 60 Klassen und 15 Schulen sind eine Stichprobe aus allen Klassen und Schulen, über die verallgemeinert werden soll. Im Modell hat die abhängige Variable somit die Bezeichnung <span class="math inline">\(Y_{ijk}\)</span> mit <span class="math inline">\(i =\)</span> Schüler:In, <span class="math inline">\(j=\)</span> Schule und <span class="math inline">\(k=\)</span> Klasse.</p>
 </div>
 <div id="exm-levels-2" class="theorem example">
-<p><span class="theorem-title"><strong>Beispiel 7.2 (RCT mit zwei Armen und Messwiederholung)</strong></span> <strong>Fragestellung:</strong> Senkt ein achtwöchiges Achtsamkeitstraining die Stresswerte stärker als eine Wartelisten-Kontrollgruppe?</p>
+<p><span class="theorem-title"><strong>Beispiel 7.2 (RCT mit zwei Armen und Messwiederholung)</strong></span> <strong>Fragestellung:</strong> Senkt ein achtwöchiges Achtsamkeitstraining die Stresswerte in der Treatmentgruppe stärker im Vergleich zu einer Wartelisten-Kontrollgruppe?</p>
 <p><span class="math inline">\(N = 100\)</span> Personen werden zufällig der Interventions- oder der Kontrollgruppe zugeteilt. Gestresstheit wird bei jeder Person viermal gemessen: vor Beginn, nach 4 Wochen, nach 8 Wochen und nach 3 Monaten.</p>
 <table class="caption-top table">
 <colgroup>
@@ -562,7 +480,7 @@ y_{ij} = \beta_0 + \beta_1x_{1ij,Lernzeit} + \eta_j + \epsilon_{ij}
 </tr>
 </tbody>
 </table>
-<p>Bei diesem Beispiel ist, vielleicht überraschend, Level 1 nicht die Personen, sondern Level 1 beschreibt die einzelnen Messungen. Die vier Messungen derselben Person hängen zusammen, denn wer am Anfang gestresst ist, ist es wahrscheinlich auch im weiteren Verlauf der Studie. Die Person wird als Zufallseffekt modelliert. Jede Person bekommt ein eigenes Ausgangsniveau und einen eigenen Verlauf über die Zeit. Zeit, Gruppe und vor allem die Interaktion Zeit<span class="math inline">\(\times\)</span> Gruppe sind feste Effekte. Der Interaktionseffek beantwortet dabei die Hauptfragestellung, ob der Stress in der Interventionsgruppe über die Zeit stärker als in der Kontrollgrupp sinkt. <strong>Achtung!</strong> Die Studienarme sind zwar auch „<em>Gruppen</em>“, aber kein Zufallseffekt. Die beiden Bedingungen wurden bewusst gewählt, die miteinander verglichen werden sollen. Eine Wiederholung der Studie würde wieder genau diese beiden Bedingungen untersuchen. Die Gruppenzugehörigkeit ist deshalb ein <strong>fester Effekt</strong>.</p>
+<p>Bei diesem Beispiel ist, vielleicht überraschend, Level 1 nicht die Personen, sondern Level 1 beschreibt die einzelnen Messungen. Die vier Messungen derselben Person hängen zusammen, denn wer am Anfang gestresst ist, ist es wahrscheinlich auch im weiteren Verlauf der Studie. Die Person wird als Zufallseffekt modelliert. Jede Person bekommt ein eigenes Ausgangsniveau und einen eigenen Verlauf über die Zeit. Zeit, Gruppe und vor allem die Interaktion Zeit<span class="math inline">\(\times\)</span> Gruppe sind feste Effekte. Der Interaktionseffekt beantwortet dabei die Hauptfragestellung, ob der Stress in der Interventionsgruppe über die Zeit stärker als in der Kontrollgrupp sinkt. <strong>Achtung!</strong> Die Studienarme sind zwar auch „<em>Gruppen</em>“, aber kein Zufallseffekt. Die beiden Bedingungen wurden bewusst gewählt, die miteinander verglichen werden sollen. Eine Wiederholung der Studie würde wieder genau diese beiden Bedingungen untersuchen. Die Gruppenzugehörigkeit ist deshalb ein <strong>fester Effekt</strong>.</p>
 </div>
 <div id="exm-levels-3" class="theorem example">
 <p><span class="theorem-title"><strong>Beispiel 7.3 (Cluster-randomisierte Studie mit zwei Armen)</strong></span> <strong>Fragestellung:</strong> Verbessert ein neues Beratungskonzept in Hausarztpraxen die Therapietreue von Patient:Innen mit Bluthochdruck?</p>
@@ -595,559 +513,349 @@ y_{ij} = \beta_0 + \beta_1x_{1ij,Lernzeit} + \eta_j + \epsilon_{ij}
 </table>
 <p>Der Studienarm ist hier eine <strong>Level-2-Variable</strong>, weil alle Patient:Innen einer Praxis im gleichen Studienarm sind. Die Praxis ist dabei der Zufallseffekt, während Studienarm, Alter und Erkrankungsdauer als feste Effekte modelliert werden.</p>
 </div>
-<p>Insgesamt erlaubt die Modellierung mit Hilfe von gemischten linearen Modell ganz unterschiedliche Untersuchungsdesigns mit dem gleichen Ansatz zu modellieren. So können gleichermaßen clusterrandomisierte Studien wie in Beispiel 1 gleichermaßen wie auch RCT, die bisher vielleicht eher unter repeated measures designs gefallen sind, analysiert werden. Im folgenden werden zwei einfache Beispiele vorgestellt.</p>
+<p>Wichtig ist dabei noch, dass die unterschiedlichen Levels je nach Fragestellung Zufallseffekte oder feste Effekt darstellen können. Im Beispiel 1 mit den Schulen sind Level 2 und Level 3 Zufallseffekte, während in den Beispielen 2 und 3 die Level 2 Variable Gruppe bzw. Studienarm jeweils einen festen Effekt darstellt. Insgesamt erlaubt die Modellierung mit Hilfe von gemischten linearen Modell ganz unterschiedliche Untersuchungsdesigns mit dem gleichen Ansatz als Verallgeminerung der mulitiplen linearen Regression zu modellieren. So können gleichermaßen clusterrandomisierte Studien wie in Beispiel 1 gleichermaßen wie auch RCT, die bisher vielleicht eher unter repeated measures designs gefallen sind, analysiert werden. Im folgenden werden verschiedene Beispiele vorgestellt.</p>
 </section>
-<section id="wanderstöcke" class="level2" data-number="7.3">
-<h2 data-number="7.3" class="anchored" data-anchor-id="wanderstöcke"><span class="header-section-number">7.3</span> Wanderstöcke</h2>
-<p>Das folgende Beispiel ist aus <span class="citation" data-cites="newell2014">Newell u.&nbsp;a. (<a href="references.html#ref-newell2014" role="doc-biblioref">2014</a>)</span> entnommen. Es soll untersucht werden, ob bei Bergaufgehen die Verwendung von Wanderstöcken bei einer vorgegebenen Geschwindigkeit zu einer Verminderung der Sauerstoffaufnahme <span class="math inline">\(\dot{V}O_2\)</span> führt. Es wurde insgesamt <span class="math inline">\(N = 14\)</span> Teilnehmer:Innen untersucht. Die Teilnehmer:Inn gingen jeweils 10 Minuten bei <span class="math inline">\(3.7km/h\)</span> bei einer Steigung von <span class="math inline">\(12.7%\)</span>. Es wurde die Sauerstoffaufnahme jeweils bei 8, 9 und 10 Minuten erfasst.</p>
-</section>
-<section id="setup" class="level2" data-number="7.4">
-<h2 data-number="7.4" class="anchored" data-anchor-id="setup"><span class="header-section-number">7.4</span> Setup</h2>
-<div class="cell quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<table class="caption-top table table-sm table-striped small">
+<section id="beispiel-wanderstöcke" class="level2" data-number="7.3">
+<h2 data-number="7.3" class="anchored" data-anchor-id="beispiel-wanderstöcke"><span class="header-section-number">7.3</span> Beispiel Wanderstöcke</h2>
+<p>Das folgende Beispiel ist aus <span class="citation" data-cites="newell2014">Newell u.&nbsp;a. (<a href="references.html#ref-newell2014" role="doc-biblioref">2014</a>)</span> entnommen. Es soll anhand von einer Pilotstichprobe mit <span class="math inline">\(N = 14\)</span> Teilnehmer:Innen untersucht werden, ob beim Bergaufgehen mit einer vorgegebenen Geschwindigkeit die Verwendung von Wanderstöcken bei zu einer Verminderung der Sauerstoffaufnahme <span class="math inline">\(\dot{V}O_2\)</span> führt. Die Geschwindigkeit wurde auf <span class="math inline">\(3.7km/h\)</span> bei einer Steigung von <span class="math inline">\(12.7%\)</span> auf einem Laufband festgelegt. Alle Teilnehmer:Innen gingen für 10 Minuten und die Sauerstoffaufnahme wurde jeweils bei 8, 9 und 10 Minuten erfasst.</p>
+<p>Alle Teilnehmer:Innen haben die Belastung zweimal absolviert, einmal mit und einmal ohne Wanderstöcke. Die Hälfte der Personen begann dabei mit Stöcken, die andere Hälfte ohne Stöcke. Pro Person liegen somit <span class="math inline">\(2 \times 3 = 6\)</span> Messwerte vor und insgesamt besteht der Datensatz aus <span class="math inline">\(14 \times 6 = 84\)</span> Beobachtungen. Die Daten lassen sich den folgenden Levels zuordnen:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 21%">
+<col style="width: 57%">
+</colgroup>
 <thead>
 <tr class="header">
-<th style="text-align: right;">x</th>
-<th style="text-align: right;">y</th>
+<th>Level</th>
+<th>Einheit</th>
+<th>Variablen auf diesem Level</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">1.1</td>
+<td>Level 1</td>
+<td>Messung</td>
+<td>Sauerstoffaufnahme <span class="math inline">\(\dot{V}O_2\)</span> (AV), Wanderstöcke (ja vs.&nbsp;nein), Messzeitpunkt (Minute 8, 9, 10), Durchgang (1 vs.&nbsp;2)</td>
 </tr>
 <tr class="even">
-<td style="text-align: right;">2</td>
-<td style="text-align: right;">1.6</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">3</td>
-<td style="text-align: right;">3.3</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">4</td>
-<td style="text-align: right;">4.1</td>
+<td>Level 2</td>
+<td>Person</td>
+<td>Startbedingung (mit vs.&nbsp;ohne Stöcke), Personenmerkmale wie z. B. Alter oder Körpergewicht (nicht im Datensatz enthalten)</td>
 </tr>
 </tbody>
 </table>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-5-1.png" class="img-fluid" width="672"></p>
-</div>
-</div>
-</div>
-</section>
-<section id="kovarianz-und-korrelation" class="level2" data-number="7.5">
-<h2 data-number="7.5" class="anchored" data-anchor-id="kovarianz-und-korrelation"><span class="header-section-number">7.5</span> Kovarianz und Korrelation</h2>
-<p><span class="math display">\[\begin{align*}
-\sigma_{XY} &amp;= E[(X-\mu_X)(Y-\mu_Y)] \\
-\text{cov}(x,y) &amp;= \frac{\sum_{i=1}^N (x_i - \bar{x})(y_i - \bar{y})}{N-1}
-\end{align*}\]</span></p>
-<p><span class="math display">\[\begin{align*}
-\rho_{XY} &amp;= \frac{\sigma_{XY}}{\sigma_X \sigma_Y} \\
-r_{xy} &amp;= \frac{\text{cov}(x,y)}{s_x s_y}
-\end{align*}\]</span></p>
-<p><span class="math display">\[
-\sigma_{XY} = \sigma_X \cdot \sigma_Y \cdot \rho_{XY}
-\]</span></p>
-</section>
-<section id="residuenannahme---einfache-lineare-regression" class="level2" data-number="7.6">
-<h2 data-number="7.6" class="anchored" data-anchor-id="residuenannahme---einfache-lineare-regression"><span class="header-section-number">7.6</span> Residuenannahme - Einfache Lineare Regression</h2>
-<p><span class="math display">\[
-\epsilon_i \sim \mathcal{N}(0,\sigma^2), i \in [1,2,3,4], \textrm{iid}
-\]</span></p>
-<section id="identisch-verteilt" class="level3" data-number="7.6.1">
-<h3 data-number="7.6.1" class="anchored" data-anchor-id="identisch-verteilt"><span class="header-section-number">7.6.1</span> Identisch verteilt</h3>
-<p><span class="math display">\[
-\begin{matrix}
-\epsilon_1 \sim \mathrm{N}(0,\sigma^2) \\
-\epsilon_2 \sim \mathrm{N}(0,\sigma^2) \\
-\epsilon_3 \sim \mathrm{N}(0,\sigma^2) \\
-\epsilon_4 \sim \mathrm{N}(0,\sigma^2) \\
-\end{matrix}
-\]</span></p>
-</section>
-<section id="unabhängig" class="level3" data-number="7.6.2">
-<h3 data-number="7.6.2" class="anchored" data-anchor-id="unabhängig"><span class="header-section-number">7.6.2</span> Unabhängig</h3>
-<p><span class="math display">\[
-\text{cov}(\epsilon_i,\epsilon_j) = 0, \quad i,j \in [1,2,3,4], i\neq j
-\]</span></p>
-</section>
-</section>
-<section id="varianz-kovarianzmartrix-der-residuen" class="level2" data-number="7.7">
-<h2 data-number="7.7" class="anchored" data-anchor-id="varianz-kovarianzmartrix-der-residuen"><span class="header-section-number">7.7</span> Varianz-Kovarianzmartrix der Residuen</h2>
-<p><span class="math display">\[
-\Sigma = \begin{pmatrix}
-\sigma^2 &amp; 0 &amp; 0 &amp; 0 \\
-0 &amp; \sigma^2 &amp; 0 &amp; 0 \\
-0 &amp; 0 &amp; \sigma^2 &amp; 0 \\
-0 &amp; 0 &amp; 0 &amp; \sigma^2
-\end{pmatrix}
-\]</span></p>
-</section>
-<section id="verteilungsannahme-der-residuen-in-matrizenschreibweise" class="level2" data-number="7.8">
-<h2 data-number="7.8" class="anchored" data-anchor-id="verteilungsannahme-der-residuen-in-matrizenschreibweise"><span class="header-section-number">7.8</span> Verteilungsannahme der Residuen in Matrizenschreibweise</h2>
-<p>Mit <span class="math display">\[
-\mathbf{0} = \begin{pmatrix}
-0 &amp; 0 &amp; 0 &amp; 0
-\end{pmatrix}^\top
-\]</span></p>
-<p><span class="math display">\[
-\boldsymbol{\epsilon} \sim \mathcal{N}(\mathbf{0},\Sigma)
-\]</span></p>
-</section>
-<section id="andere-schreibweise-der-varianz-kovarianzmatrix" class="level2" data-number="7.9">
-<h2 data-number="7.9" class="anchored" data-anchor-id="andere-schreibweise-der-varianz-kovarianzmatrix"><span class="header-section-number">7.9</span> Andere Schreibweise der Varianz-Kovarianzmatrix</h2>
-<section id="einheitsmatrix" class="level3" data-number="7.9.1">
-<h3 data-number="7.9.1" class="anchored" data-anchor-id="einheitsmatrix"><span class="header-section-number">7.9.1</span> Einheitsmatrix</h3>
-<p><span class="math display">\[
-\begin{pmatrix}
-1 &amp; 0 &amp; 0 &amp; 0 \\
-0 &amp; 1 &amp; 0 &amp; 0 \\
-0 &amp; 0 &amp; 1 &amp; 0 \\
-0 &amp; 0 &amp; 0 &amp; 1 \\
-\end{pmatrix}
-\]</span></p>
-</section>
-<section id="varianz-kovarianzmatrix" class="level3" data-number="7.9.2">
-<h3 data-number="7.9.2" class="anchored" data-anchor-id="varianz-kovarianzmatrix"><span class="header-section-number">7.9.2</span> Varianz-Kovarianzmatrix</h3>
-<p><span class="math display">\[
-\Sigma = \sigma^2\begin{pmatrix}
-1 &amp; 0 &amp; 0 &amp; 0 \\
-0 &amp; 1 &amp; 0 &amp; 0 \\
-0 &amp; 0 &amp; 1 &amp; 0 \\
-0 &amp; 0 &amp; 0 &amp; 1 \\
-\end{pmatrix}
-\]</span></p>
-</section>
-</section>
-<section id="allgemeiner-fall-der-varianz-kovarianzmatrix" class="level2" data-number="7.10">
-<h2 data-number="7.10" class="anchored" data-anchor-id="allgemeiner-fall-der-varianz-kovarianzmatrix"><span class="header-section-number">7.10</span> Allgemeiner Fall der Varianz-Kovarianzmatrix</h2>
-<section id="multivariate-normalverteilung" class="level3" data-number="7.10.1">
-<h3 data-number="7.10.1" class="anchored" data-anchor-id="multivariate-normalverteilung"><span class="header-section-number">7.10.1</span> Multivariate Normalverteilung</h3>
-<p><span class="math display">\[
-\mu = \begin{pmatrix}
-\mu_1 \\ \mu_2 \\ \mu_3 \\ \mu_4
-\end{pmatrix} \quad
-\]</span></p>
-<p><span class="math display">\[
-\Sigma = \begin{pmatrix}
-\sigma_1^2 &amp; \sigma_{12} &amp; \sigma_{13} &amp; \sigma_{14} \\
-\sigma_{21} &amp; \sigma_2^2 &amp; \sigma_{23} &amp; \sigma_{24} \\
-\sigma_{31} &amp; \sigma_{32} &amp; \sigma_3^2 &amp; \sigma_{34} \\
-\sigma_{41} &amp; \sigma_{42} &amp; \sigma_{43} &amp; \sigma_4^2 \\
-\end{pmatrix} =
-\begin{pmatrix}
-\sigma_1^2 &amp; \rho_{12}\sigma_1\sigma_2 &amp; \rho_{13}\sigma_1\sigma_{3} &amp; \rho_{14}\sigma_1\sigma_{4} \\
-\rho_{21}\sigma_2\sigma_{1} &amp; \sigma_2^2 &amp; \rho_{23}\sigma_2\sigma_{3} &amp; \rho_{24}\sigma_2\sigma_{4} \\
-\rho_{31}\sigma_3\sigma_{1} &amp; \rho_{32}\sigma_3\sigma_{2} &amp; \sigma_3^2 &amp; \rho_{34}\sigma_3\sigma_{4} \\
-\rho_{41}\sigma_4\sigma_{1} &amp; \rho_{42}\sigma_4\sigma_{2} &amp; \rho_{43}\sigma_4\sigma_{3} &amp; \sigma_4^2 \\
-\end{pmatrix}
-\]</span></p>
-</section>
-</section>
-<section id="alternative-schreibweise---einfache-regression" class="level2" data-number="7.11">
-<h2 data-number="7.11" class="anchored" data-anchor-id="alternative-schreibweise---einfache-regression"><span class="header-section-number">7.11</span> Alternative Schreibweise - einfache Regression</h2>
-<section id="indexschreibweise" class="level3" data-number="7.11.1">
-<h3 data-number="7.11.1" class="anchored" data-anchor-id="indexschreibweise"><span class="header-section-number">7.11.1</span> Indexschreibweise</h3>
-<p><span class="math display">\[
-\begin{matrix}
-\epsilon_i = y_i - \hat{y}_i &amp; | + \hat{y}_i &amp; \sim \mathcal{N}(0,\sigma^2) \\
-\Leftrightarrow \epsilon + \hat{y}_i = y_i &amp;  &amp; \sim \mathcal{N}(0,\sigma^2) +\hat{y} \\
-&amp; &amp; = \mathcal{N}(\hat{y},\sigma^2) \\
-&amp; &amp; = \mathcal{N}(\beta_0 + \beta_1\cdot x_i,\sigma^2) \\
-\end{matrix}
-\]</span></p>
-<p><span class="math display">\[
-y_i \sim \mathcal{N}(\beta_0 + \beta_1\cdot x_i,\sigma^2)  
-\]</span></p>
-</section>
-<section id="matrizenschreibweise" class="level3" data-number="7.11.2">
-<h3 data-number="7.11.2" class="anchored" data-anchor-id="matrizenschreibweise"><span class="header-section-number">7.11.2</span> Matrizenschreibweise</h3>
-<p><span class="math display">\[
-\mathbf{Y} = \mathcal{N}(\mathbf{X}\boldsymbol{\beta},\Sigma)
-\]</span></p>
-</section>
-</section>
-<section id="wofür" class="level2 t" data-number="7.12">
-<h2 class="t anchored" data-number="7.12" data-anchor-id="wofür"><span class="header-section-number">7.12</span> Wofür?</h2>
-<p>z.B. Daten von Schülern aus Klassen aus Schulen</p>
-</section>
-<section id="patterned-covarianz-matrices" class="level2" data-number="7.13">
-<h2 data-number="7.13" class="anchored" data-anchor-id="patterned-covarianz-matrices"><span class="header-section-number">7.13</span> Patterned covarianz matrices</h2>
-<p><span class="math display">\[
-\Sigma = \begin{pmatrix}
-\Sigma_1 &amp; 0 \\ 0 &amp; \Sigma_2
-\end{pmatrix}
-\]</span></p>
-<p><span class="math display">\[
-\Sigma_i = \begin{pmatrix}
-\sigma_1^2 &amp; \rho_{12}\sigma_1\sigma_2 \\
-\rho_{21}\sigma_1\sigma_2 &amp; \sigma_2^2  \\
-\end{pmatrix}
-\]</span></p>
-<ul>
-<li><code>id</code> = unique musician identification number</li>
-<li><code>na</code> = negative affect score from PANAS</li>
-<li><code>perf_type</code> = type of performance (Solo, Large Ensemble, or Small Ensemble)</li>
-<li><code>instrument</code> = Voice, Orchestral, or Piano</li>
-</ul>
+<p>Wie bei der Messwiederholung in <a href="#exm-levels-2" class="quarto-xref">Beispiel&nbsp;<span>7.2</span></a> sind die einzelnen Messungen die Level-1-Einheiten und die Personen die Level-2-Einheiten. Die sechs Messwerte einer Person sind nicht unabhängig voneinander, denn eine Person mit einer vergleichsweise hohen Sauerstoffaufnahme ohne Stöcke wird wahrscheinlich auch mit Stöcken eine vergleichsweise hohe Sauerstoffaufnahme zeigen. Ein wichtiger Unterschied zu den Studienarmen in <a href="#exm-levels-2" class="quarto-xref">Beispiel&nbsp;<span>7.2</span></a> und <a href="#exm-levels-3" class="quarto-xref">Beispiel&nbsp;<span>7.3</span></a> ist, dass die Verwendung der Wanderstöcke hier eine <strong>Level-1-Variable</strong> ist. Die Bedingung variiert <em>innerhalb</em> der Personen, da jede Person unter beiden Bedingungen gemessen wurde. Jede Person dient daher als ihre eigene Kontrolle und der Effekt der Stöcke kann anhand der Unterschiede innerhalb der Personen bestimmt werden. Die Verwendung der Wanderstöcke wird als <strong>fester Effekt</strong> modelliert, da genau diese beiden Bedingungen miteinander verglichen werden sollen. Die Personen sind dagegen eine Stichprobe aus einer größeren Population und werden daher als <strong>Zufallseffekt</strong> modelliert.</p>
 <div class="cell">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
-<thead>
-<tr class="header">
-<th style="text-align: right;">id</th>
-<th style="text-align: right;">na</th>
-<th style="text-align: right;">large</th>
-<th style="text-align: right;">instrument_f</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td style="text-align: right;">29</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">15</td>
-<td style="text-align: right;">11</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">12</td>
-<td style="text-align: right;">23</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">37</td>
-<td style="text-align: right;">31</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">41</td>
-<td style="text-align: right;">16</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">27</td>
-<td style="text-align: right;">13</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">25</td>
-<td style="text-align: right;">24</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">40</td>
-<td style="text-align: right;">18</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-<tr class="odd">
-<td style="text-align: right;">17</td>
-<td style="text-align: right;">28</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">1</td>
-</tr>
-<tr class="even">
-<td style="text-align: right;">28</td>
-<td style="text-align: right;">21</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">0</td>
-</tr>
-</tbody>
-</table>
+<div id="fig-mlm-lmm-poles-01" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlm-lmm-poles-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="mlm_lmm_files/figure-html/fig-mlm-lmm-poles-01-1.png" class="img-fluid figure-img" width="672">
 </div>
-</div>
-</section>
-<section id="explorative-analyse-univariate---individual-vs.-grouped" class="level2" data-number="7.14">
-<h2 data-number="7.14" class="anchored" data-anchor-id="explorative-analyse-univariate---individual-vs.-grouped"><span class="header-section-number">7.14</span> Explorative Analyse Univariate - Individual vs.&nbsp;Grouped</h2>
-<div class="cell quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-7-1.png" class="img-fluid" width="672"></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-7-2.png" class="img-fluid" width="672"></p>
-</div>
-</div>
-</div>
-</section>
-<section id="explorative-analyse-bivariate---average-na" class="level2" data-number="7.15">
-<h2 data-number="7.15" class="anchored" data-anchor-id="explorative-analyse-bivariate---average-na"><span class="header-section-number">7.15</span> Explorative Analyse Bivariate - Average <code>na</code></h2>
-<div class="cell">
-<div class="cell-output-display">
-<div>
-<figure class="figure">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-8-1.png" class="img-fluid figure-img" width="672"></p>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlm-lmm-poles-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;7.2: Einzelwerte der maximalen Sauerstoffaufnahme <span class="math inline">\(\dot{V}O_2\)</span> über die beiden Konditionen und für jede einzelne Person
+</figcaption>
 </figure>
 </div>
 </div>
 </div>
-</section>
-<section id="explorative-analyse-bivariate---individual-vs.-grouped" class="level2" data-number="7.16">
-<h2 data-number="7.16" class="anchored" data-anchor-id="explorative-analyse-bivariate---individual-vs.-grouped"><span class="header-section-number">7.16</span> Explorative Analyse Bivariate - Individual vs.&nbsp;Grouped</h2>
-<div class="cell quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-9-1.png" class="img-fluid" width="672"></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-9-2.png" class="img-fluid" width="672"></p>
-</div>
-</div>
-</div>
-</section>
-<section id="multilevel-modelling---terminologie" class="level2" data-number="7.17">
-<h2 data-number="7.17" class="anchored" data-anchor-id="multilevel-modelling---terminologie"><span class="header-section-number">7.17</span> Multilevel modelling - Terminologie</h2>
-<ul>
-<li><strong>Level one</strong> refers to the <strong>individual-level data</strong>, capturing variation <strong>within groups</strong> (e.g., students within classes).</li>
-<li><strong>Level two</strong> refers to the <strong>group-level data</strong>, capturing variation <strong>between groups</strong> (e.g., differences between classes or schools).</li>
-</ul>
-</section>
-<section id="two-stage-modelling---level-one" class="level2" data-number="7.18">
-<h2 data-number="7.18" class="anchored" data-anchor-id="two-stage-modelling---level-one"><span class="header-section-number">7.18</span> Two-stage modelling - Level One</h2>
-<section id="musiker-no.-22" class="level3" data-number="7.18.1">
-<h3 data-number="7.18.1" class="anchored" data-anchor-id="musiker-no.-22"><span class="header-section-number">7.18.1</span> Musiker No.&nbsp;22</h3>
-<p><span class="math display">\[\begin{align*}
-Y_{22j} &amp;= a_{22}+b_{22}\textrm{large}_{22j}+\epsilon_{22j} \quad \epsilon_{22j}\sim N(0,\sigma^2)\\
-\textrm{large}_{j} &amp;= \begin{cases}  
-1  &amp; \textrm{if perf-type = Large Ensemble} \\
-0  &amp; \textrm{if perf-type = Solo or Small Ensemble}
-\end{cases}
-\end{align*}\]</span></p>
-</section>
-</section>
-<section id="musiker-no.-22-1" class="level2" data-number="7.19">
-<h2 data-number="7.19" class="anchored" data-anchor-id="musiker-no.-22-1"><span class="header-section-number">7.19</span> Musiker No.&nbsp;22</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>df_22 <span class="ot">&lt;-</span> df <span class="sc">|&gt;</span> <span class="fu">filter</span>(id <span class="sc">==</span> <span class="dv">22</span>)</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>mod_22 <span class="ot">&lt;-</span> <span class="fu">lm</span>(na <span class="sc">~</span> large, df_22)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<p>In <a href="#fig-mlm-lmm-poles-01" class="quarto-xref">Abbildung&nbsp;<span>7.2</span></a> sind die einzelnen Werte für die 14 Teilnehmer:Innen für die drei Messwerte zu sehen. Insgesamt ergibt sich kein klares Bild, da in den Linien kein eindeutiger Trend abzulesen ist. Um die Unterschied zwischen den beiden Konditionen besser zu abschätzen zu können sind in <a href="#fig-mlm-lmm-poles-02" class="quarto-xref">Abbildung&nbsp;<span>7.3</span></a> für jeden Messzeitpunkt die beiden Konditionen gegeneinander abgetragen. Es ist zu erkennen, dass für alle Messzeitpunkte die Sauerstoffaufnahme mit Gehstöcken niedriger ist als ohne Gehstöcke.</p>
 <div class="cell">
 <div class="cell-output-display">
-<table class="caption-top table table-sm table-striped small">
+<div id="fig-mlm-lmm-poles-02" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlm-lmm-poles-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="mlm_lmm_files/figure-html/fig-mlm-lmm-poles-02-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlm-lmm-poles-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;7.3: VO2 mit Stock gegen ohne Stock. Gestrichelte Line ist die Winkelhalbierende
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>In <a href="#tbl-mlm-lmm-poles-01" class="quarto-xref">Tabelle&nbsp;<span>7.1</span></a> sind die Ergebnisse der statistischen Analyse mittels eines gemischten linearen Modells abgetragen.</p>
+<div class="cell">
+<div id="tbl-mlm-lmm-poles-01" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mlm-lmm-poles-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabelle&nbsp;7.1: Ergebnisse der LMM-Analyse der Wanderstockdaten
+</figcaption>
+<div aria-describedby="tbl-mlm-lmm-poles-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
 <thead>
 <tr class="header">
-<th style="text-align: left;">term</th>
-<th style="text-align: right;">estimate</th>
-<th style="text-align: right;">std.error</th>
-<th style="text-align: right;">statistic</th>
-<th style="text-align: right;">p.value</th>
+<th style="text-align: left;">Factor</th>
+<th style="text-align: right;">DF</th>
+<th style="text-align: right;">SSQ</th>
+<th style="text-align: right;">MSQ</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">p</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td style="text-align: left;">(Intercept)</td>
-<td style="text-align: right;">24.50</td>
-<td style="text-align: right;">1.96</td>
-<td style="text-align: right;">12.5</td>
-<td style="text-align: right;">0.00</td>
+<td style="text-align: left;">Time</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">10.547</td>
+<td style="text-align: right;">5.274</td>
+<td style="text-align: right;">4.165</td>
+<td style="text-align: right;">0.020</td>
 </tr>
 <tr class="even">
-<td style="text-align: left;">large</td>
-<td style="text-align: right;">-7.83</td>
-<td style="text-align: right;">2.53</td>
-<td style="text-align: right;">-3.1</td>
-<td style="text-align: right;">0.01</td>
+<td style="text-align: left;">Pole</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">66.359</td>
+<td style="text-align: right;">66.359</td>
+<td style="text-align: right;">52.414</td>
+<td style="text-align: right;">0.000</td>
 </tr>
 <tr class="odd">
-<td style="text-align: left;">sigma</td>
-<td style="text-align: right;">4.80</td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
-<td style="text-align: right;"></td>
+<td style="text-align: left;">Time*Pole</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.410</td>
+<td style="text-align: right;">0.205</td>
+<td style="text-align: right;">0.162</td>
+<td style="text-align: right;">0.851</td>
 </tr>
 </tbody>
 </table>
 </div>
 </div>
-</section>
-<section id="level-one-für-alle-musiker" class="level2" data-number="7.20">
-<h2 data-number="7.20" class="anchored" data-anchor-id="level-one-für-alle-musiker"><span class="header-section-number">7.20</span> Level One für alle Musiker</h2>
-<div class="cell quarto-layout-panel" data-layout-ncol="2">
-<div class="quarto-layout-row">
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-12-1.png" class="img-fluid" width="672"></p>
-</div>
-<div class="quarto-layout-cell" style="flex-basis: 50.0%;justify-content: center;">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-12-2.png" class="img-fluid" width="672"></p>
+</figure>
 </div>
 </div>
-</div>
-</section>
-<section id="two-stage-modelling---level-two" class="level2" data-number="7.21">
-<h2 data-number="7.21" class="anchored" data-anchor-id="two-stage-modelling---level-two"><span class="header-section-number">7.21</span> Two-stage modelling - Level Two</h2>
-<p><span class="math display">\[\begin{align*}
-a_{i} &amp; = \alpha_{0}+\alpha_{1}\textrm{Orch}_{i}+u_{i} \\
-b_{i} &amp; = \beta_{0}+\beta_{1}\textrm{Orch}_{i}+v_{i}
-\end{align*}\]</span></p>
-</section>
-<section id="two-stage-modelling---level-two-fit" class="level2" data-number="7.22">
-<h2 data-number="7.22" class="anchored" data-anchor-id="two-stage-modelling---level-two-fit"><span class="header-section-number">7.22</span> Two-stage modelling - Level Two fit</h2>
-<p><span class="math display">\[\begin{align*}
-\hat{a}_{i} &amp; = 16.3+1.4\textrm{Orch}_{i}+u_{i} \\
-\hat{b}_{i} &amp; = -0.8-1.4\textrm{Orch}_{i}+v_{i}
-\end{align*}\]</span></p>
-</section>
-<section id="multilevel-approach" class="level2" data-number="7.23">
-<h2 data-number="7.23" class="anchored" data-anchor-id="multilevel-approach"><span class="header-section-number">7.23</span> Multilevel-Approach</h2>
-<ul>
-<li>Level One: <span class="math display">\[\begin{equation*}
-Y_{ij} = a_{i}+b_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}
-\end{equation*}\]</span></li>
-<li>Level Two: <span class="math display">\[\begin{align*}
-a_{i} &amp; = \alpha_{0}+\alpha_{1}\textrm{Orch}_{i}+u_{i} \\
-b_{i} &amp; = \beta_{0}+\beta_{1}\textrm{Orch}_{i}+v_{i},
-\end{align*}\]</span></li>
-</ul>
-<p><span class="math display">\[\begin{align*}
-Y_{ij} &amp; = [\alpha_{0}+\alpha_{1}\textrm{Orch}_{i}+\beta_{0}\textrm{LargeEns}_{ij}+\beta_{1}\textrm{Orch}_{i}\textrm{LargeEns}_{ij}] \\
-&amp; \textrm{} + [u_{i}+v_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}]
-\end{align*}\]</span></p>
-</section>
-<section id="model-building---random-intercepts" class="level2" data-number="7.24">
-<h2 data-number="7.24" class="anchored" data-anchor-id="model-building---random-intercepts"><span class="header-section-number">7.24</span> Model Building - Random Intercepts</h2>
-<ul>
-<li>Level One: <span class="math display">\[
-Y_{ij} = a_{i}+\epsilon_{ij} \textrm{ where } \epsilon_{ij}\sim N(0,\sigma^2)
-\]</span></li>
-<li>Level Two: <span class="math display">\[
-a_{i} = \alpha_{0}+u_{i} \textrm{ where } u_{i}\sim N(0,\sigma_{u}^{2})
-\]</span></li>
-</ul>
-<p><span class="math display">\[
-Y_{ij}=\alpha_{0}+u_{i}+\epsilon_{ij}
-\]</span></p>
-</section>
-<section id="model-building---random-intercepts-1" class="level2" data-number="7.25">
-<h2 data-number="7.25" class="anchored" data-anchor-id="model-building---random-intercepts-1"><span class="header-section-number">7.25</span> Model Building - Random Intercepts</h2>
+<p>Es ist zu erkennen, dass der Interaktionseffekt zwischen dem Faktor Wanderstöcken und den Zeitpunkten nicht statistisch signifikant sind. D.h. der Effekt des einen Faktors wird nicht durch den anderen Faktor modifiziert. Die beiden Haupteffekte sind dagegen beide statistisch signifikant. Um zu Unterscheiden zwischen welchen Zeitpunkten statistisch signifikante Unterschiede vorliegen, wird nun daher eine Post-hoc analyse durchgeführt.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>mod_0 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(na <span class="sc">~</span> <span class="dv">1</span> <span class="sc">+</span> (<span class="dv">1</span><span class="sc">|</span>id), <span class="at">data =</span> df)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="tbl-mlm-lmm-poles-02" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mlm-lmm-poles-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabelle&nbsp;7.2: Paarvergleiche über verschiedene Messzeitpunkte
+</figcaption>
+<div aria-describedby="tbl-mlm-lmm-poles-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kontrast</th>
+<th style="text-align: right;">Schätzer</th>
+<th style="text-align: right;">s_e</th>
+<th style="text-align: right;">z</th>
+<th style="text-align: right;">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Min_08 - Min_09</td>
+<td style="text-align: right;">-0.827</td>
+<td style="text-align: right;">0.301</td>
+<td style="text-align: right;">-2.749</td>
+<td style="text-align: right;">0.021</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Min_08 - Min_10</td>
+<td style="text-align: right;">-0.184</td>
+<td style="text-align: right;">0.301</td>
+<td style="text-align: right;">-0.611</td>
+<td style="text-align: right;">0.815</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Min_09 - Min_10</td>
+<td style="text-align: right;">0.643</td>
+<td style="text-align: right;">0.301</td>
+<td style="text-align: right;">2.137</td>
+<td style="text-align: right;">0.090</td>
+</tr>
+</tbody>
+</table>
 </div>
-</section>
-<section id="intraclass-correlation-cofficient" class="level2" data-number="7.26">
-<h2 data-number="7.26" class="anchored" data-anchor-id="intraclass-correlation-cofficient"><span class="header-section-number">7.26</span> Intraclass correlation cofficient</h2>
-<p><span class="math display">\[\begin{align*}
-\rho &amp;=\frac{\textrm{Between-person variability}}{\textrm{Total variability}} \\
-&amp;= \frac{\hat{\sigma}_{u}^{2}}{\hat{\sigma}_{u}^{2}+\hat{\sigma}^2}
-\end{align*}\]</span></p>
-<p><span class="math display">\[
-\hat{\rho} =\frac{5.0}{5.0+22.5} = .182.
-\]</span></p>
-</section>
-<section id="model-building---random-slopes-and-intercepts" class="level2" data-number="7.27">
-<h2 data-number="7.27" class="anchored" data-anchor-id="model-building---random-slopes-and-intercepts"><span class="header-section-number">7.27</span> Model Building - Random Slopes and Intercepts</h2>
-<ul>
-<li>Level One: <span class="math display">\[\begin{equation*}
-Y_{ij} = a_{i}+b_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}
-\end{equation*}\]</span></li>
-<li>Level Two: <span class="math display">\[\begin{align*}
-a_{i} &amp; = \alpha_{0}+u_{i} \\
-b_{i} &amp; = \beta_{0}+v_{i}
-\end{align*}\]</span></li>
-</ul>
-<p><span class="math display">\[\begin{equation*}
-Y_{ij}=[\alpha_{0}+\beta_{0}\textrm{LargeEns}_{ij}]+[u_{i}+v_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}]
-\end{equation*}\]</span></p>
-<p><span class="math display">\[
-\epsilon_{ij}\sim N(0,\sigma^2)\quad\left[ \begin{array}{c}
-            u_{i} \\ v_{i}
-          \end{array}  \right] \sim N \left( \left[
-          \begin{array}{c}
-            0 \\ 0
-          \end{array} \right], \left[
-          \begin{array}{cc}
-            \sigma_{u}^{2} &amp; \\
-            \rho\sigma_{u}\sigma_{v} &amp; \sigma_{v}^{2}
-          \end{array} \right] \right).
-\]</span></p>
-</section>
-<section id="model-building---random-slopes-and-intercepts-1" class="level2" data-number="7.28">
-<h2 data-number="7.28" class="anchored" data-anchor-id="model-building---random-slopes-and-intercepts-1"><span class="header-section-number">7.28</span> Model Building - Random Slopes and Intercepts</h2>
+</div>
+</figure>
+</div>
+</div>
+<p>In <a href="#tbl-mlm-lmm-poles-02" class="quarto-xref">Tabelle&nbsp;<span>7.2</span></a> sind die Paarvergleiche zwischen den drei Messzeitpunkten, gemittelt über die beiden Konditionen, dargestellt. Die <span class="math inline">\(p\)</span>-Werte sind dabei nach Tukey für multiples Testen adjustiert. Lediglich der Unterschied zwischen Minute 8 und Minute 9 ist statistisch signifikant (<span class="math inline">\(p = 0.021\)</span>). Die Sauerstoffaufnahme ist in Minute 9 im Mittel um etwa <span class="math inline">\(0.83\,ml\cdot kg^{-1}\cdot min^{-1}\)</span> höher als in Minute 8. Zwischen Minute 9 und Minute 10 nimmt die Sauerstoffaufnahme wieder um etwa <span class="math inline">\(0.64\,ml\cdot kg^{-1}\cdot min^{-1}\)</span> ab, dieser Unterschied ist jedoch nicht statistisch signifikant (<span class="math inline">\(p = 0.090\)</span>). Zwischen Minute 8 und Minute 10 ist der Unterschied mit etwa <span class="math inline">\(0.18\,ml\cdot kg^{-1}\cdot min^{-1}\)</span> am kleinsten und ebenfalls nicht statistisch signifikant (<span class="math inline">\(p = 0.815\)</span>). Insgesamt zeigt sich somit kein kontinuierlicher Anstieg oder Abfall der Sauerstoffaufnahme über die Zeit.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>mod_1 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(na <span class="sc">~</span> large <span class="sc">+</span> (large<span class="sc">|</span>id), <span class="at">data =</span> df)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="pseudo-r2" class="level2" data-number="7.29">
-<h2 data-number="7.29" class="anchored" data-anchor-id="pseudo-r2"><span class="header-section-number">7.29</span> Pseudo <span class="math inline">\(R^2\)</span></h2>
-<p><span class="math display">\[\begin{align*}
-\textrm{Pseudo }R^2_{L1} &amp;= \frac{\hat{\sigma}^{2}(\textrm{Model A})-\hat{\sigma}^{2}(\textrm{Model B})}{\hat{\sigma}^{2}(\textrm{Model A})} \\
-&amp;= \frac{22.5-21.8}{22.5} = 0.031
-\end{align*}\]</span></p>
-</section>
-<section id="eine-kovariate-auf-level-two-hinzufügen" class="level2" data-number="7.30">
-<h2 data-number="7.30" class="anchored" data-anchor-id="eine-kovariate-auf-level-two-hinzufügen"><span class="header-section-number">7.30</span> Eine Kovariate auf Level Two hinzufügen</h2>
-<ul>
-<li><p>Level One: <span class="math display">\[\begin{equation*}
-Y_{ij} = a_{i}+b_{i}\textrm{LargeEns}_{ij}+\epsilon_{ij}
-\end{equation*}\]</span></p></li>
-<li><p>Level Two: <span class="math display">\[\begin{align*}
-a_{i} &amp; = \alpha_{0}+\alpha_{1}\textrm{Orch}_{i}+u_{i} \\
-b_{i} &amp; = \beta_{0}+\beta_{1}\textrm{Orch}_{i}+v_{i},
-\end{align*}\]</span> <span class="math inline">\(\epsilon_{ij}\sim N(0,\sigma^2)\)</span> and</p></li>
-</ul>
-<p><span class="math display">\[
-\left[ \begin{array}{c}
-            u_{i} \\ v_{i}
-          \end{array}  \right] \sim N \left( \left[
-          \begin{array}{c}
-            0 \\ 0
-          \end{array} \right], \left[
-          \begin{array}{cc}
-            \sigma_{u}^{2} &amp; \\
-            \rho\sigma_{u}\sigma_{v} &amp; \sigma_{v}^{2}
-          \end{array} \right] \right).
-\]</span></p>
-</section>
-<section id="eine-kovariate-auf-level-two-hinzufügen-1" class="level2" data-number="7.31">
-<h2 data-number="7.31" class="anchored" data-anchor-id="eine-kovariate-auf-level-two-hinzufügen-1"><span class="header-section-number">7.31</span> Eine Kovariate auf Level Two hinzufügen</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>mod_2 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(na <span class="sc">~</span> large <span class="sc">+</span> instrument_f <span class="sc">+</span> large<span class="sc">:</span>instrument_f <span class="sc">+</span> </span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>                (<span class="dv">1</span><span class="sc">|</span>id), <span class="at">data =</span> df)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="finales-modell" class="level2" data-number="7.32">
-<h2 data-number="7.32" class="anchored" data-anchor-id="finales-modell"><span class="header-section-number">7.32</span> Finales Modell</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>mod_3 <span class="ot">&lt;-</span> <span class="fu">lmer</span>(na <span class="sc">~</span> large <span class="sc">+</span> instrument_f <span class="sc">+</span> large<span class="sc">:</span>instrument_f <span class="sc">+</span> </span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>                (large<span class="sc">|</span>id), <span class="at">data =</span> df)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
-</section>
-<section id="modellvergleiche" class="level2" data-number="7.33">
-<h2 data-number="7.33" class="anchored" data-anchor-id="modellvergleiche"><span class="header-section-number">7.33</span> Modellvergleiche</h2>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">anova</span>(mod_2, mod_3)</span></code></pre></div><button title="In die Zwischenablage kopieren" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-stdout">
-<pre><code>Data: df
-Models:
-mod_2: na ~ large + instrument_f + large:instrument_f + (1 | id)
-mod_3: na ~ large + instrument_f + large:instrument_f + (large | id)
-      npar    AIC    BIC  logLik -2*log(L)  Chisq Df Pr(&gt;Chisq)
-mod_2    6 3003.6 3028.9 -1495.8    2991.6                     
-mod_3    8 3007.2 3040.8 -1495.6    2991.2 0.4302  2     0.8065</code></pre>
+<div id="tbl-mlm-lmm-poles-03" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mlm-lmm-poles-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabelle&nbsp;7.3: Paarvergleiche der beiden Konditionen
+</figcaption>
+<div aria-describedby="tbl-mlm-lmm-poles-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Kontrast</th>
+<th style="text-align: right;">Schätzer</th>
+<th style="text-align: right;">s_e</th>
+<th style="text-align: right;">z</th>
+<th style="text-align: right;">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">No - Yes</td>
+<td style="text-align: right;">1.778</td>
+<td style="text-align: right;">0.246</td>
+<td style="text-align: right;">7.24</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
 </div>
 </div>
-</section>
-<section id="pooling" class="level2" data-number="7.34">
-<h2 data-number="7.34" class="anchored" data-anchor-id="pooling"><span class="header-section-number">7.34</span> Pooling</h2>
+</figure>
+</div>
+</div>
+<p>In <a href="#tbl-mlm-lmm-poles-03" class="quarto-xref">Tabelle&nbsp;<span>7.3</span></a> ist der Vergleich zwischen den beiden Konditionen, gemittelt über die drei Messzeitpunkte, dargestellt. Ohne Wanderstöcke beträgt die Sauerstoffaufnahme im Mittel <span class="math inline">\(28.84\,ml\cdot kg^{-1}\cdot min^{-1}\)</span> und mit Wanderstöcken <span class="math inline">\(27.06\,ml\cdot kg^{-1}\cdot min^{-1}\)</span>. Die Sauerstoffaufnahme ist mit Wanderstöcken somit um etwa <span class="math inline">\(1.78\,ml\cdot kg^{-1}\cdot min^{-1}\)</span> niedriger (95%-KI: <span class="math inline">\([1.29, 2.27]\)</span>), was einer Verminderung um etwa 6% entspricht. Der Unterschied ist statistisch signifikant (<span class="math inline">\(p &lt; 0.001\)</span>). Da der Faktor Wanderstöcke nur zwei Stufen hat, gibt es hier nur einen einzigen Paarvergleich. Der Vergleich entspricht dem Test des Haupteffekts in <a href="#tbl-mlm-lmm-poles-01" class="quarto-xref">Tabelle&nbsp;<span>7.1</span></a>. Da der Interaktionseffekt nicht statistisch signifikant ist, liefern die Daten keinen Hinweis darauf, dass sich der Effekt der Wanderstöcke zwischen den drei Messzeitpunkten unterscheidet. Insgesamt zeigen die Ergebnisse somit, dass die Verwendung von Wanderstöcken in den letzten drei Minute zu einer Verminderung der maximalen Sauerstoffaufnahme geführt hat.</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="quarto-figure quarto-figure-center">
+<div id="fig-mlm-lmm-poles-03" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlm-lmm-poles-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="mlm_lmm_files/figure-html/fig-mlm-lmm-poles-03-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlm-lmm-poles-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;7.4: Residuen <span class="math inline">\(\hat{\epsilon}_{ij}\)</span> gegen die vorhergesagten Werte <span class="math inline">\(\hat{y}_{ij}\)</span>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Wie bei der multiplen linearen Regression müssen auch beim gemischten linearen Modell die Modellannahmen überprüft werden. In <a href="#fig-mlm-lmm-poles-03" class="quarto-xref">Abbildung&nbsp;<span>7.4</span></a> sind die Residuen gegen die vorhergesagten Werte abgetragen. Die Residuen streuen unsystematisch um die Nulllinie und es ist weder ein Trend noch eine Trichterform zu erkennen. Die Annahme der Varianzhomogenität erscheint daher plausibel. Im oberen Wertebereich liegen allerdings nur wenige Beobachtungen vor, so dass die Streuung dort nur eingeschränkt beurteilt werden kann.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-mlm-lmm-poles-04" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlm-lmm-poles-04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="mlm_lmm_files/figure-html/fig-mlm-lmm-poles-04-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlm-lmm-poles-04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;7.5: QQ-Plot der Residuen <span class="math inline">\(\hat{\epsilon}_{ij}\)</span>
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Der QQ-Plot der Residuen in <a href="#fig-mlm-lmm-poles-04" class="quarto-xref">Abbildung&nbsp;<span>7.5</span></a> zeigt, dass die Residuen überwiegend nahe an der Referenzgeraden liegen. Lediglich am unteren Ende weichen einige Werte nach unten ab, d.h. einzelne Messwerte sind niedriger als unter der Normalverteilung zu erwarten wäre. Insgesamt sind die Abweichungen moderat und die Annahme <span class="math inline">\(\epsilon_{ij} \sim \mathcal{N}(0,\sigma_{\epsilon})\)</span> erscheint ebenfalls vertretbar.</p>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-mlm-lmm-poles-05" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlm-lmm-poles-05-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="mlm_lmm_files/figure-html/fig-mlm-lmm-poles-05-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlm-lmm-poles-05-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;7.6: QQ-Plot der Zufallseffekte <span class="math inline">\(\hat{\eta}_j\)</span> der Personen
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<p>Im gemischten linearen Modell kommt die Normalverteilungsannahme für die Zufallseffekte <span class="math inline">\(\eta_j\)</span> hinzu. In <a href="#fig-mlm-lmm-poles-05" class="quarto-xref">Abbildung&nbsp;<span>7.6</span></a> ist zu erkennen, dass die Werte für 13 der 14 Personen näherungsweise auf der Referenzgeraden liegen. Eine Person (P05) weicht dagegen deutlich ab. Ihre Sauerstoffaufnahme liegt etwa <span class="math inline">\(6.1\,ml\cdot kg^{-1}\cdot min^{-1}\)</span> über dem Gesamtmittelwert. Um den Einfluss dieser Person abzuschätzen, kann das Modell zum Vergleich ohne P05 gefittet werden. Die geschätzte Standardabweichung zwischen den Personen verringert sich dadurch deutlich von <span class="math inline">\(2.28\)</span> auf <span class="math inline">\(1.41\)</span>. Der Effekt der Wanderstöcke verändert sich dagegen mit <span class="math inline">\(1.85\)</span> anstatt <span class="math inline">\(1.78\,ml\cdot kg^{-1}\cdot min^{-1}\)</span> kaum und bleibt statistisch signifikant (<span class="math inline">\(p &lt; 0.001\)</span>). Dies liegt daran, dass der Effekt der Wanderstöcke <em>innerhalb</em> der Personen bestimmt wird und das Ausgangsniveau einer einzelnen Person daher nur eine geringe Rolle spielt. Die Schlussfolgerung zu den Wanderstöcken hängt somit nicht von dieser Person ab. Da es keinen inhaltlichen Grund für einen Ausschluss gibt, verbleibt P05 in der Analyse.</p>
+</section>
+<section id="beispiel---sport-in-der-schwangerschaft" class="level2" data-number="7.4">
+<h2 data-number="7.4" class="anchored" data-anchor-id="beispiel---sport-in-der-schwangerschaft"><span class="header-section-number">7.4</span> Beispiel - Sport in der Schwangerschaft</h2>
+<div class="cell">
+<div class="cell-output-display">
+<div>
 <figure class="figure">
-<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-18-1.png" class="img-fluid figure-img" width="672"></p>
-<figcaption>Two-stage versus MLM</figcaption>
+<p><img src="mlm_lmm_files/figure-html/unnamed-chunk-14-1.png" class="img-fluid figure-img" width="672"></p>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div id="tbl-mlm-lmm-pregnancy-01" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-mlm-lmm-pregnancy-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Tabelle&nbsp;7.4: Ergebnisse der LMM-Analyse der Befindnissdaten
+</figcaption>
+<div aria-describedby="tbl-mlm-lmm-pregnancy-01-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="cell caption-top table table-sm table-striped small">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Factor</th>
+<th style="text-align: right;">DF</th>
+<th style="text-align: right;">SSQ</th>
+<th style="text-align: right;">MSQ</th>
+<th style="text-align: right;">F</th>
+<th style="text-align: right;">p</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Time</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">348.167</td>
+<td style="text-align: right;">174.084</td>
+<td style="text-align: right;">4.321</td>
+<td style="text-align: right;">0.015</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Gruppe</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">88.097</td>
+<td style="text-align: right;">88.097</td>
+<td style="text-align: right;">2.186</td>
+<td style="text-align: right;">0.144</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Time*Gruppe</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">587.802</td>
+<td style="text-align: right;">293.901</td>
+<td style="text-align: right;">7.294</td>
+<td style="text-align: right;">0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-mlm-lmm-pregnancy-02" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlm-lmm-pregnancy-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="mlm_lmm_files/figure-html/fig-mlm-lmm-pregnancy-02-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlm-lmm-pregnancy-02-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;7.7: Residuen <span class="math inline">\(\hat{\epsilon}_{ij}\)</span> gegen die vorhergesagten Werte <span class="math inline">\(\hat{y}_{ij}\)</span> für das Schwangerschaftsbeispiel
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-mlm-lmm-pregnancy-03" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlm-lmm-pregnancy-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="mlm_lmm_files/figure-html/fig-mlm-lmm-pregnancy-03-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlm-lmm-pregnancy-03-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;7.8: QQ-Plot der Residuen <span class="math inline">\(\hat{\epsilon}_{ij}\)</span> für das Schwangerschaftsbeispiel
+</figcaption>
+</figure>
+</div>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output-display">
+<div id="fig-mlm-lmm-pregnancy-04" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-mlm-lmm-pregnancy-04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="mlm_lmm_files/figure-html/fig-mlm-lmm-pregnancy-04-1.png" class="img-fluid figure-img" width="672">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-mlm-lmm-pregnancy-04-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Abbildung&nbsp;7.9: QQ-Plot der Zufallseffekte <span class="math inline">\(\hat{\eta}_j\)</span> der Teilnehmerinnen
+</figcaption>
 </figure>
 </div>
 </div>
